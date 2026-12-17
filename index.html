@@ -201,5 +201,80 @@ function filterCards(category,button){
   });
 }
 </script>
+  
+<section id="hesap" style="max-width:500px;margin:35px auto;padding:25px;background:white;border:1px solid #f2e7ed;border-radius:20px;box-shadow:0 8px 25px #4d24300a">
+  <h2 style="color:#e34f91;margin-bottom:10px">TANIŞALIM'a Hoş Geldin 💗</h2>
+  <p style="color:#786575;margin-bottom:18px">Hesabını oluştur veya giriş yap.</p>
+
+  <input id="authName" placeholder="Adın" maxlength="40" style="width:100%;padding:13px;margin:7px 0;border:1px solid #eadce4;border-radius:10px">
+  <input id="authEmail" type="email" placeholder="E-posta adresin" style="width:100%;padding:13px;margin:7px 0;border:1px solid #eadce4;border-radius:10px">
+  <input id="authPassword" type="password" placeholder="Şifre (en az 8 karakter)" minlength="8" style="width:100%;padding:13px;margin:7px 0;border:1px solid #eadce4;border-radius:10px">
+
+  <button id="registerBtn" style="width:100%;padding:13px;margin-top:12px;background:#e34f91;color:white;border:0;border-radius:10px;font-weight:bold">Üye Ol</button>
+  <button id="loginBtn" style="width:100%;padding:13px;margin-top:9px;background:#fbe5ef;color:#c53e7d;border:0;border-radius:10px;font-weight:bold">Giriş Yap</button>
+  <button id="logoutBtn" style="width:100%;padding:13px;margin-top:9px;background:#eee;color:#555;border:0;border-radius:10px">Çıkış Yap</button>
+  <p id="authStatus" style="margin-top:15px;color:#786575;font-size:13px;line-height:1.5">Henüz giriş yapılmadı.</p>
+</section>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const supabase = createClient(
+  'https://gqwhazofjfstcmrnjstv.supabase.co',
+  'sb_publishable_B_Ntb70t5R8O4m0RX4XSVg_Dpx5BtiA'
+);
+
+const status = document.getElementById('authStatus');
+
+document.getElementById('registerBtn').onclick = async () => {
+  const name = document.getElementById('authName').value.trim();
+  const email = document.getElementById('authEmail').value.trim();
+  const password = document.getElementById('authPassword').value;
+
+  if (!name || !email || password.length < 8) {
+    status.textContent = 'Adını, e-postanı ve en az 8 karakterli şifreni kontrol et.';
+    return;
+  }
+
+  status.textContent = 'Hesabın oluşturuluyor...';
+
+  const { error } = await supabase.auth.signUp({
+    email,
+    password,
+    options: { data: { display_name: name } }
+  });
+
+  status.textContent = error
+    ? error.message
+    : 'Kayıt isteğin alındı. E-postana doğrulama bağlantısı geldiyse onayla.';
+};
+
+document.getElementById('loginBtn').onclick = async () => {
+  const email = document.getElementById('authEmail').value.trim();
+  const password = document.getElementById('authPassword').value;
+
+  status.textContent = 'Giriş yapılıyor...';
+
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email, password
+  });
+
+  status.textContent = error
+    ? error.message
+    : 'Hoş geldin! Giriş başarılı.';
+};
+
+document.getElementById('logoutBtn').onclick = async () => {
+  const { error } = await supabase.auth.signOut();
+  status.textContent = error ? error.message : 'Çıkış yapıldı.';
+};
+
+const { data } = await supabase.auth.getSession();
+
+if (data.session) {
+  status.textContent = 'Oturum açık. Hoş geldin!';
+}
+</script>
+
 </body>
 </html>
