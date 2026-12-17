@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fae8f1">
+<title>TANIŞALIM | Yeni İnsanlar, Yeni Arkadaşlıklar</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#fff8fb;color:#302532}
+header{height:76px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 7%;border-bottom:1px solid #f4e5ed;position:sticky;top:0;z-index:10}
+.logo{font-size:27px;font-weight:900;letter-spacing:-1px;color:#e34f91}
+.logo span{color:#382b36}
+nav{display:flex;gap:25px}
+nav a{text-decoration:none;color:#756571;font-size:14px;font-weight:650}
+nav a:hover{color:#e34f91}
+.avatar{width:39px;height:39px;border-radius:50%;background:#f8dce9;display:grid;place-items:center;font-weight:bold;color:#b83e79}
+main{max-width:1200px;margin:auto;padding:35px 22px}
+.hero{background:linear-gradient(120deg,#f8d7e7,#fff0f6 55%,#f6e5f4);border-radius:25px;padding:48px 40px;display:flex;justify-content:space-between;align-items:center;gap:20px;overflow:hidden}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.12;max-width:550px;letter-spacing:-1.8px}
+.hero h1 span{color:#df4b91}
+.hero p{margin-top:15px;color:#786575;line-height:1.7;max-width:470px}
+.hero-art{font-size:105px;filter:drop-shadow(0 12px 15px #d58bad55)}
+.primary{border:0;background:#e34f91;color:white;padding:13px 23px;border-radius:12px;font-weight:750;cursor:pointer;margin-top:23px}
+.primary:hover{background:#c93678}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:38px 0 20px}
+.section-head h2{font-size:23px;letter-spacing:-.5px}
+.section-head p{font-size:13px;color:#968692;margin-top:5px}
+.pill{background:#fbe5ef;color:#c53e7d;padding:8px 13px;border-radius:30px;font-size:12px;font-weight:750}
+.filters{display:flex;gap:9px;overflow:auto;padding-bottom:8px}
+.filter{border:1px solid #f0dce6;background:white;padding:10px 17px;border-radius:30px;color:#766674;white-space:nowrap;cursor:pointer}
+.filter.active{background:#e34f91;color:white;border-color:#e34f91}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.profile{background:white;border:1px solid #f2e7ed;border-radius:20px;overflow:hidden;box-shadow:0 8px 25px #4d24300a;transition:.2s}
+.profile:hover{transform:translateY(-4px);box-shadow:0 12px 28px #4d243018}
+.cover{height:115px;background:linear-gradient(130deg,#f4c9dc,#fbe9f1)}
+.person{padding:0 19px 20px}
+.photo{width:76px;height:76px;border:5px solid white;border-radius:50%;margin-top:-39px;background:#f9e5ee;display:grid;place-items:center;font-size:36px;position:relative}
+.person h3{font-size:17px;margin-top:9px}
+.handle{font-size:12px;color:#a18e9d;margin-top:3px}
+.bio{font-size:13px;color:#786b78;line-height:1.55;margin:13px 0}
+.tags{display:flex;gap:7px;flex-wrap:wrap}
+.tag{background:#fff1f6;color:#b64b7e;padding:6px 9px;border-radius:8px;font-size:11px}
+.add{width:100%;margin-top:17px;border:0;border-radius:11px;padding:12px;background:#e34f91;color:white;font-weight:750;cursor:pointer}
+.add.sent{background:#f5e8ee;color:#9b617d}
+.add:disabled{cursor:default}
+.panel{display:none;background:white;border:1px solid #f2e7ed;padding:25px;border-radius:20px;margin-top:25px}
+.panel.show{display:block}
+.panel h2{margin-bottom:12px}
+.notice{margin-top:28px;background:#fff;border:1px solid #f0e4ea;border-radius:17px;padding:20px;color:#796a76;font-size:13px;line-height:1.7}
+footer{text-align:center;padding:35px 15px;color:#a18e9d;font-size:12px}
+@media(max-width:760px){
+header{padding:0 18px;height:65px}
+nav{gap:13px}
+nav a{font-size:12px}
+.hero{padding:32px 23px}
+.hero-art{font-size:65px}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.person{padding:0 13px 15px}
+}
+@media(max-width:480px){
+nav a:nth-child(3){display:none}
+.hero-art{display:none}
+.cards{grid-template-columns:1fr}
+.profile{display:grid;grid-template-columns:105px 1fr}
+.cover{height:100%;grid-row:1}
+.person{grid-column:2;grid-row:1;padding:15px}
+.photo{margin-top:0;width:58px;height:58px;font-size:27px;border:0}
+.bio{margin:8px 0}
+.add{margin-top:10px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">TANIŞALIM<span>.</span></div>
+  <nav>
+    <a href="#kesfet">Keşfet</a>
+    <a href="#arkadaslar">Arkadaşlar</a>
+    <a href="#hakkinda">Hakkında</a>
+  </nav>
+  <div class="avatar">T</div>
+</header>
+
+<main>
+<section class="hero">
+  <div>
+    <span class="pill">YENİ BİR TOPLULUK</span>
+    <h1>Yeni insanlarla <span>tanışmaya</span> hazır ol!</h1>
+    <p>Ortak ilgi alanlarını keşfet, yeni arkadaşlıklar kur ve TANIŞALIM topluluğunun bir parçası ol.</p>
+    <button class="primary" onclick="document.getElementById('kesfet').scrollIntoView({behavior:'smooth'})">Keşfetmeye başla →</button>
+  </div>
+  <div class="hero-art">💗</div>
+</section>
+
+<section id="kesfet">
+  <div class="section-head">
+    <div><h2>Topluluğu keşfet</h2><p>Örnek profillerle tasarımı keşfet.</p></div>
+    <span class="pill">Keşfet</span>
+  </div>
+  <div class="filters">
+    <button class="filter active" onclick="filterCards('all',this)">Tümü</button>
+    <button class="filter" onclick="filterCards('music',this)">🎵 Müzik</button>
+    <button class="filter" onclick="filterCards('sport',this)">⚽ Spor</button>
+    <button class="filter" onclick="filterCards('art',this)">🎨 Sanat</button>
+    <button class="filter" onclick="filterCards('game',this)">🎮 Oyun</button>
+  </div>
+
+  <div class="cards" id="cards">
+    <article class="profile" data-category="music">
+      <div class="cover"></div>
+      <div class="person">
+        <div class="photo">🌸</div>
+        <h3>Elif</h3><div class="handle">@elif_01</div>
+        <p class="bio">Müzik dinlemeyi, kitapları ve yeni şeyler öğrenmeyi seviyorum.</p>
+        <div class="tags"><span class="tag">🎵 Müzik</span><span class="tag">📚 Kitap</span></div>
+        <button class="add" onclick="addFriend(this)">＋ Arkadaş Ekle</button>
+      </div>
+    </article>
+    <article class="profile" data-category="sport">
+      <div class="cover" style="background:linear-gradient(130deg,#d8e9e7,#eff8f4)"></div>
+      <div class="person">
+        <div class="photo">🌿</div>
+        <h3>Zeynep</h3><div class="handle">@zeynep_22</div>
+        <p class="bio">Spor, doğa yürüyüşleri ve güzel sohbetler.</p>
+        <div class="tags"><span class="tag">⚽ Spor</span><span class="tag">🌳 Doğa</span></div>
+        <button class="add" onclick="addFriend(this)">＋ Arkadaş Ekle</button>
+      </div>
+    </article>
+    <article class="profile" data-category="art">
+      <div class="cover" style="background:linear-gradient(130deg,#e8dcf5,#f8effb)"></div>
+      <div class="person">
+        <div class="photo">🎨</div>
+        <h3>Defne</h3><div class="handle">@defne_art</div>
+        <p class="bio">Çizim yapmayı, tasarımı ve yaratıcılığı seviyorum.</p>
+        <div class="tags"><span class="tag">🎨 Sanat</span><span class="tag">✨ Tasarım</span></div>
+        <button class="add" onclick="addFriend(this)">＋ Arkadaş Ekle</button>
+      </div>
+    </article>
+    <article class="profile" data-category="game">
+      <div class="cover" style="background:linear-gradient(130deg,#dce2fa,#f0edff)"></div>
+      <div class="person">
+        <div class="photo">🎮</div>
+        <h3>Yağmur</h3><div class="handle">@yagmur_play</div>
+        <p class="bio">Oyunlar, teknoloji ve eğlenceli etkinlikler.</p>
+        <div class="tags"><span class="tag">🎮 Oyun</span><span class="tag">💻 Teknoloji</span></div>
+        <button class="add" onclick="addFriend(this)">＋ Arkadaş Ekle</button>
+      </div>
+    </article>
+    <article class="profile" data-category="music">
+      <div class="cover" style="background:linear-gradient(130deg,#f5dfc9,#fff3e8)"></div>
+      <div class="person">
+        <div class="photo">🌼</div>
+        <h3>Melisa</h3><div class="handle">@melisa_07</div>
+        <p class="bio">Yeni müzikler keşfetmek ve fotoğraf çekmek hoşuma gidiyor.</p>
+        <div class="tags"><span class="tag">🎵 Müzik</span><span class="tag">📷 Fotoğraf</span></div>
+        <button class="add" onclick="addFriend(this)">＋ Arkadaş Ekle</button>
+      </div>
+    </article>
+    <article class="profile" data-category="sport">
+      <div class="cover" style="background:linear-gradient(130deg,#f3dce2,#fff0f2)"></div>
+      <div class="person">
+        <div class="photo">🦋</div>
+        <h3>İrem</h3><div class="handle">@irem_09</div>
+        <p class="bio">Kitaplar, spor ve yeni arkadaşlıklar benim için önemli.</p>
+        <div class="tags"><span class="tag">🏃 Spor</span><span class="tag">📚 Kitap</span></div>
+        <button class="add" onclick="addFriend(this)">＋ Arkadaş Ekle</button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="arkadaslar" class="panel">
+  <h2>Arkadaşlık isteklerim</h2>
+  <p id="requestText">Henüz örnek istek gönderilmedi.</p>
+</section>
+
+<section id="hakkinda" class="notice">
+  <strong>💗 TANIŞALIM topluluğu</strong><br>
+  Saygılı iletişim, güvenli arkadaşlıklar ve ortak ilgi alanları üzerine kurulu bir topluluk. Örnek profiller yalnızca tasarımı göstermek içindir; gerçek kullanıcı değildir.
+  <br><br>Güvenliğin için kişisel bilgilerini herkese açık paylaşma. Rahatsız edici davranışları engelle ve bildir.
+</section>
+</main>
+
+<footer>© 2026 TANIŞALIM · Yeni arkadaşlıklar, güzel başlangıçlar.</footer>
+
+<script>
+function addFriend(button){
+  button.textContent='✓ İstek Gönderildi';
+  button.classList.add('sent');
+  button.disabled=true;
+  const panel=document.getElementById('requestText');
+  panel.textContent='Demo: Arkadaşlık isteği gönderildi. Gerçek hesap bağlantısı henüz etkin değil.';
+}
+function filterCards(category,button){
+  document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));
+  button.classList.add('active');
+  document.querySelectorAll('.profile').forEach(card=>{
+    card.style.display=(category==='all'||card.dataset.category===category)?'':'none';
+  });
+}
+</script>
+</body>
+</html>
