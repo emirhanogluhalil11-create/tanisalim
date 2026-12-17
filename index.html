@@ -26,8 +26,8 @@ h3{font-size:16px;margin:22px 0 12px}
 .switch{text-align:center;margin-top:18px;color:#8a7180;font-size:14px}
 .switch button{background:none;color:#df4386;font-weight:bold}
 #app{max-width:760px;margin:auto;min-height:100vh;padding-bottom:85px}
-header{padding:18px 20px;background:white;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f4e4ec;position:sticky;top:0;z-index:2}
-header strong{color:#df4386;font-size:21px;letter-spacing:1px}
+header{padding:14px 15px;background:white;display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #f4e4ec;position:sticky;top:0;z-index:2}
+header strong{color:#df4386;font-size:20px;letter-spacing:1px}
 main{padding:20px}
 .card{background:white;border:1px solid #f3e3eb;border-radius:18px;padding:17px;margin-bottom:14px}
 .usercard{display:flex;gap:14px;align-items:center}
@@ -53,6 +53,8 @@ nav button.active{color:#df4386;font-weight:bold}
 .status{font-size:13px;color:#a16b85;margin-top:8px;line-height:1.5}
 .empty{text-align:center;padding:25px 15px;color:#917f89;font-size:14px}
 .result-count{font-size:12px;color:#917f89;margin:12px 2px}
+.notification-button{background:#fff0f6;color:#c3437d;border-radius:10px;padding:9px 10px;font-weight:bold;font-size:12px;white-space:nowrap}
+.notification-badge{background:#e94b91;color:white;border-radius:20px;padding:2px 6px;font-size:11px}
 </style>
 </head>
 <body>
@@ -89,7 +91,15 @@ nav button.active{color:#df4386;font-weight:bold}
 </section>
 
 <section id="app" class="hidden">
- <header><strong>TANIŞALIM ♥</strong><span class="muted" id="headerName"></span></header>
+ <header>
+  <strong>TANIŞALIM ♥</strong>
+  <div style="display:flex;align-items:center;gap:7px">
+   <button class="notification-button" onclick="showNotifications()">
+    ♡ Bildirimler <span id="notificationBadge"></span>
+   </button>
+   <span class="muted" id="headerName"></span>
+  </div>
+ </header>
  <main id="content"></main>
  <nav>
   <button class="active" data-tab="discover" onclick="openTab('discover',this)"><span>⌕</span>Keşfet</button>
@@ -110,6 +120,7 @@ let myProfile=null;
 let activeTab="discover";
 let discoverProfiles=[];
 let discoverRequests=[];
+let notificationItems=[];
 
 const $=id=>document.getElementById(id);
 
@@ -210,6 +221,7 @@ async function startApp(user){
  $("app").classList.remove("hidden");
  await loadMyProfile();
  $("headerName").textContent=myProfile?.display_name||"";
+ await updateNotificationBadge();
  await openTab("discover",document.querySelector('[data-tab="discover"]'));
 }
 
@@ -233,6 +245,99 @@ async function openTab(tab,button){
 
 function showComing(title,desc){
  $("content").innerHTML=`<h2>${safe(title)}</h2><div class="card">${safe(desc)}</div>`;
+}
+
+/* BİLDİRİMLER */
+
+async function updateNotificationBadge(){
+ if(!currentUser)return;
+
+ const {count,error}=await db
+  .from("notifications")
+  .select("*",{count:"exact",head:true})
+  .eq("user_id",currentUser.id)
+  .eq("is_read",false);
+
+ const badge=$("notificationBadge");
+ if(!badge)return;
+
+ badge.innerHTML=!error&&count>0
+  ?`<span class="notification-badge">${count>99?"99+":count}</span>`
+  :"";
+}
+
+async function showNotifications(){
+ activeTab="notifications";
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+
+ $("content").innerHTML=`
+  <h2>Bildirimler</h2>
+  <div class="card">Bildirimler yükleniyor...</div>
+ `;
+
+ const {data,error}=await db
+  .from("notifications")
+  .select("id,actor_id,type,message,related_id,is_read,created_at")
+  .eq("user_id",currentUser.id)
+  .order("created_at",{ascending:false})
+  .limit(50);
+
+ if(error){
+  $("content").innerHTML=`
+   <h2>Bildirimler</h2>
+   <div class="card">Bildirimler yüklenemedi. Tekrar dene.</div>
+  `;
+  return;
+ }
+
+ notificationItems=data||[];
+ await updateNotificationBadge();
+
+ if(!notificationItems.length){
+  $("content").innerHTML=`
+   <h2>Bildirimler</h2>
+   <div class="card empty">Henüz bildirimin yok.</div>
+   <button class="secondary" onclick="openTab('discover',document.querySelector('[data-tab=discover]'))">Keşfet'e dön</button>
+  `;
+  return;
+ }
+
+ let html="<h2>Bildirimler</h2>";
+
+ for(const n of notificationItems){
+  const p=n.actor_id?await getProfile(n.actor_id):null;
+
+  html+=`
+   <div class="card" style="${n.is_read?"opacity:.75":"border:1px solid #e94b91"}">
+    <div class="usercard">
+     <img class="avatar" src="${safe(avatar(p?.avatar_url))}" alt="Profil fotoğrafı">
+     <div class="userinfo">
+      <strong>${safe(p?.display_name||"Bir kullanıcı")}</strong>
+      <div class="muted">${safe(n.message)}</div>
+      <div class="muted">${new Date(n.created_at).toLocaleString("tr-TR")}</div>
+      ${n.is_read
+       ?"<span class='tag'>Okundu</span>"
+       :`<button class="secondary" onclick="markNotificationRead('${safe(n.id)}')">Okundu olarak işaretle</button>`}
+     </div>
+    </div>
+   </div>
+  `;
+ }
+
+ $("content").innerHTML=html;
+}
+
+async function markNotificationRead(id){
+ const {error}=await db.rpc("mark_notification_read",{
+  notification_id:id
+ });
+
+ if(error){
+  alert("Bildirim güncellenemedi. Tekrar dene.");
+  return;
+ }
+
+ await showNotifications();
 }
 
 /* KEŞFET */
@@ -488,6 +593,7 @@ async function acceptRequest(id){
  const {error}=await db.rpc("accept_friend_request",{request_id:id});
  if(error){alert("İstek kabul edilemedi. Tekrar dene.");return}
  alert("Arkadaşlık isteği kabul edildi.");
+ await updateNotificationBadge();
  await showFriends();
 }
 
@@ -607,6 +713,8 @@ async function logout(){
  myProfile=null;
  discoverProfiles=[];
  discoverRequests=[];
+ notificationItems=[];
+ $("notificationBadge").innerHTML="";
  $("app").classList.add("hidden");
  $("auth").classList.remove("hidden");
  showLogin();
