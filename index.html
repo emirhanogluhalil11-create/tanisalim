@@ -3,323 +3,289 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#fff4f8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TANIŞALIM</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
-:root{--pink:#ed4b86;--deep:#c82d68;--light:#fff1f6;--text:#29212a;--muted:#8c818a;--border:#f2e3ea}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'DM Sans',sans-serif;background:#fff8fb;color:var(--text);min-height:100vh}
-button,input,select{font:inherit}
-button{cursor:pointer}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#fff7fb;color:#30232b}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;border:0}
 .hidden{display:none!important}
-.auth-page{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr}
-.hero{background:linear-gradient(145deg,#f9a6c5,#e94b87 60%,#bb326c);color:white;padding:65px 8%;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
-.hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff38;border-radius:50%;width:430px;height:430px;right:-130px;top:10%}
-.hero:after{width:300px;height:300px;right:-65px;top:20%}
-.brand{font-weight:800;letter-spacing:3px;font-size:23px;z-index:1}
-.brand-heart{font-size:48px;margin-bottom:10px}
-.hero-content{max-width:530px;z-index:1}
-.hero h1{font-family:'Playfair Display',serif;font-size:clamp(42px,5vw,68px);line-height:1.12;margin-bottom:22px}
-.hero p{font-size:17px;line-height:1.8;color:#fff0f6;max-width:420px}
-.hero .security{font-size:12px;margin-top:12px}
-.hero-bottom{font-size:12px;color:#ffe5ef;z-index:1}
-.auth-area{display:flex;align-items:center;justify-content:center;padding:35px 22px}
-.auth-card{width:100%;max-width:420px}
-.auth-card h2{font-size:30px;font-weight:800;margin-bottom:9px}
-.subtitle{color:var(--muted);font-size:14px;margin-bottom:28px}
-.tabs{display:flex;background:#f9edf2;padding:5px;border-radius:13px;margin-bottom:25px}
-.tabs button{flex:1;border:0;background:transparent;padding:12px;border-radius:10px;font-weight:700;color:var(--muted)}
-.tabs button.active{background:white;color:var(--deep);box-shadow:0 2px 10px #0000000b}
-.field{margin-bottom:16px}
-.field label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
-.field input,.field select{width:100%;padding:14px;border:1px solid var(--border);border-radius:12px;background:white;outline:none}
-.field input:focus,.field select:focus{border-color:var(--pink)}
-.primary{width:100%;border:0;background:linear-gradient(110deg,#ef5b94,#d63775);color:white;padding:16px;border-radius:12px;font-weight:800;margin-top:7px;box-shadow:0 8px 20px #ed4b8630}
-.primary:disabled{opacity:.6}
-.notice{text-align:center;font-size:12px;color:var(--muted);margin-top:18px;line-height:1.6}
-.message{font-size:13px;margin-top:13px;padding:11px;border-radius:9px;display:none}
-.message.error{display:block;background:#fff0f0;color:#bd3030}
-.message.success{display:block;background:#effbf3;color:#267b45}
-.app{min-height:100vh}
-.topbar{height:72px;background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:sticky;top:0;z-index:5}
-.logo{font-weight:800;letter-spacing:2px;color:var(--deep);font-size:21px}
-.user-mini{font-size:13px;color:var(--muted)}
-.content{max-width:1050px;margin:35px auto;padding:0 20px 110px}
-.welcome{background:linear-gradient(115deg,#f7a3c1,#e64b86);padding:32px;border-radius:22px;color:white;margin-bottom:25px}
-.welcome h2{font-family:'Playfair Display',serif;font-size:30px;margin-bottom:8px}
-.panel{background:white;border:1px solid var(--border);padding:24px;border-radius:18px;margin-bottom:15px}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:10px 2px max(10px,env(safe-area-inset-bottom));z-index:10}
-.bottom-nav button{border:0;background:none;color:#998b94;font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:5px;flex:1;min-width:0}
-.bottom-nav button span{font-size:21px}
-.bottom-nav button.active{color:var(--deep)}
-.wallet-card{background:linear-gradient(130deg,#f8a4c2,#d83d79);color:white;border-radius:18px;padding:25px;margin:18px 0}
-.wallet-card .coin{font-size:34px}
-.wallet-card .balance{font-size:36px;font-weight:800;margin-top:8px}
-.wallet-card .caption{font-size:13px;color:#fff0f6;margin-top:4px}
-.history-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0;border-bottom:1px solid var(--border)}
-.history-item:last-child{border-bottom:0}
-.history-info{min-width:0}
-.history-info strong{display:block;font-size:14px}
-.history-info small{color:var(--muted);font-size:11px}
-.amount{font-weight:800;white-space:nowrap}
-.amount.plus{color:#24965a}
-.amount.minus{color:#d44770}
-.empty{color:var(--muted);font-size:13px;padding:18px 0}
-@media(max-width:760px){
-.auth-page{display:block}
-.hero{min-height:300px;padding:25px 7% 35px}
-.hero h1{font-size:39px;margin:25px 0 10px}
-.hero p{font-size:14px}
-.hero-bottom{display:none}
-.auth-area{padding:32px 23px 50px}
-.auth-card h2{font-size:27px}
-.content{margin:22px auto;padding-left:14px;padding-right:14px}
-.panel{padding:18px}
-.welcome{padding:25px}
-}
+#auth{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px}
+.panel{background:white;width:100%;max-width:420px;padding:28px;border-radius:24px;box-shadow:0 8px 35px #e9b8d055}
+.heart{text-align:center;color:#ec4e91;font-size:42px}
+.brand{text-align:center;color:#df4386;font-size:32px;font-weight:900;letter-spacing:2px;margin:5px}
+.subtitle{text-align:center;color:#887580;font-size:14px;margin:8px 0 25px}
+h2{font-size:21px;margin:0 0 18px}
+.field{width:100%;padding:14px;border:1px solid #f0dce7;border-radius:12px;margin:7px 0 13px;background:#fffafd;outline:none}
+.field:focus{border-color:#e85b9b}
+.primary{width:100%;padding:14px;border-radius:12px;background:linear-gradient(100deg,#e94b91,#f58ab8);color:white;font-weight:bold;margin-top:8px}
+.switch{text-align:center;margin-top:18px;color:#8a7180;font-size:14px}
+.switch button{background:none;color:#df4386;font-weight:bold}
+#app{max-width:760px;margin:auto;min-height:100vh;padding-bottom:85px}
+header{padding:18px 20px;background:white;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f4e4ec;position:sticky;top:0;z-index:2}
+header strong{color:#df4386;font-size:21px;letter-spacing:1px}
+main{padding:20px}
+.card{background:white;border:1px solid #f3e3eb;border-radius:18px;padding:17px;margin-bottom:14px}
+.usercard{display:flex;gap:14px;align-items:center}
+.avatar{width:65px;height:65px;border-radius:50%;object-fit:cover;background:#f8dce9;flex-shrink:0}
+.userinfo{min-width:0;flex:1}
+.userinfo strong{display:block;font-size:16px;margin-bottom:5px}
+.muted{color:#917f89;font-size:13px;line-height:1.5}
+.tag{display:inline-block;background:#fff0f6;color:#c3437d;border-radius:20px;padding:6px 10px;font-size:12px;margin:5px 4px 0 0}
+.secondary{padding:10px 14px;background:#fff0f6;color:#c3437d;border-radius:10px;font-weight:bold}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #f0dfe8;display:flex;justify-content:center;z-index:5}
+nav button{flex:1;max-width:150px;background:white;color:#907d88;padding:12px 2px 10px;font-size:11px}
+nav button span{display:block;font-size:20px;margin-bottom:4px}
+nav button.active{color:#df4386;font-weight:bold}
+.profile-head{text-align:center}
+.profile-head .avatar{width:105px;height:105px;margin:5px auto 12px}
+.notice{background:#fff0f6;padding:12px;border-radius:12px;color:#9b4770;font-size:13px;margin-bottom:15px}
+#message{font-size:13px;color:#c3437d;margin-top:12px;text-align:center}
 </style>
 </head>
 <body>
 
-<div id="authPage" class="auth-page">
-<section class="hero">
-<div class="brand">
-<div class="brand-heart">♥</div>
-TANIŞALIM
-</div>
-<div class="hero-content">
-<h1>Yeni insanlarla tanışmaya hazır ol!</h1>
-<p>Güzel sohbetler, yeni arkadaşlıklar ve unutulmaz tanışmalar burada başlıyor.</p>
-<p class="security">Gizliliğiniz ve güvenliğiniz korunuyor.</p>
-</div>
-<div class="hero-bottom">TANIŞALIM © 2026 · Gizliliğiniz bizim için önemli.</div>
-</section>
-<section class="auth-area">
-<div class="auth-card">
-<h2 id="formTitle">Hoş geldin!</h2>
-<p class="subtitle" id="formSubtitle">Hesabına giriş yap ve keşfetmeye başla.</p>
-<div class="tabs">
-<button id="loginTab" class="active" type="button" onclick="showForm('login')">Giriş yap</button>
-<button id="registerTab" type="button" onclick="showForm('register')">Kayıt ol</button>
-</div>
-<form id="authForm">
-<div id="nameField" class="field hidden">
-<label>Adın</label>
-<input id="displayName" type="text" maxlength="40" placeholder="Adını yaz">
-</div>
-<div id="genderField" class="field hidden">
-<label>Cinsiyet</label>
-<select id="gender">
-<option value="">Cinsiyetini seç</option>
-<option value="Kız">Kız</option>
-<option value="Erkek">Erkek</option>
-</select>
-</div>
-<div class="field">
-<label>E-posta adresi</label>
-<input id="email" type="email" placeholder="ornek@mail.com" required>
-</div>
-<div class="field">
-<label>Şifre</label>
-<input id="password" type="password" placeholder="En az 8 karakter" minlength="8" required>
-</div>
-<button class="primary" id="submitBtn" type="submit">Giriş yap</button>
-<div id="authMessage" class="message"></div>
-</form>
-<p class="notice">Devam ederek topluluk kurallarını ve gizlilik ilkelerini kabul etmiş olursun.</p>
-</div>
-</section>
-</div>
+<section id="auth">
+ <div class="panel">
+  <div class="heart">♥</div>
+  <div class="brand">TANIŞALIM</div>
+  <div class="subtitle">Yeni insanlarla tanışmaya hazır ol!<br>Gizliliğiniz ve güvenliğiniz korunuyor.</div>
 
-<div id="appPage" class="app hidden">
-<header class="topbar">
-<div class="logo">♥ TANIŞALIM</div>
-<div class="user-mini" id="userLabel"></div>
-</header>
-<main class="content">
-<section class="welcome">
-<h2 id="welcomeTitle">Merhaba! ♥</h2>
-<p>Yeni arkadaşlıklar keşfetmeye hazır mısın?</p>
+  <div id="loginBox">
+   <h2>Tekrar hoş geldin</h2>
+   <input class="field" id="loginEmail" type="email" placeholder="E-posta adresin">
+   <input class="field" id="loginPassword" type="password" placeholder="Şifren">
+   <button class="primary" onclick="login()">Giriş Yap</button>
+   <div class="switch">Hesabın yok mu? <button onclick="showRegister()">Kayıt Ol</button></div>
+  </div>
+
+  <div id="registerBox" class="hidden">
+   <h2>Hesap oluştur</h2>
+   <input class="field" id="regName" placeholder="Adın veya kullanıcı adın">
+   <select class="field" id="regGender">
+    <option value="">Cinsiyet seç</option>
+    <option value="Kız">Kız</option>
+    <option value="Erkek">Erkek</option>
+   </select>
+   <input class="field" id="regEmail" type="email" placeholder="E-posta adresin">
+   <input class="field" id="regPassword" type="password" placeholder="Şifre (en az 8 karakter)">
+   <button class="primary" onclick="register()">Kayıt Ol</button>
+   <div class="switch">Zaten hesabın var mı? <button onclick="showLogin()">Giriş Yap</button></div>
+  </div>
+  <div id="message"></div>
+ </div>
 </section>
-<section class="panel" id="pageContent"></section>
-</main>
-<nav class="bottom-nav">
-<button class="active" onclick="navigate('discover',this)"><span>⌕</span>Keşfet</button>
-<button onclick="navigate('friends',this)"><span>♧</span>Arkadaşlar</button>
-<button onclick="navigate('messages',this)"><span>♡</span>Mesajlar</button>
-<button onclick="navigate('profile',this)"><span>◉</span>Profilim</button>
-<button onclick="navigate('wallet',this)"><span>🪙</span>Jetonlarım</button>
-</nav>
-</div>
+
+<section id="app" class="hidden">
+ <header><strong>TANIŞALIM ♥</strong><span class="muted" id="headerName"></span></header>
+ <main id="content"></main>
+ <nav>
+  <button class="active" data-tab="discover" onclick="openTab('discover',this)"><span>⌕</span>Keşfet</button>
+  <button data-tab="messages" onclick="openTab('messages',this)"><span>✉</span>Mesajlar</button>
+  <button data-tab="friends" onclick="openTab('friends',this)"><span>♡</span>Arkadaşlar</button>
+  <button data-tab="profile" onclick="openTab('profile',this)"><span>◉</span>Profilim</button>
+  <button data-tab="wallet" onclick="openTab('wallet',this)"><span>🪙</span>Jetonlarım</button>
+ </nav>
+</section>
 
 <script>
-const SUPABASE_URL='https://gqwhazofjfstcmrnjstv.supabase.co';
-const SUPABASE_KEY='sb_publishable_B_Ntb70t5R8O4m0RX4XSVg_Dpx5BtiA';
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-let currentMode='login';
-let currentUser=null;
+const SUPABASE_URL = "https://gqwhazofjfstcmrnjstv.supabase.co";
+const SUPABASE_KEY = "sb_publishable_B_Ntb70t5R8O4m0RX4XSVg_Dpx5BtiA";
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-function showForm(mode){
-currentMode=mode;
-document.getElementById('loginTab').classList.toggle('active',mode==='login');
-document.getElementById('registerTab').classList.toggle('active',mode==='register');
-document.getElementById('nameField').classList.toggle('hidden',mode==='login');
-document.getElementById('genderField').classList.toggle('hidden',mode==='login');
-document.getElementById('displayName').required=mode==='register';
-document.getElementById('gender').required=mode==='register';
-document.getElementById('formTitle').textContent=mode==='login'?'Hoş geldin!':'Aramıza katıl!';
-document.getElementById('formSubtitle').textContent=mode==='login'?'Hesabına giriş yap ve keşfetmeye başla.':'Birkaç bilgiyle hesabını oluştur.';
-document.getElementById('submitBtn').textContent=mode==='login'?'Giriş yap':'Hesap oluştur';
-document.getElementById('authMessage').className='message';
+let currentUser = null;
+let myProfile = null;
+let activeTab = "discover";
+
+function say(text){
+ document.getElementById("message").textContent=text;
 }
-
-function showMessage(msg,type){
-const el=document.getElementById('authMessage');
-el.textContent=msg;
-el.className='message '+type;
+function showRegister(){
+ document.getElementById("loginBox").classList.add("hidden");
+ document.getElementById("registerBox").classList.remove("hidden");
+ say("");
 }
-
-document.getElementById('authForm').addEventListener('submit',async e=>{
-e.preventDefault();
-const btn=document.getElementById('submitBtn');
-btn.disabled=true;
-btn.textContent='İşleniyor...';
-try{
-const email=document.getElementById('email').value.trim();
-const password=document.getElementById('password').value;
-let result;
-if(currentMode==='register'){
-const name=document.getElementById('displayName').value.trim();
-const gender=document.getElementById('gender').value;
-if(!name)throw new Error('Lütfen adını yaz.');
-if(!gender)throw new Error('Lütfen cinsiyetini seç.');
-result=await db.auth.signUp({
-email,password,
-options:{data:{display_name:name,gender:gender}}
-});
-}else{
-result=await db.auth.signInWithPassword({email,password});
+function showLogin(){
+ document.getElementById("registerBox").classList.add("hidden");
+ document.getElementById("loginBox").classList.remove("hidden");
+ say("");
 }
-if(result.error)throw result.error;
-if(currentMode==='register'&&!result.data.session){
-showMessage('Kayıt oluşturuldu. E-posta onayı gerekiyorsa gelen kutunu kontrol et.','success');
-}else{
-showApp(result.data.user);
+async function register(){
+ const name=document.getElementById("regName").value.trim();
+ const gender=document.getElementById("regGender").value;
+ const email=document.getElementById("regEmail").value.trim();
+ const password=document.getElementById("regPassword").value;
+ if(!name||!gender||!email||password.length<8){say("Bilgileri kontrol et. Şifre en az 8 karakter olmalı.");return}
+ say("Hesap oluşturuluyor...");
+ const {data,error}=await db.auth.signUp({
+  email,password,
+  options:{data:{display_name:name,gender}}
+ });
+ if(error){say(error.message);return}
+ if(data.session){await startApp(data.session.user)}
+ else{say("Kayıt oluşturuldu. E-posta doğrulaması istenirse gelen kutunu kontrol et.")}
 }
-}catch(err){
-showMessage(err.message||'Bir hata oluştu.','error');
-}finally{
-btn.disabled=false;
-btn.textContent=currentMode==='login'?'Giriş yap':'Hesap oluştur';
+async function login(){
+ const email=document.getElementById("loginEmail").value.trim();
+ const password=document.getElementById("loginPassword").value;
+ say("Giriş yapılıyor...");
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+ if(error){say(error.message);return}
+ await startApp(data.user);
 }
-});
-
-function showApp(user){
-currentUser=user;
-document.getElementById('authPage').classList.add('hidden');
-document.getElementById('appPage').classList.remove('hidden');
-document.getElementById('userLabel').textContent=user.email||'Üyemiz';
-document.getElementById('welcomeTitle').textContent='Merhaba, '+(user.user_metadata?.display_name||'üyemiz')+'! ♥';
-navigate('discover',document.querySelector('.bottom-nav button'));
+async function startApp(user){
+ currentUser=user;
+ document.getElementById("auth").classList.add("hidden");
+ document.getElementById("app").classList.remove("hidden");
+ await loadMyProfile();
+ document.getElementById("headerName").textContent=myProfile?.display_name||"";
+ await openTab("discover",document.querySelector('[data-tab="discover"]'));
 }
-
-function navigate(page,button){
-document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active'));
-button.classList.add('active');
-
-const titles={
-discover:'Keşfet',
-friends:'Arkadaşlar',
-messages:'Mesajlar',
-profile:'Profilim',
-wallet:'Jetonlarım'
-};
-
-const content=document.getElementById('pageContent');
-
-if(page==='wallet'){
-content.innerHTML='<h3>🪙 Jetonlarım</h3><div id="walletArea"><p class="empty">Jeton bakiyen yükleniyor...</p></div>';
-loadWallet();
-return;
+async function loadMyProfile(){
+ const {data,error}=await db.from("profiles").select("*").eq("id",currentUser.id).maybeSingle();
+ if(error){alert("Profil yüklenemedi: "+error.message);return}
+ myProfile=data;
+ if(!myProfile){
+  alert("Profil kaydı bulunamadı. Supabase kullanıcı profili oluşturma tetikleyicisini kontrol etmeliyiz.");
+ }
 }
-
-content.innerHTML='<h3>'+titles[page]+'</h3><p style="color:#8c818a;margin-top:10px">'+
-(page==='messages'?'Mesajlaşma alanı arkadaşların için hazırlanıyor.':
-page==='friends'?'Arkadaşlık isteklerin burada görüntülenecek.':
-page==='profile'?'Kullanıcı: '+safe(currentUser?.user_metadata?.display_name||'Üyemiz')+'<br>'+safe(currentUser?.email||'')+'<br><br><button onclick="logout()" style="padding:12px;border:0;border-radius:10px;background:#fff0f6;color:#c82d68">Çıkış yap</button>':
-'Topluluğa hoş geldin. Güvenli bir ortamda yeni arkadaşlıklar keşfet.')+'</p>';
-}
-
-async function loadWallet(){
-const area=document.getElementById('walletArea');
-if(!area||!currentUser)return;
-
-try{
-const {data:wallet,error:walletError}=await db
-.from('wallets')
-.select('balance')
-.eq('user_id',currentUser.id)
-.maybeSingle();
-
-if(walletError)throw walletError;
-
-if(!wallet){
-area.innerHTML='<p class="empty">Henüz cüzdan kaydın bulunamadı. Hesabın için cüzdan kaydının oluşturulması gerekiyor.</p>';
-return;
-}
-
-const {data:history,error:historyError}=await db
-.from('wallet_ledger')
-.select('amount,description,created_at')
-.eq('user_id',currentUser.id)
-.order('created_at',{ascending:false})
-.limit(20);
-
-if(historyError)throw historyError;
-
-let rows='';
-if(history&&history.length){
-rows=history.map(item=>{
-const amount=Number(item.amount)||0;
-const date=item.created_at?new Date(item.created_at).toLocaleString('tr-TR'):'';
-const sign=amount>0?'+':'';
-return '<div class="history-item"><div class="history-info"><strong>'+safe(item.description||'Jeton hareketi')+'</strong><small>'+safe(date)+'</small></div><span class="amount '+(amount>=0?'plus':'minus')+'">'+sign+amount+' 🪙</span></div>';
-}).join('');
-}else{
-rows='<p class="empty">Henüz jeton hareketin bulunmuyor.</p>';
-}
-
-area.innerHTML=
-'<div class="wallet-card">'+
-'<div class="coin">🪙</div>'+
-'<div class="caption">Mevcut jeton bakiyen</div>'+
-'<div class="balance">'+Number(wallet.balance||0).toLocaleString('tr-TR')+'</div>'+
-'<div class="caption">Jeton</div>'+
-'</div>'+
-'<h3 style="margin-top:22px">Jeton geçmişi</h3>'+
-'<div style="margin-top:8px">'+rows+'</div>';
-
-}catch(error){
-area.innerHTML='<p class="empty">Jeton bilgileri alınamadı: '+safe(error.message||'Bir hata oluştu.')+'</p>';
-}
-}
-
 function safe(value){
-return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-
+function avatar(url){
+ return url||"https://placehold.co/120x120/f8dce9/c3437d?text=♥";
+}
+async function openTab(tab,button){
+ activeTab=tab;
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+ if(tab==="discover")await showDiscover();
+ if(tab==="profile")showProfile();
+ if(tab==="wallet")await showWallet();
+ if(tab==="friends")showComing("Arkadaşlar","Arkadaşlık istekleri ve arkadaş listesi bağlantısı bir sonraki aşamada kurulacak.");
+ if(tab==="messages")showComing("Mesajlar","Mesajlaşma, güvenli arkadaşlık bağlantısı kurulduktan sonra etkinleştirilecek.");
+}
+function showComing(title,description){
+ document.getElementById("content").innerHTML=`<h2>${title}</h2><div class="card">${description}</div>`;
+}
+async function showDiscover(){
+ const area=document.getElementById("content");
+ area.innerHTML="<h2>Keşfet</h2><p class='muted'>Topluluğa katılan profiller</p><div class='card'>Profiller yükleniyor...</div>";
+ const {data,error}=await db.from("profiles")
+  .select("id,username,display_name,bio,avatar_url,hobbies,created_at")
+  .neq("id",currentUser.id)
+  .order("created_at",{ascending:false});
+ if(error){area.innerHTML=`<h2>Keşfet</h2><div class="card">Profiller yüklenemedi: ${safe(error.message)}</div>`;return}
+ if(!data?.length){area.innerHTML="<h2>Keşfet</h2><div class='card'>Henüz başka kullanıcı bulunmuyor.</div>";return}
+ area.innerHTML="<h2>Keşfet</h2><p class='muted'>Topluluğa katılan kişiler</p>"+data.map(p=>`
+ <div class="card usercard">
+  <img class="avatar" src="${safe(avatar(p.avatar_url))}" alt="Profil fotoğrafı">
+  <div class="userinfo">
+   <strong>${safe(p.display_name||p.username||"Yeni Kullanıcı")}</strong>
+   <div class="muted">${safe(p.bio||"Henüz biyografi eklenmemiş.")}</div>
+   <div>${(p.hobbies||[]).map(h=>`<span class="tag">${safe(h)}</span>`).join("")}</div>
+   <button class="secondary" style="margin-top:10px" onclick="viewProfile('${safe(p.id)}')">Profili Gör</button>
+  </div>
+ </div>`).join("");
+}
+async function viewProfile(id){
+ const {data,error}=await db.from("profiles")
+ .select("id,username,display_name,bio,avatar_url,hobbies")
+ .eq("id",id).maybeSingle();
+ const area=document.getElementById("content");
+ if(error||!data){area.innerHTML="<div class='card'>Profil açılamadı.</div>";return}
+ area.innerHTML=`
+ <button class="secondary" onclick="showDiscover()">← Keşfet'e dön</button>
+ <div class="card profile-head" style="margin-top:15px">
+  <img class="avatar" src="${safe(avatar(data.avatar_url))}" alt="Profil fotoğrafı">
+  <h2>${safe(data.display_name||data.username||"Kullanıcı")}</h2>
+  <p class="muted">${safe(data.bio||"Henüz biyografi eklenmemiş.")}</p>
+  <h3>Hobiler</h3>
+  ${(data.hobbies||[]).map(h=>`<span class="tag">${safe(h)}</span>`).join("")||"<p class='muted'>Henüz hobi eklenmemiş.</p>"}
+ </div>`;
+}
+function showProfile(){
+ const p=myProfile;
+ if(!p){document.getElementById("content").innerHTML="<div class='card'>Profil bilgisi bulunamadı.</div>";return}
+ document.getElementById("content").innerHTML=`
+ <h2>Profilim</h2>
+ <div class="card profile-head">
+  <img class="avatar" src="${safe(avatar(p.avatar_url))}" alt="Profil fotoğrafım">
+  <h2>${safe(p.display_name||p.username||"Kullanıcı")}</h2>
+  <p class="muted">${safe(p.bio||"Kendinden biraz bahset.")}</p>
+  <h3>Hobilerim</h3>
+  ${(p.hobbies||[]).map(h=>`<span class="tag">${safe(h)}</span>`).join("")||"<p class='muted'>Henüz hobi eklemedin.</p>"}
+ </div>
+ <div class="card">
+  <h2>Profili düzenle</h2>
+  <label class="muted">Profil fotoğrafı</label>
+  <input class="field" id="photo" type="file" accept="image/jpeg,image/png,image/webp">
+  <label class="muted">Görünen ad</label>
+  <input class="field" id="editName" maxlength="40" value="${safe(p.display_name||"")}">
+  <label class="muted">Biyografi</label>
+  <textarea class="field" id="editBio" maxlength="250" rows="3" placeholder="Kendinden bahset...">${safe(p.bio||"")}</textarea>
+  <label class="muted">Hobiler (virgülle ayır)</label>
+  <input class="field" id="editHobbies" maxlength="250" value="${safe((p.hobbies||[]).join(", "))}" placeholder="Müzik, futbol, kitap...">
+  <button class="primary" onclick="saveProfile()">Değişiklikleri Kaydet</button>
+  <div id="profileMessage" class="muted" style="margin-top:12px"></div>
+ </div>
+ <button class="secondary" onclick="logout()">Çıkış Yap</button>`;
+}
+async function saveProfile(){
+ const msg=document.getElementById("profileMessage");
+ const name=document.getElementById("editName").value.trim();
+ const bio=document.getElementById("editBio").value.trim();
+ const hobbies=document.getElementById("editHobbies").value.split(",").map(x=>x.trim()).filter(Boolean).slice(0,20);
+ if(!name){msg.textContent="Görünen ad boş olamaz.";return}
+ msg.textContent="Kaydediliyor...";
+ let avatarUrl=myProfile.avatar_url||null;
+ const file=document.getElementById("photo").files[0];
+ if(file){
+  if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>3*1024*1024){
+   msg.textContent="JPG, PNG veya WEBP seç. Fotoğraf en fazla 3 MB olabilir.";return;
+  }
+  const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
+  const path=`${currentUser.id}/${crypto.randomUUID()}.${ext}`;
+  const {error:uploadError}=await db.storage.from("profile-photos").upload(path,file,{contentType:file.type,upsert:false});
+  if(uploadError){msg.textContent="Fotoğraf yüklenemedi: "+uploadError.message;return}
+  const {data}=db.storage.from("profile-photos").getPublicUrl(path);
+  avatarUrl=data.publicUrl;
+ }
+ const {data,error}=await db.from("profiles").update({
+  display_name:name,bio, hobbies,avatar_url:avatarUrl
+ }).eq("id",currentUser.id).select().single();
+ if(error){msg.textContent="Kaydedilemedi: "+error.message;return}
+ myProfile=data;
+ document.getElementById("headerName").textContent=name;
+ msg.textContent="Profilin güncellendi!";
+ showProfile();
+}
+async function showWallet(){
+ const area=document.getElementById("content");
+ area.innerHTML="<h2>Jetonlarım</h2><div class='card'>Bakiye yükleniyor...</div>";
+ const {data,error}=await db.from("wallets").select("balance").eq("user_id",currentUser.id).maybeSingle();
+ if(error){area.innerHTML=`<h2>Jetonlarım</h2><div class="card">${safe(error.message)}</div>`;return}
+ const balance=data?.balance??0;
+ const {data:ledger}=await db.from("wallet_ledger").select("amount,description,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(20);
+ area.innerHTML=`<h2>Jetonlarım</h2>
+ <div class="card profile-head"><div style="font-size:42px">🪙</div><div class="muted">Mevcut bakiyen</div><div style="font-size:35px;font-weight:bold;color:#df4386">${safe(balance)}</div></div>
+ <h3>Hareketler</h3>
+ ${ledger?.length?ledger.map(x=>`<div class="card"><strong>${safe(x.description||"Jeton hareketi")}</strong><p class="muted">${safe(x.amount)} jeton · ${new Date(x.created_at).toLocaleDateString("tr-TR")}</p></div>`).join(""):"<div class='card muted'>Henüz jeton hareketi yok.</div>"}
+ <p class="muted">Bu bölüm mevcut bakiyeni gösterir. Gerçek para yükleme veya çekme işlemi bulunmaz.</p>`;
+}
 async function logout(){
-const {error}=await db.auth.signOut();
-if(error){alert(error.message);return;}
-location.reload();
+ await db.auth.signOut();
+ currentUser=null;myProfile=null;
+ document.getElementById("app").classList.add("hidden");
+ document.getElementById("auth").classList.remove("hidden");
+ showLogin();
 }
-
-db.auth.getSession().then(({data})=>{
-if(data.session)showApp(data.session.user);
-});
+(async()=>{
+ const {data}=await db.auth.getSession();
+ if(data.session)await startApp(data.session.user);
+})();
 </script>
 </body>
 </html>
