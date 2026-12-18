@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -53,7 +54,7 @@ nav button.active{color:#df4386;font-weight:bold}
 .chat-header-info{min-width:0;flex:1}
 .chat-header-info strong{display:block;font-size:16px;margin-bottom:4px}
 .chat-area{height:65vh;min-height:400px;max-height:650px;overflow-y:auto;background:#fffafd;border:1px solid #f3e3eb;border-radius:15px;padding:16px;margin-bottom:12px}
-.bubble{max-width:82%;padding:11px 13px;border-radius:15px;margin:8px 0;overflow-wrap:anywhere;white-space:pre-wrap}
+.bubble{max-width:82%;padding:9px 11px;border-radius:15px;margin:8px 0;overflow-wrap:anywhere;white-space:pre-wrap;font-size:12px;line-height:1.45}
 .bubble.mine{background:#e94b91;color:white;margin-left:auto;border-bottom-right-radius:4px}
 .bubble.theirs{background:#f1e7ed;color:#30232b;margin-right:auto;border-bottom-left-radius:4px}
 .bubble-time{font-size:10px;opacity:.7;margin-top:5px;text-align:right}
@@ -62,6 +63,7 @@ nav button.active{color:#df4386;font-weight:bold}
 .chat-compose{display:flex;gap:8px;align-items:center}
 .chat-compose input{flex:1;min-width:0;margin:0}
 .chat-compose button{padding:13px 17px;background:#e94b91;color:white;border-radius:11px}
+.gift-button{padding:10px 13px;border-radius:10px;background:#fff0f6;color:#c3437d;font-weight:bold;white-space:nowrap}
 @media(max-width:480px){
 main{padding:12px}
 .chat-area{height:62vh;min-height:380px;padding:12px}
@@ -397,7 +399,7 @@ ${(data.hobbies||[]).map(h=>`<span class="tag">${safe(h)}</span>`).join("")}
 
 /* ARKADAŞLAR */
 async function getProfile(id){
-const {data}=await db.from("profiles").select("id,display_name,avatar_url,age").eq("id",id).maybeSingle();
+const {data}=await db.from("profiles").select("id,display_name,avatar_url,age,gender").eq("id",id).maybeSingle();
 return data;
 }
 
@@ -592,12 +594,15 @@ activeConversationId=conversationId;
 activeChatFriend=friendId;
 const p=await getProfile(friendId);
 const name=p?.display_name||"Arkadaş";
+const canSendGift=myProfile?.gender==="Erkek"&&p?.gender==="Kadın";
+
 $("content").innerHTML=`
 <button class="secondary" onclick="showMessages()">← Mesajlara dön</button>
 <div class="chat-header">
 <img class="avatar" src="${safe(avatar(p?.avatar_url))}" alt="">
 <div class="chat-header-info"><strong>${safe(name)}</strong>
 <div class="muted">TANIŞALIM sohbeti</div></div>
+${canSendGift?'<button class="gift-button" onclick="openGiftMenu()">🎁 Hediye</button>':""}
 </div>
 <div class="chat-area" id="chatArea">Mesajlar yükleniyor...</div>
 <div class="chat-compose">
@@ -607,6 +612,65 @@ $("content").innerHTML=`
 <div class="muted" style="margin-top:8px">Erkek kullanıcı kadın kullanıcıya mesaj gönderdiğinde 1 jeton aktarılır. Kadın kullanıcıdan jeton kesilmez.</div>`;
 await loadChatMessages();
 chatTimer=setInterval(loadChatMessages,3000);
+}
+
+/* HEDİYE GÖNDERME */
+async function openGiftMenu(){
+if(!activeChatFriend||!currentUser)return;
+if(myProfile?.gender!=="Erkek"){
+alert("Hediye gönderme seçeneği yalnızca erkek kullanıcılar içindir.");
+return;
+}
+
+const friend=await getProfile(activeChatFriend);
+if(friend?.gender!=="Kadın"){
+alert("Hediye yalnızca kadın arkadaşlara gönderilebilir.");
+return;
+}
+
+const choice=prompt(
+"🎁 HEDİYE SEÇ\n\n"+
+"1 - 🌹 Gül (5 jeton)\n"+
+"2 - ❤️ Kalp (10 jeton)\n"+
+"3 - ⭐ Yıldız (20 jeton)\n"+
+"4 - 💎 Elmas (50 jeton)\n\n"+
+"Göndermek istediğin hediyenin numarasını yaz:"
+);
+
+if(choice===null)return;
+
+const gifts={
+"1":{code:"rose",name:"🌹 Gül",price:5},
+"2":{code:"heart",name:"❤️ Kalp",price:10},
+"3":{code:"star",name:"⭐ Yıldız",price:20},
+"4":{code:"diamond",name:"💎 Elmas",price:50}
+};
+
+const gift=gifts[choice.trim()];
+if(!gift){
+alert("Geçersiz hediye seçimi.");
+return;
+}
+
+if(!confirm(gift.name+" hediyesini "+gift.price+" jeton karşılığında göndermek istiyor musun?"))return;
+
+const {data,error}=await db.rpc("send_gift_with_tokens",{
+p_receiver_id:activeChatFriend,
+p_gift_code:gift.code
+});
+
+if(error){
+console.error("Hediye gönderme hatası:",error);
+if(error.message?.includes("Yetersiz jeton")){
+alert("Bu hediyeyi göndermek için yeterli jetonun yok.");
+}else{
+alert("Hediye gönderilemedi: "+error.message);
+}
+return;
+}
+
+alert(gift.name+" hediyesi başarıyla gönderildi!");
+await updateNotificationBadge();
 }
 
 /* OKUNDU BİLGİSİ */
@@ -623,10 +687,7 @@ if(!activeConversationId||chatLoading)return;
 chatLoading=true;
 try{
 const conversationId=activeConversationId;
-
-/* Karşı tarafın mesajlarını okundu olarak işaretle */
 await markChatAsRead(conversationId);
-
 if(activeConversationId!==conversationId)return;
 
 const {data,error}=await db.from("messages")
