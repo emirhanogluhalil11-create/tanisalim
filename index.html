@@ -265,10 +265,12 @@ document.body.appendChild(popup);
 
 async function checkAdminWarnings(){
 if(!currentUser||warningCheckRunning||$("warningPopup"))return;
+
 warningCheckRunning=true;
 
 try{
 const userId=currentUser.id;
+
 const {data,error}=await db.from("notifications")
 .select("id,message")
 .eq("user_id",userId)
@@ -277,18 +279,22 @@ const {data,error}=await db.from("notifications")
 .order("created_at",{ascending:true})
 .limit(1);
 
-if(error){console.error("Uyarılar alınamadı:",error);return}
+if(error){
+console.error("Uyarılar alınamadı:",error);
+return;
+}
+
 if(!data||data.length===0)return;
 
 const warning=data[0];
-const {error:updateError}=await db.from("notifications")
-.update({is_read:true})
-.eq("id",warning.id)
-.eq("user_id",userId)
-.eq("is_read",false);
+
+const {error:updateError}=await db.rpc(
+"mark_notification_read",
+{notification_id:warning.id}
+);
 
 if(updateError){
-console.error("Uyarı okundu olarak işaretlenemedi:",updateError);
+console.error("Uyarı okundu yapılamadı:",updateError);
 return;
 }
 
@@ -296,6 +302,9 @@ if(currentUser&&currentUser.id===userId){
 showWarningPopup(warning.message);
 await updateNotificationBadge();
 }
+
+}catch(e){
+console.error("Yönetici uyarısı hatası:",e);
 }finally{
 warningCheckRunning=false;
 }
