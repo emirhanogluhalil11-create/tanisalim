@@ -57,7 +57,7 @@ nav button.active{color:#df4386;font-weight:bold}
 .bubble.mine{background:#e94b91;color:white;margin-left:auto;border-bottom-right-radius:4px}
 .bubble.theirs{background:#f1e7ed;color:#30232b;margin-right:auto;border-bottom-left-radius:4px}
 .bubble-time{font-size:10px;opacity:.7;margin-top:5px;text-align:right}
-.message-status{font-size:12px;font-weight:bold;margin-left:5px;letter-spacing:-2px;color:#f8dce9}
+.message-status{font-size:11px;font-weight:bold;margin-left:5px;color:#f8dce9;letter-spacing:normal}
 .message-status.read{color:#65d5ff}
 .chat-compose{display:flex;gap:8px;align-items:center}
 .chat-compose input{flex:1;min-width:0;margin:0}
@@ -706,7 +706,7 @@ area.innerHTML="<div class='empty'>Henüz mesaj yok. İlk mesajı sen gönder!</
 area.innerHTML=data.map(m=>{
 const mine=m.sender_id===currentUser.id;
 const status=mine
-?`<span class="message-status ${m.read_at?"read":""}" title="${m.read_at?"Okundu":"Henüz okunmadı"}">✓✓</span>`
+?`<span class="message-status ${m.read_at?"read":""}">${m.read_at?"Okundu":"Gönderildi"}</span>`
 :"";
 
 return `<div class="bubble ${mine?"mine":"theirs"}">
