@@ -81,24 +81,43 @@ nav button.active{color:#df4386;font-weight:bold}
 .warningBox{background:white;border-radius:20px;padding:25px;width:100%;max-width:360px;text-align:center;box-shadow:0 10px 40px #0003}
 .warningBox h2{color:#d97706}
 .warningBox p{line-height:1.6;color:#44333b;overflow-wrap:anywhere}
-.chat-item{display:flex;gap:12px;align-items:center;padding:13px;background:white;border:1px solid #f3e3eb;border-radius:14px;margin-bottom:10px;cursor:pointer}
-.chat-item:hover{background:#fff5f9}
-.unread-message{color:#df4386;font-weight:bold;font-size:13px;margin-top:5px}
-.chat-header{display:flex;align-items:center;gap:12px;background:white;padding:13px;border:1px solid #f3e3eb;border-radius:15px;margin:12px 0}
-.chat-header .avatar{width:52px;height:52px}
+
+/* MESAJLAR - MODERN TASARIM */
+.chat-page{padding-bottom:15px}
+.chat-page-heading{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 17px}
+.chat-page-heading h2{font-size:25px;margin:0;color:#30232b;letter-spacing:-.5px}
+.chat-page-heading span{font-size:11px;color:#b17b96;background:#fff0f6;padding:8px 11px;border-radius:20px}
+.chat-list{display:flex;flex-direction:column;gap:10px}
+.chat-item{display:flex;align-items:center;gap:12px;padding:14px;background:#fff;border:1px solid #f1e4eb;border-radius:17px;cursor:pointer;transition:.2s;box-shadow:0 4px 14px #6d34500a}
+.chat-item:hover{border-color:#e8bfd2;background:#fffafd;transform:translateY(-1px)}
+.chat-item .avatar{width:55px;height:55px;border-radius:17px}
+.chat-item .userinfo{min-width:0;flex:1}
+.chat-item .userinfo strong{display:block;font-size:14px;color:#382b34;margin-bottom:6px}
+.chat-preview{display:block;font-size:12px;color:#9a8993;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.chat-meta{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex-shrink:0}
+.chat-date{font-size:10px;color:#aa9ba3}
+.unread-message{background:#e94b91;color:white;font-size:10px;font-weight:800;min-width:21px;height:21px;padding:0 6px;border-radius:20px;display:flex;align-items:center;justify-content:center}
+.chat-header{display:flex;align-items:center;gap:11px;background:#fff;padding:13px;border:1px solid #f0e2e9;border-radius:17px;margin:12px 0;box-shadow:0 4px 14px #6d345008}
+.chat-header .avatar{width:48px;height:48px;border-radius:15px}
 .chat-header-info{min-width:0;flex:1}
-.chat-header-info strong{display:block;font-size:16px;margin-bottom:4px}
-.chat-area{height:65vh;min-height:400px;max-height:650px;overflow-y:auto;background:#fffafd;border:1px solid #f3e3eb;border-radius:15px;padding:16px;margin-bottom:12px}
-.bubble{max-width:82%;padding:9px 11px;border-radius:15px;margin:8px 0;overflow-wrap:anywhere;white-space:pre-wrap;font-size:12px;line-height:1.45}
-.bubble.mine{background:#e94b91;color:white;margin-left:auto;border-bottom-right-radius:4px}
-.bubble.theirs{background:#f1e7ed;color:#30232b;margin-right:auto;border-bottom-left-radius:4px}
-.bubble-time{font-size:10px;opacity:.7;margin-top:5px;text-align:right}
-.message-status{font-size:11px;font-weight:bold;margin-left:5px;color:#f8dce9;letter-spacing:normal}
-.message-status.read{color:#65d5ff}
-.chat-compose{display:flex;gap:8px;align-items:center}
-.chat-compose input{flex:1;min-width:0;margin:0}
-.chat-compose button{padding:13px 17px;background:#e94b91;color:white;border-radius:11px}
-.gift-button{padding:10px 13px;border-radius:10px;background:#fff0f6;color:#c3437d;font-weight:bold;white-space:nowrap}
+.chat-header-info strong{display:block;font-size:15px;color:#382b34;margin-bottom:4px;overflow-wrap:anywhere}
+.chat-header-info .muted{font-size:11px}
+.chat-area{height:62vh;min-height:390px;max-height:650px;overflow-y:auto;background:linear-gradient(180deg,#fffafd,#fff7fb);border:1px solid #f0e2e9;border-radius:18px;padding:16px 13px;margin-bottom:12px;scroll-behavior:smooth}
+.chat-area::-webkit-scrollbar{width:4px}
+.chat-area::-webkit-scrollbar-thumb{background:#e9c6d7;border-radius:10px}
+.chat-area .empty{margin-top:120px}
+.bubble{width:fit-content;max-width:82%;padding:11px 13px;border-radius:17px;margin:9px 0;overflow-wrap:anywhere;white-space:pre-wrap;font-size:13px;line-height:1.55;box-shadow:0 2px 7px #54223b08}
+.bubble.mine{background:linear-gradient(135deg,#ed65a2,#d94489);color:white;margin-left:auto;border-bottom-right-radius:5px}
+.bubble.theirs{background:white;color:#40313a;margin-right:auto;border:1px solid #f0e6eb;border-bottom-left-radius:5px}
+.bubble-time{font-size:10px;opacity:.75;margin-top:6px;text-align:right;display:flex;justify-content:flex-end;align-items:center;gap:5px}
+.message-status{font-size:10px;font-weight:700;color:#ffe4f0}
+.message-status.read{color:#b9f2ff}
+.chat-compose{display:flex;gap:8px;align-items:center;padding:8px;background:#fff;border:1px solid #f0e2e9;border-radius:16px;box-shadow:0 4px 15px #6d34500a}
+.chat-compose input{flex:1;min-width:0;margin:0;padding:12px 13px;border:0!important;outline:none;background:transparent!important;box-shadow:none!important;font-size:13px}
+.chat-compose button{padding:12px 17px;background:linear-gradient(110deg,#e94b91,#c3437d);color:white;border-radius:12px;font-size:12px;font-weight:700}
+.gift-button{padding:10px 12px;border-radius:11px;background:#fff0f6;color:#c3437d;font-weight:bold;font-size:12px;white-space:nowrap}
+.chat-back{width:100%;padding:11px 13px;border-radius:12px;background:#fff;color:#a34d78;border:1px solid #f0dce7;text-align:left;font-size:12px;font-weight:700}
+.chat-info-note{font-size:10px;line-height:1.5;color:#a18d98;text-align:center;margin:9px 5px}
 
 /* PROFİLİM */
 .profile-summary{text-align:center;padding:26px 20px 24px;margin-bottom:18px}
@@ -181,7 +200,7 @@ nav button.active{color:#df4386;font-weight:bold}
 .wallet-message{font-size:11px;line-height:1.5;text-align:center;margin:10px 0;color:#927b4d;min-height:16px}
 .wallet-buy-note{margin:12px 0 0;padding:12px;border-radius:12px;background:#f5f0e5;color:#8b7958;font-size:11px;line-height:1.5}
 
-/* KEŞFET - SADE VE MODERN */
+/* KEŞFET */
 .discover-head{margin:4px 0 20px}
 .discover-title-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .discover-title{font-size:25px;font-weight:800;color:#30232b;margin:0}
@@ -212,7 +231,7 @@ nav button.active{color:#df4386;font-weight:bold}
 .discover-add:disabled{background:#f2e9ee;color:#9c8994}
 .discover-empty{grid-column:1/-1;text-align:center;padding:30px 15px;background:#fff;border:1px dashed #ecd6e1;border-radius:16px;color:#9a8792;font-size:13px}
 
-/* ARKADAŞLAR - MOR PREMIUM TASARIM */
+/* ARKADAŞLAR */
 .friends-page{padding-bottom:15px}
 .friends-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:3px 1px 16px}
 .friends-heading h2{margin:0;font-size:25px;color:#292039;letter-spacing:-.5px}
@@ -259,6 +278,7 @@ nav button.active{color:#df4386;font-weight:bold}
 .friends-add-button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:16px;padding:14px;border-radius:13px;background:linear-gradient(105deg,#7043a0,#8b5db4);color:#fff;font-size:12px;font-weight:800;box-shadow:0 6px 15px #7043a022;transition:.2s}
 .friends-add-button:hover{transform:translateY(-1px);box-shadow:0 9px 18px #7043a033}
 .friends-count-badge{font-size:10px;color:#8a7899;background:#f3edf7;padding:4px 7px;border-radius:20px}
+
 @media(max-width:420px){
 .friends-hero{padding:19px 17px}
 .friends-hero-count{font-size:39px}
@@ -273,7 +293,6 @@ nav button.active{color:#df4386;font-weight:bold}
 .friend-row{flex-wrap:wrap}
 .friend-row-actions{width:100%;justify-content:flex-end}
 }
-
 @media(max-width:420px){
 .wallet-hero{padding:21px 17px}
 .wallet-balance-number{font-size:37px}
@@ -291,7 +310,19 @@ nav button.active{color:#df4386;font-weight:bold}
 .discover-card{padding:14px}
 .discover-title{font-size:23px}
 }
-@media(max-width:480px){main{padding:12px}.chat-area{height:62vh;min-height:380px;padding:12px}.chat-header .avatar{width:48px;height:48px}.profile-summary{padding:22px 15px}.profile-summary .profile-avatar{width:104px;height:104px}.profile-edit-card{padding:16px}}
+@media(max-width:480px){
+main{padding:12px}
+.chat-area{height:61vh;min-height:360px;padding:13px 10px}
+.chat-header .avatar{width:45px;height:45px}
+.chat-item{padding:12px;gap:10px}
+.chat-item .avatar{width:49px;height:49px;border-radius:15px}
+.bubble{max-width:88%;font-size:13px}
+.chat-compose{gap:5px;padding:6px}
+.chat-compose button{padding:12px}
+.profile-summary{padding:22px 15px}
+.profile-summary .profile-avatar{width:104px;height:104px}
+.profile-edit-card{padding:16px}
+}
 </style>
 </head>
 <body>
@@ -598,7 +629,7 @@ if(tab==="wallet")await showWallet();
 if(tab==="messages")await showMessages();
 }
 
-/* KEŞFET - YENİ TASARIM */
+/* KEŞFET */
 async function showDiscover(){
 $("content").innerHTML=`
 <div class="discover-head">
@@ -731,7 +762,7 @@ ${(data.hobbies||[]).map(h=>`<span class="tag">${safe(h)}</span>`).join("")}
 </div>`;
 }
 
-/* ARKADAŞLAR - YENİ PREMIUM TASARIM */
+/* ARKADAŞLAR */
 async function getProfile(id){
 const {data}=await db.from("profiles").select("id,display_name,avatar_url,age,gender").eq("id",id).maybeSingle();
 return data;
@@ -1127,37 +1158,81 @@ activeChatFriend=null;
 async function showMessages(){
 stopChatPolling();
 $("content").innerHTML=`
-<h2>Mesajlar</h2>
-<div class="notice">Yalnızca arkadaşlarınla mesajlaşabilirsin.</div>
-<div id="chatList">Konuşmalar yükleniyor...</div>`;
+<div class="chat-page">
+ <div class="chat-page-heading">
+  <h2>Mesajlar</h2>
+  <span>✦ Özel sohbetlerin</span>
+ </div>
+ <div class="notice">♡ Yalnızca arkadaşlarınla mesajlaşabilirsin.</div>
+ <div id="chatList" class="chat-list">
+  <div class="card empty">Konuşmalar yükleniyor...</div>
+ </div>
+</div>`;
+
 const {data:members,error}=await db.from("conversation_members")
 .select("conversation_id").eq("user_id",currentUser.id);
-if(error){$("chatList").innerHTML="Konuşmalar yüklenemedi. Lütfen tekrar dene.";return}
-if(!members?.length){
-$("chatList").innerHTML="<div class='card empty'>Henüz konuşman yok. Arkadaşlar bölümünden bir arkadaşına mesaj gönderebilirsin.</div>";
+
+if(error){
+$("chatList").innerHTML="<div class='card empty'>Konuşmalar yüklenemedi. Lütfen tekrar dene.</div>";
 return;
 }
+
+if(!members?.length){
+$("chatList").innerHTML="<div class='friends-empty'><div class='friends-empty-icon'>✉</div><strong>Henüz mesajın yok</strong>Arkadaşlar bölümünden bir arkadaşına mesaj gönderebilirsin.</div>";
+return;
+}
+
 let html="";
+
 for(const item of members){
 const cid=item.conversation_id;
+
 const {data:otherMembers,error:memberError}=await db.from("conversation_members")
 .select("user_id").eq("conversation_id",cid).neq("user_id",currentUser.id);
+
 if(memberError||!otherMembers?.length)continue;
+
 const friendId=otherMembers[0].user_id;
 const p=await getProfile(friendId);
+
 const {data:messages}=await db.from("messages")
-.select("content,created_at,sender_id").eq("conversation_id",cid).order("created_at",{ascending:false}).limit(1);
+.select("content,created_at,sender_id")
+.eq("conversation_id",cid)
+.order("created_at",{ascending:false}).limit(1);
+
 const last=messages?.[0];
+
 const {count:unreadCount,error:unreadError}=await db.from("messages")
-.select("id",{count:"exact",head:true}).eq("conversation_id",cid).neq("sender_id",currentUser.id).is("read_at",null);
+.select("id",{count:"exact",head:true})
+.eq("conversation_id",cid)
+.neq("sender_id",currentUser.id)
+.is("read_at",null);
+
 const hasUnread=!unreadError&&(unreadCount||0)>0;
-html+=`<div class="chat-item" onclick="openExistingChat('${safe(cid)}','${safe(friendId)}')">
-<img class="avatar" src="${safe(avatar(p?.avatar_url))}">
-<div class="userinfo"><strong>${safe(p?.display_name||"Arkadaş")}</strong>
-${hasUnread?`<div class="unread-message">Açılmamış mesaj${unreadCount>1?` (${unreadCount})`:""}</div>`:`<div class="muted">${safe(last?.content||"Henüz mesaj yok")}</div>`}
-</div></div>`;
+
+const date=last?.created_at
+?new Date(last.created_at).toLocaleDateString("tr-TR",{day:"2-digit",month:"2-digit"})
+:"";
+
+const preview=last
+?(last.sender_id===currentUser.id?"Sen: ":"")+last.content
+:"Henüz mesaj yok";
+
+html+=`
+<div class="chat-item" onclick="openExistingChat('${safe(cid)}','${safe(friendId)}')">
+ <img class="avatar" src="${safe(avatar(p?.avatar_url))}" alt="">
+ <div class="userinfo">
+  <strong>${safe(p?.display_name||"Arkadaş")}</strong>
+  <span class="chat-preview">${safe(preview)}</span>
+ </div>
+ <div class="chat-meta">
+  <span class="chat-date">${safe(date)}</span>
+  ${hasUnread?`<span class="unread-message">${unreadCount>99?"99+":unreadCount}</span>`:""}
+ </div>
+</div>`;
 }
-$("chatList").innerHTML=html||"<div class='card empty'>Henüz konuşman yok. Arkadaşlar bölümünden mesaj başlatabilirsin.</div>";
+
+$("chatList").innerHTML=html||"<div class='friends-empty'><strong>Henüz konuşman yok</strong>Arkadaşlar bölümünden mesaj başlatabilirsin.</div>";
 }
 
 async function openChatWith(friendId){
@@ -1173,25 +1248,43 @@ await openExistingChat(conversationId,friendId);
 
 async function openExistingChat(conversationId,friendId){
 stopChatPolling();
+
 activeConversationId=conversationId;
 activeChatFriend=friendId;
+
 const p=await getProfile(friendId);
 const name=p?.display_name||"Arkadaş";
 const canSendGift=myProfile?.gender==="Erkek"&&p?.gender==="Kadın";
 
 $("content").innerHTML=`
-<button class="secondary" onclick="showMessages()">← Mesajlara dön</button>
-<div class="chat-header">
-<img class="avatar" src="${safe(avatar(p?.avatar_url))}" alt="">
-<div class="chat-header-info"><strong>${safe(name)}</strong><div class="muted">TANIŞALIM sohbeti</div></div>
-${canSendGift?'<button class="gift-button" onclick="openGiftMenu()">🎁 Hediye</button>':""}
-</div>
-<div class="chat-area" id="chatArea">Mesajlar yükleniyor...</div>
-<div class="chat-compose">
-<input class="field" id="chatInput" maxlength="2000" placeholder="Mesajını yaz..." onkeydown="if(event.key==='Enter')sendChatMessage()">
-<button onclick="sendChatMessage()">Gönder</button>
-</div>
-<div class="muted" style="margin-top:8px">Erkek kullanıcı kadın kullanıcıya mesaj gönderdiğinde 1 jeton aktarılır. Kadın kullanıcıdan jeton kesilmez.</div>`;
+<div class="chat-page">
+ <button class="chat-back" onclick="showMessages()">← Mesajlara dön</button>
+
+ <div class="chat-header">
+  <img class="avatar" src="${safe(avatar(p?.avatar_url))}" alt="">
+  <div class="chat-header-info">
+   <strong>${safe(name)}</strong>
+   <div class="muted">TANIŞALIM · Özel sohbet</div>
+  </div>
+  ${canSendGift?'<button class="gift-button" onclick="openGiftMenu()">🎁 Hediye</button>':""}
+ </div>
+
+ <div class="chat-area" id="chatArea">
+  <div class="empty">Mesajlar yükleniyor...</div>
+ </div>
+
+ <div class="chat-compose">
+  <input class="field" id="chatInput" maxlength="2000"
+   placeholder="Mesajını yaz..."
+   onkeydown="if(event.key==='Enter')sendChatMessage()">
+  <button onclick="sendChatMessage()">Gönder ↑</button>
+ </div>
+
+ <div class="chat-info-note">
+  Erkek kullanıcı kadın kullanıcıya mesaj gönderdiğinde 1 jeton aktarılır. Kadın kullanıcıdan jeton kesilmez.
+ </div>
+</div>`;
+
 await loadChatMessages();
 chatTimer=setInterval(loadChatMessages,3000);
 }
