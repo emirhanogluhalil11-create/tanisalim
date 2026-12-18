@@ -212,6 +212,68 @@ nav button.active{color:#df4386;font-weight:bold}
 .discover-add:disabled{background:#f2e9ee;color:#9c8994}
 .discover-empty{grid-column:1/-1;text-align:center;padding:30px 15px;background:#fff;border:1px dashed #ecd6e1;border-radius:16px;color:#9a8792;font-size:13px}
 
+/* ARKADAŞLAR - MOR PREMIUM TASARIM */
+.friends-page{padding-bottom:15px}
+.friends-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:3px 1px 16px}
+.friends-heading h2{margin:0;font-size:25px;color:#292039;letter-spacing:-.5px}
+.friends-heading small{display:block;color:#9b91a8;font-size:11px;margin-top:5px}
+.friends-hero{position:relative;overflow:hidden;padding:22px 21px;margin-bottom:17px;border-radius:22px;background:radial-gradient(circle at 88% 8%,#a78bfa30,transparent 35%),radial-gradient(circle at 0 100%,#7c3aed30,transparent 40%),linear-gradient(135deg,#21143b,#171027 65%,#100c1b);border:1px solid #9271c755;box-shadow:0 12px 28px #28134418;color:#fff}
+.friends-hero:before{content:"";position:absolute;width:170px;height:170px;border:1px solid #d9c7ff1c;border-radius:50%;right:-65px;top:-90px;box-shadow:0 0 0 18px #d9c7ff08,0 0 0 38px #d9c7ff06;pointer-events:none}
+.friends-hero-top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.friends-hero-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#c7b6e8;font-weight:bold}
+.friends-hero-icon{width:38px;height:38px;border:1px solid #c6a9ff35;background:#ffffff0c;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:18px;color:#e3d4ff}
+.friends-hero-bottom{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin-top:17px}
+.friends-hero-count{font-size:43px;line-height:1;font-weight:900;letter-spacing:-2px;color:#fff}
+.friends-hero-caption{font-size:12px;color:#c6b8dc;margin-top:7px}
+.friends-hero-note{font-size:11px;color:#c9b8e5;text-align:right;line-height:1.5}
+.friends-tabs{display:flex;gap:5px;padding:5px;background:#f0eaf7;border:1px solid #e8dff1;border-radius:13px;margin-bottom:14px}
+.friends-tab{flex:1;min-width:0;padding:11px 5px;border-radius:9px;background:transparent;color:#81738e;font-size:11px;font-weight:700;transition:.2s}
+.friends-tab.active{background:#fff;color:#6738a2;box-shadow:0 2px 8px #3c235312}
+.friends-search{position:relative;margin-bottom:17px}
+.friends-search input{width:100%;padding:14px 15px 14px 42px;border:1px solid #e9e1ef;border-radius:13px;background:#fff;color:#40364b;outline:none;font-size:13px;box-shadow:0 4px 13px #30203d08}
+.friends-search input:focus{border-color:#b49acb;box-shadow:0 0 0 3px #8b5bb015}
+.friends-search span{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:18px;color:#9d8bac}
+.friends-section-label{display:flex;align-items:center;justify-content:space-between;margin:0 2px 10px;color:#5a4a69;font-size:12px;font-weight:800}
+.friends-section-label small{font-weight:500;color:#a295ad;font-size:10px}
+.friends-list{display:flex;flex-direction:column;gap:9px}
+.friend-row{display:flex;align-items:center;gap:12px;padding:12px;background:#fff;border:1px solid #eee7f2;border-radius:15px;box-shadow:0 4px 13px #33204407;min-width:0;transition:border-color .2s,transform .2s}
+.friend-row:hover{border-color:#d9c9e8;transform:translateY(-1px)}
+.friend-row .avatar{width:54px;height:54px;border-radius:15px;background:#f0e9f7}
+.friend-row-info{flex:1;min-width:0}
+.friend-row-info strong{display:block;font-size:13px;color:#382b45;overflow-wrap:anywhere;margin-bottom:5px}
+.friend-row-info small{display:block;font-size:11px;color:#9c90a5}
+.friend-row-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:5px}
+.friend-status{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border-radius:20px;background:#f2edf7;color:#80639c;font-size:10px;font-weight:700}
+.friend-status:before{content:"";width:5px;height:5px;border-radius:50%;background:#a78ac5}
+.friend-status.accepted{background:#edf7f0;color:#4f8a67}
+.friend-status.accepted:before{background:#62ad7e}
+.friend-row-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.friend-icon-btn{width:37px;height:37px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:#f2edf8;color:#70469b;font-size:17px;transition:.2s}
+.friend-icon-btn:hover{background:#e8ddf3}
+.friend-accept{padding:9px 11px;border-radius:9px;background:#7043a0;color:#fff;font-size:10px;font-weight:800}
+.friend-reject{padding:9px 10px;border-radius:9px;background:#f7f1f5;color:#9a6f83;font-size:10px;font-weight:800}
+.friend-pending{font-size:10px;color:#9a8ba5;background:#f5f1f7;border-radius:9px;padding:8px}
+.friends-empty{padding:28px 16px;text-align:center;border:1px dashed #e4d9ec;border-radius:15px;background:#fff;color:#95869e;font-size:12px;line-height:1.7}
+.friends-empty-icon{font-size:27px;color:#a88ac4;margin-bottom:8px}
+.friends-empty strong{display:block;color:#5d4b6d;font-size:13px;margin-bottom:5px}
+.friends-add-button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:16px;padding:14px;border-radius:13px;background:linear-gradient(105deg,#7043a0,#8b5db4);color:#fff;font-size:12px;font-weight:800;box-shadow:0 6px 15px #7043a022;transition:.2s}
+.friends-add-button:hover{transform:translateY(-1px);box-shadow:0 9px 18px #7043a033}
+.friends-count-badge{font-size:10px;color:#8a7899;background:#f3edf7;padding:4px 7px;border-radius:20px}
+@media(max-width:420px){
+.friends-hero{padding:19px 17px}
+.friends-hero-count{font-size:39px}
+.friends-tab{font-size:10px;padding:10px 3px}
+.friend-row{gap:9px;padding:10px}
+.friend-row .avatar{width:48px;height:48px;border-radius:13px}
+.friend-row-actions{gap:4px}
+.friend-accept,.friend-reject{padding:8px 9px;font-size:9px}
+.friend-icon-btn{width:34px;height:34px}
+}
+@media(max-width:360px){
+.friend-row{flex-wrap:wrap}
+.friend-row-actions{width:100%;justify-content:flex-end}
+}
+
 @media(max-width:420px){
 .wallet-hero{padding:21px 17px}
 .wallet-balance-number{font-size:37px}
@@ -304,6 +366,8 @@ let currentUser=null;
 let myProfile=null;
 let profiles=[];
 let requests=[];
+let friendsData=[];
+let friendsView="all";
 let warningTimer=null;
 let warningCheckRunning=false;
 let activeTab="discover";
@@ -667,50 +731,157 @@ ${(data.hobbies||[]).map(h=>`<span class="tag">${safe(h)}</span>`).join("")}
 </div>`;
 }
 
-/* ARKADAŞLAR */
+/* ARKADAŞLAR - YENİ PREMIUM TASARIM */
 async function getProfile(id){
 const {data}=await db.from("profiles").select("id,display_name,avatar_url,age,gender").eq("id",id).maybeSingle();
 return data;
 }
 
 async function showFriends(){
-$("content").innerHTML="<h2>Arkadaşlar</h2><div class='card'>Yükleniyor...</div>";
+friendsView="all";
+$("content").innerHTML=`
+<div class="friends-page">
+ <div class="friends-heading">
+  <div><h2>Arkadaşlarım</h2><small>Bağlantılarını tek bir yerden yönet.</small></div>
+  <span class="friends-count-badge">TANIŞALIM</span>
+ </div>
+ <div class="friends-hero">
+  <div class="friends-hero-top">
+   <span class="friends-hero-label">SOSYAL ÇEVREN</span>
+   <div class="friends-hero-icon">♡</div>
+  </div>
+  <div class="friends-hero-bottom">
+   <div><div class="friends-hero-count" id="friendsTotal">—</div><div class="friends-hero-caption">Toplam arkadaş</div></div>
+   <div class="friends-hero-note">Güzel bağlantılar<br>burada başlar.</div>
+  </div>
+ </div>
+ <div class="friends-tabs">
+  <button class="friends-tab active" data-fview="all" onclick="changeFriendsView('all')">Arkadaşlar</button>
+  <button class="friends-tab" data-fview="incoming" onclick="changeFriendsView('incoming')">Gelen istekler</button>
+  <button class="friends-tab" data-fview="outgoing" onclick="changeFriendsView('outgoing')">Gönderilenler</button>
+ </div>
+ <div class="friends-search">
+  <span>⌕</span>
+  <input id="friendsSearch" type="search" placeholder="İsimle arkadaş ara..." oninput="renderFriendsList()">
+ </div>
+ <div class="friends-section-label"><span id="friendsSectionTitle">Arkadaş listen</span><small id="friendsSectionCount"></small></div>
+ <div class="friends-list" id="friendsList"><div class="friends-empty">Arkadaşların yükleniyor...</div></div>
+ <button class="friends-add-button" onclick="openTab('discover',document.querySelector('[data-tab=discover]'))"><span>＋</span> Yeni Arkadaşlar Keşfet</button>
+</div>`;
+
 const {data,error}=await db.from("friend_requests")
 .select("id,requester,addressee,status,created_at")
 .or(`requester.eq.${currentUser.id},addressee.eq.${currentUser.id}`)
 .order("created_at",{ascending:false});
-if(error){$("content").innerHTML="Arkadaşlar yüklenemedi.";return}
+
+if(error){
+$("friendsList").innerHTML="<div class='friends-empty'>Arkadaş bilgileri yüklenemedi. Lütfen tekrar dene.</div>";
+return;
+}
+
 requests=data||[];
+const accepted=requests.filter(r=>r.status==="accepted");
 const incoming=requests.filter(r=>r.addressee===currentUser.id&&r.status==="pending");
 const outgoing=requests.filter(r=>r.requester===currentUser.id&&r.status==="pending");
-const accepted=requests.filter(r=>r.status==="accepted");
-let html="<h2>Arkadaşlar</h2><h3>Gelen istekler</h3>";
-if(!incoming.length)html+="<div class='card muted'>Gelen istek yok.</div>";
-for(const r of incoming){
-const p=await getProfile(r.requester);
-html+=`<div class="card usercard"><img class="avatar" src="${safe(avatar(p?.avatar_url))}">
-<div class="userinfo"><strong>${safe(p?.display_name||"Kullanıcı")}</strong>
-<button class="secondary" onclick="acceptRequest('${safe(r.id)}')">Kabul Et</button>
-<button class="danger" onclick="rejectRequest('${safe(r.id)}')">Reddet</button></div></div>`;
-}
-html+="<h3>Gönderilen istekler</h3>";
-if(!outgoing.length)html+="<div class='card muted'>Gönderilmiş istek yok.</div>";
-for(const r of outgoing){
-const p=await getProfile(r.addressee);
-html+=`<div class="card usercard"><img class="avatar" src="${safe(avatar(p?.avatar_url))}">
-<div class="userinfo"><strong>${safe(p?.display_name||"Kullanıcı")}</strong><span class="muted">İstek bekliyor</span></div></div>`;
-}
-html+="<h3>Arkadaş listem</h3>";
-if(!accepted.length)html+="<div class='card muted'>Henüz arkadaşın yok.</div>";
-for(const r of accepted){
-const id=r.requester===currentUser.id?r.addressee:r.requester;
+
+const ids=[...new Set([
+...accepted.map(r=>r.requester===currentUser.id?r.addressee:r.requester),
+...incoming.map(r=>r.requester),
+...outgoing.map(r=>r.addressee)
+])];
+
+const profileMap={};
+await Promise.all(ids.map(async id=>{
 const p=await getProfile(id);
-html+=`<div class="card usercard"><img class="avatar" src="${safe(avatar(p?.avatar_url))}">
-<div class="userinfo"><strong>${safe(p?.display_name||"Kullanıcı")}</strong>
-<span class="tag">Arkadaş</span>
-<button class="secondary" onclick="openChatWith('${safe(id)}')">✉ Mesaj Gönder</button></div></div>`;
+if(p)profileMap[id]=p;
+}));
+
+friendsData=[
+...accepted.map(r=>{
+const id=r.requester===currentUser.id?r.addressee:r.requester;
+return {...r,friendId:id,profile:profileMap[id],view:"all"};
+}),
+...incoming.map(r=>({...r,friendId:r.requester,profile:profileMap[r.requester],view:"incoming"})),
+...outgoing.map(r=>({...r,friendId:r.addressee,profile:profileMap[r.addressee],view:"outgoing"}))
+];
+
+$("friendsTotal").textContent=accepted.length;
+$("friendsSectionCount").textContent=`${accepted.length} kişi`;
+renderFriendsList();
 }
-$("content").innerHTML=html;
+
+function changeFriendsView(view){
+friendsView=view;
+document.querySelectorAll(".friends-tab").forEach(btn=>{
+btn.classList.toggle("active",btn.dataset.fview===view);
+});
+const titles={
+all:"Arkadaş listen",
+incoming:"Gelen arkadaşlık istekleri",
+outgoing:"Gönderdiğin istekler"
+};
+$("friendsSectionTitle").textContent=titles[view]||titles.all;
+renderFriendsList();
+}
+
+function renderFriendsList(){
+const target=$("friendsList");
+if(!target)return;
+
+const search=($("friendsSearch")?.value||"").toLocaleLowerCase("tr").trim();
+const list=friendsData.filter(item=>{
+if(item.view!==friendsView)return false;
+const name=(item.profile?.display_name||"Kullanıcı").toLocaleLowerCase("tr");
+return name.includes(search);
+});
+
+const count=$("friendsSectionCount");
+if(count)count.textContent=`${list.length} kişi`;
+
+if(!list.length){
+const emptyContent={
+all:["♡","Henüz arkadaşın yok","Keşfet bölümünden yeni insanlarla tanışabilirsin."],
+incoming:["✉","Gelen isteğin yok","Yeni arkadaşlık istekleri burada görünecek."],
+outgoing:["⌁","Gönderilmiş isteğin yok","Gönderdiğin arkadaşlık istekleri burada listelenir."]
+}[friendsView];
+
+target.innerHTML=`<div class="friends-empty"><div class="friends-empty-icon">${emptyContent[0]}</div><strong>${emptyContent[1]}</strong>${emptyContent[2]}</div>`;
+return;
+}
+
+target.innerHTML=list.map(item=>{
+const p=item.profile||{};
+const name=p.display_name||"Kullanıcı";
+const age=p.age?`${safe(p.age)} yaşında`:"TANIŞALIM üyesi";
+let action="";
+
+if(item.view==="all"){
+action=`<button class="friend-icon-btn" title="Mesaj gönder" onclick="openChatWith('${safe(item.friendId)}')">✉</button>`;
+}else if(item.view==="incoming"){
+action=`<div class="friend-row-actions">
+<button class="friend-accept" onclick="acceptRequest('${safe(item.id)}')">Kabul Et</button>
+<button class="friend-reject" onclick="rejectRequest('${safe(item.id)}')">Reddet</button>
+</div>`;
+}else{
+action=`<span class="friend-pending">İstek bekliyor</span>`;
+}
+
+const status=item.view==="all"
+?'<span class="friend-status accepted">Arkadaş</span>'
+:item.view==="incoming"
+?'<span class="friend-status">Sana istek gönderdi</span>'
+:'<span class="friend-status">Yanıt bekleniyor</span>';
+
+return `<div class="friend-row">
+<img class="avatar" src="${safe(avatar(p.avatar_url))}" alt="Profil fotoğrafı">
+<div class="friend-row-info">
+<strong>${safe(name)}</strong>
+<small>${age}</small>
+<div class="friend-row-meta">${status}</div>
+</div>
+${action}
+</div>`;
+}).join("");
 }
 
 async function acceptRequest(id){
@@ -1140,6 +1311,8 @@ currentUser=null;
 myProfile=null;
 profiles=[];
 requests=[];
+friendsData=[];
+friendsView="all";
 myReferralCode="";
 $("app").classList.add("hidden");
 $("auth").classList.remove("hidden");
