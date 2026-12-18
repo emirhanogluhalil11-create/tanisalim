@@ -12,288 +12,91 @@ button,input,textarea,select{font:inherit}
 button{cursor:pointer;border:0}
 .hidden{display:none!important}
 
-/* PROFESYONEL NEON GİRİŞ EKRANI */
+/* GİRİŞ EKRANI */
 #auth{
-min-height:100vh;
-display:flex;
-align-items:center;
-justify-content:center;
+min-height:100vh;display:flex;align-items:center;justify-content:center;
 padding:25px 16px;
 background:
 radial-gradient(ellipse at 12% 20%,#a900ff45,transparent 32%),
 radial-gradient(ellipse at 90% 75%,#ff00a845,transparent 35%),
 radial-gradient(ellipse at 50% 100%,#6b00ff35,transparent 40%),
 linear-gradient(135deg,#07000e 0%,#160020 45%,#090014 100%);
-position:relative;
-overflow:hidden;
-isolation:isolate
+position:relative;overflow:hidden;isolation:isolate
 }
 #auth:before,#auth:after{
-content:"";
-position:absolute;
-border-radius:50%;
-pointer-events:none;
-filter:blur(2px);
-z-index:-1
+content:"";position:absolute;border-radius:50%;pointer-events:none;
+filter:blur(2px);z-index:-1
 }
 #auth:before{
-width:340px;height:340px;
-top:-130px;left:-100px;
+width:340px;height:340px;top:-130px;left:-100px;
 background:radial-gradient(circle,#b500ff35,transparent 70%);
 animation:authFloat 8s ease-in-out infinite alternate
 }
 #auth:after{
-width:420px;height:420px;
-bottom:-190px;right:-140px;
+width:420px;height:420px;bottom:-190px;right:-140px;
 background:radial-gradient(circle,#ff00a52c,transparent 70%);
 animation:authFloat 10s ease-in-out infinite alternate-reverse
 }
-#auth .auth-orb{
-position:absolute;
-border-radius:50%;
-pointer-events:none;
-filter:blur(1px);
-z-index:-1
-}
-#auth .orb-one{
-width:7px;height:7px;top:18%;left:17%;
-background:#ff75f7;
-box-shadow:0 0 20px 7px #d000ff80
-}
-#auth .orb-two{
-width:5px;height:5px;right:15%;top:30%;
-background:#b7a0ff;
-box-shadow:0 0 18px 6px #8c45ff80
-}
-#auth .orb-three{
-width:6px;height:6px;left:25%;bottom:17%;
-background:#ff8bdb;
-box-shadow:0 0 20px 7px #ff00aa70
-}
-@keyframes authFloat{
-from{transform:translate3d(0,0,0) scale(1)}
-to{transform:translate3d(35px,-25px,0) scale(1.15)}
-}
+#auth .auth-orb{position:absolute;border-radius:50%;pointer-events:none;filter:blur(1px);z-index:-1}
+#auth .orb-one{width:7px;height:7px;top:18%;left:17%;background:#ff75f7;box-shadow:0 0 20px 7px #d000ff80}
+#auth .orb-two{width:5px;height:5px;right:15%;top:30%;background:#b7a0ff;box-shadow:0 0 18px 6px #8c45ff80}
+#auth .orb-three{width:6px;height:6px;left:25%;bottom:17%;background:#ff8bdb;box-shadow:0 0 20px 7px #ff00aa70}
+@keyframes authFloat{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(35px,-25px,0) scale(1.15)}}
 #auth .panel{
-position:relative;
-z-index:1;
-width:100%;
-max-width:465px;
-padding:35px 32px 30px;
-border-radius:30px;
-background:linear-gradient(145deg,#ffffff19 0%,#ffffff09 45%,#c000ff0b 100%);
+position:relative;z-index:1;width:100%;max-width:465px;padding:35px 32px 30px;
+border-radius:30px;background:linear-gradient(145deg,#ffffff19 0%,#ffffff09 45%,#c000ff0b 100%);
 border:1px solid #f0b5ff55;
-box-shadow:
-0 25px 90px #0009,
-0 0 55px #a000ff30,
-inset 0 1px 1px #ffffff35,
-inset 0 -1px 1px #ffffff10;
-backdrop-filter:blur(28px);
--webkit-backdrop-filter:blur(28px);
-color:white;
-overflow:hidden
+box-shadow:0 25px 90px #0009,0 0 55px #a000ff30,inset 0 1px 1px #ffffff35,inset 0 -1px 1px #ffffff10;
+backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);color:white;overflow:hidden
 }
 #auth .panel:before{
-content:"";
-position:absolute;
-top:0;left:12%;right:12%;
-height:1px;
-background:linear-gradient(90deg,transparent,#fff,#e28aff,transparent);
-opacity:.8
+content:"";position:absolute;top:0;left:12%;right:12%;height:1px;
+background:linear-gradient(90deg,transparent,#fff,#e28aff,transparent);opacity:.8
 }
-#auth .logo-area{
-display:flex;
-flex-direction:column;
-align-items:center;
-text-align:center;
-margin-bottom:24px
-}
-#auth .logo-heart{
-width:104px;
-height:100px;
-position:relative;
-display:flex;
-align-items:center;
-justify-content:center;
-margin-bottom:8px;
-perspective:300px
-}
-#auth .logo-heart:before{
-content:"";
-position:absolute;
-width:86px;height:86px;
-border-radius:50%;
-background:#bd16ff;
-filter:blur(35px);
-opacity:.55
-}
+#auth .logo-area{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:24px}
+#auth .logo-heart{width:104px;height:100px;position:relative;display:flex;align-items:center;justify-content:center;margin-bottom:8px;perspective:300px}
+#auth .logo-heart:before{content:"";position:absolute;width:86px;height:86px;border-radius:50%;background:#bd16ff;filter:blur(35px);opacity:.55}
 #auth .heart-3d{
-position:relative;
-font-size:76px;
-line-height:1;
-display:block;
-transform:rotate(-8deg) rotateY(-12deg);
-color:#ff6adf;
-background:linear-gradient(145deg,#fff 2%,#ffb5f1 18%,#ff43cf 45%,#b000ff 75%,#6800b9 100%);
--webkit-background-clip:text;
-background-clip:text;
--webkit-text-fill-color:transparent;
-filter:
-drop-shadow(0 3px 0 #9b00bb)
-drop-shadow(0 7px 0 #650080)
-drop-shadow(0 12px 9px #0009)
-drop-shadow(0 0 22px #ed38ffb0);
+position:relative;font-size:76px;line-height:1;display:block;transform:rotate(-8deg) rotateY(-12deg);
+color:#ff6adf;background:linear-gradient(145deg,#fff 2%,#ffb5f1 18%,#ff43cf 45%,#b000ff 75%,#6800b9 100%);
+-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+filter:drop-shadow(0 3px 0 #9b00bb) drop-shadow(0 7px 0 #650080) drop-shadow(0 12px 9px #0009) drop-shadow(0 0 22px #ed38ffb0);
 animation:heartPulse 3s ease-in-out infinite
 }
-@keyframes heartPulse{
-0%,100%{transform:rotate(-8deg) rotateY(-12deg) scale(1)}
-50%{transform:rotate(-5deg) rotateY(12deg) scale(1.07)}
-}
+@keyframes heartPulse{0%,100%{transform:rotate(-8deg) rotateY(-12deg) scale(1)}50%{transform:rotate(-5deg) rotateY(12deg) scale(1.07)}}
 #auth .brand{
-text-align:center;
-font-size:39px;
-font-weight:900;
-font-style:italic;
-letter-spacing:3px;
-margin:0;
-color:#fff;
-text-shadow:
-0 0 8px #fff,
-0 0 17px #ff35f5,
-0 0 35px #a000ff,
-0 0 55px #7c00ff;
+text-align:center;font-size:39px;font-weight:900;font-style:italic;letter-spacing:3px;margin:0;color:#fff;
+text-shadow:0 0 8px #fff,0 0 17px #ff35f5,0 0 35px #a000ff,0 0 55px #7c00ff
 }
-#auth .brand-line{
-width:105px;
-height:3px;
-margin:13px auto 0;
-border-radius:10px;
-background:linear-gradient(90deg,transparent,#e85aff,#ff8ee7,transparent);
-box-shadow:0 0 15px #d000ff
-}
-#auth .subtitle{
-text-align:center;
-color:#f2dafa;
-margin:13px 0 5px;
-font-size:14px;
-letter-spacing:.3px
-}
-#auth .privacy-note{
-display:flex;
-align-items:center;
-justify-content:center;
-gap:7px;
-color:#c9b4d9;
-font-size:12px;
-letter-spacing:.4px;
-margin-top:9px
-}
-#auth .privacy-note span{
-color:#e78bff;
-font-size:14px;
-text-shadow:0 0 12px #cf48ff
-}
-#auth h2{
-text-align:center;
-color:white;
-font-size:23px;
-font-weight:700;
-margin:22px 0;
-text-shadow:0 0 15px #bd43ff50
-}
+#auth .brand-line{width:105px;height:3px;margin:13px auto 0;border-radius:10px;background:linear-gradient(90deg,transparent,#e85aff,#ff8ee7,transparent);box-shadow:0 0 15px #d000ff}
+#auth .subtitle{text-align:center;color:#f2dafa;margin:13px 0 5px;font-size:14px;letter-spacing:.3px}
+#auth .privacy-note{display:flex;align-items:center;justify-content:center;gap:7px;color:#c9b4d9;font-size:12px;letter-spacing:.4px;margin-top:9px}
+#auth .privacy-note span{color:#e78bff;font-size:14px;text-shadow:0 0 12px #cf48ff}
+#auth h2{text-align:center;color:white;font-size:23px;font-weight:700;margin:22px 0;text-shadow:0 0 15px #bd43ff50}
 #auth .field{
-width:100%;
-padding:16px 15px;
-border:1px solid #d99bea55;
-border-radius:14px;
-margin:8px 0 13px;
-background:linear-gradient(110deg,#160c24e8,#21102fe8);
-color:white;
-outline:none;
-transition:.25s;
-box-shadow:inset 0 2px 8px #0002
+width:100%;padding:16px 15px;border:1px solid #d99bea55;border-radius:14px;margin:8px 0 13px;
+background:linear-gradient(110deg,#160c24e8,#21102fe8);color:white;outline:none;transition:.25s;box-shadow:inset 0 2px 8px #0002
 }
 #auth .field::placeholder{color:#bba9c8}
-#auth .field:focus{
-border-color:#e84cff;
-background:#21102fee;
-box-shadow:0 0 0 3px #c000ff18,0 0 20px #c000ff45
-}
+#auth .field:focus{border-color:#e84cff;background:#21102fee;box-shadow:0 0 0 3px #c000ff18,0 0 20px #c000ff45}
 #auth select option{background:#160c24;color:white}
 #auth label{color:#d9c4e8}
 #auth .primary{
-width:100%;
-padding:16px;
-border-radius:15px;
-background:linear-gradient(105deg,#7920e8 0%,#b526ed 48%,#ed36b7 100%);
-color:white;
-font-weight:bold;
-font-size:16px;
-margin:12px 0;
-box-shadow:0 7px 25px #c000ff50,inset 0 1px 1px #ffffff55;
-transition:.25s;
-border:1px solid #ffffff25
+width:100%;padding:16px;border-radius:15px;background:linear-gradient(105deg,#7920e8 0%,#b526ed 48%,#ed36b7 100%);
+color:white;font-weight:bold;font-size:16px;margin:12px 0;box-shadow:0 7px 25px #c000ff50,inset 0 1px 1px #ffffff55;
+transition:.25s;border:1px solid #ffffff25
 }
-#auth .primary:hover{
-transform:translateY(-2px);
-box-shadow:0 10px 32px #e000ff80,inset 0 1px 1px #ffffff55
-}
+#auth .primary:hover{transform:translateY(-2px);box-shadow:0 10px 32px #e000ff80,inset 0 1px 1px #ffffff55}
 #auth .primary:active{transform:scale(.985)}
 #auth .primary:disabled{opacity:.6;cursor:not-allowed}
-#auth .switch{
-text-align:center;
-margin-top:20px;
-color:#d2bfdc;
-font-size:13px
-}
-#auth .switch button{
-background:none;
-color:#ff83ef;
-font-weight:bold;
-padding:3px;
-text-shadow:0 0 12px #ff35e8
-}
-#auth .status{
-color:#ffc3f8;
-text-align:center;
-line-height:1.5;
-font-size:13px;
-margin-top:13px
-}
-#auth .auth-tabs{
-display:flex;
-padding:5px;
-border:1px solid #d99bea44;
-border-radius:16px;
-background:#12091dba;
-margin:25px 0 20px;
-box-shadow:inset 0 2px 8px #0005
-}
-#auth .auth-tab{
-flex:1;
-padding:13px;
-border-radius:12px;
-background:transparent;
-color:#c8b6d2;
-font-weight:bold;
-transition:.25s
-}
-#auth .auth-tab.active{
-background:linear-gradient(100deg,#8d20ff,#e52bdc);
-color:white;
-box-shadow:0 0 18px #c000ff66,inset 0 1px 1px #ffffff55
-}
-#auth .auth-tab:not(.active):hover{
-color:white;
-background:#ffffff0b
-}
-#auth .secure-footer{
-text-align:center;
-color:#8e7a9b;
-font-size:10px;
-margin-top:22px;
-letter-spacing:.5px
-}
+#auth .switch{text-align:center;margin-top:20px;color:#d2bfdc;font-size:13px}
+#auth .switch button{background:none;color:#ff83ef;font-weight:bold;padding:3px;text-shadow:0 0 12px #ff35e8}
+#auth .status{color:#ffc3f8;text-align:center;line-height:1.5;font-size:13px;margin-top:13px}
+#auth .auth-tabs{display:flex;padding:5px;border:1px solid #d99bea44;border-radius:16px;background:#12091dba;margin:25px 0 20px;box-shadow:inset 0 2px 8px #0005}
+#auth .auth-tab{flex:1;padding:13px;border-radius:12px;background:transparent;color:#c8b6d2;font-weight:bold;transition:.25s}
+#auth .auth-tab.active{background:linear-gradient(100deg,#8d20ff,#e52bdc);color:white;box-shadow:0 0 18px #c000ff66,inset 0 1px 1px #ffffff55}
+#auth .auth-tab:not(.active):hover{color:white;background:#ffffff0b}
+#auth .secure-footer{text-align:center;color:#8e7a9b;font-size:10px;margin-top:22px;letter-spacing:.5px}
 @media(max-width:480px){
 #auth{padding:16px;min-height:100svh}
 #auth .panel{padding:27px 20px 24px;border-radius:25px}
@@ -303,7 +106,7 @@ letter-spacing:.5px
 #auth .subtitle{font-size:13px}
 }
 
-/* SİTENİN DİĞER TASARIMI */
+/* GENEL TASARIM */
 .secondary,.danger{padding:10px 13px;border-radius:10px;margin:3px;font-weight:bold}
 .secondary{background:#fff0f6;color:#c3437d}
 .danger{background:#fff0f0;color:#b33b55}
@@ -348,10 +151,133 @@ nav button.active{color:#df4386;font-weight:bold}
 .chat-compose input{flex:1;min-width:0;margin:0}
 .chat-compose button{padding:13px 17px;background:#e94b91;color:white;border-radius:11px}
 .gift-button{padding:10px 13px;border-radius:10px;background:#fff0f6;color:#c3437d;font-weight:bold;white-space:nowrap}
+
+/* PROFİLİM - YENİ DÜZEN */
+.profile-summary{
+text-align:center;
+padding:26px 20px 24px;
+margin-bottom:18px
+}
+.profile-summary .profile-avatar{
+width:112px;height:112px;border-radius:50%;object-fit:cover;
+display:block;margin:0 auto 16px;
+border:4px solid #fff0f6;
+box-shadow:0 4px 18px #df438630
+}
+.profile-summary h2{
+margin:0 0 20px;
+font-size:23px;
+color:#30232b;
+overflow-wrap:anywhere
+}
+.profile-details{
+display:flex;
+flex-direction:column;
+gap:12px;
+text-align:left;
+margin-top:8px
+}
+.profile-row{
+display:flex;
+align-items:center;
+gap:12px;
+padding:13px 14px;
+background:#fff7fb;
+border:1px solid #f5e4ed;
+border-radius:12px;
+min-height:48px
+}
+.profile-row .profile-icon{
+width:30px;
+height:30px;
+border-radius:9px;
+background:#ffe8f2;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-shrink:0;
+font-size:16px
+}
+.profile-row .profile-label{
+display:block;
+font-size:11px;
+color:#a18c98;
+margin-bottom:4px
+}
+.profile-row .profile-value{
+display:block;
+font-size:14px;
+font-weight:bold;
+color:#493540;
+overflow-wrap:anywhere
+}
+.profile-bio{
+margin-top:16px;
+padding:15px;
+background:#fff7fb;
+border:1px solid #f5e4ed;
+border-radius:12px;
+text-align:left
+}
+.profile-bio-title{
+font-size:12px;
+color:#a18c98;
+margin-bottom:8px;
+font-weight:bold
+}
+.profile-bio-text{
+font-size:14px;
+line-height:1.7;
+color:#493540;
+overflow-wrap:anywhere
+}
+.profile-edit-card{padding:20px}
+.profile-edit-card h3{margin:0 0 22px}
+.profile-edit-card .edit-group{margin-bottom:21px}
+.profile-edit-card .edit-group label{
+display:block;
+font-size:13px;
+font-weight:bold;
+color:#725866;
+margin-bottom:9px
+}
+.profile-edit-card .field{
+width:100%;
+margin:0;
+padding:14px;
+border:1px solid #ead9e2;
+border-radius:12px;
+background:#fffafd;
+color:#30232b;
+outline:none
+}
+.profile-edit-card .field:focus{
+border-color:#e94b91;
+box-shadow:0 0 0 3px #e94b9118
+}
+.profile-edit-card textarea.field{min-height:100px;resize:vertical}
+.profile-edit-card .edit-hint{
+font-size:11px;
+line-height:1.5;
+color:#a18c98;
+margin-top:8px
+}
+.profile-edit-card .primary{
+width:100%;
+padding:14px;
+border-radius:12px;
+background:linear-gradient(100deg,#e94b91,#c3437d);
+color:white;font-weight:bold;margin-top:8px
+}
+#profileMessage{margin-top:13px;text-align:center}
+
 @media(max-width:480px){
 main{padding:12px}
 .chat-area{height:62vh;min-height:380px;padding:12px}
 .chat-header .avatar{width:48px;height:48px}
+.profile-summary{padding:22px 15px}
+.profile-summary .profile-avatar{width:104px;height:104px}
+.profile-edit-card{padding:16px}
 }
 </style>
 </head>
@@ -361,23 +287,18 @@ main{padding:12px}
 <div class="auth-orb orb-one"></div>
 <div class="auth-orb orb-two"></div>
 <div class="auth-orb orb-three"></div>
-
 <div class="panel">
 <div class="logo-area">
-<div class="logo-heart">
-<span class="heart-3d">♥</span>
-</div>
+<div class="logo-heart"><span class="heart-3d">♥</span></div>
 <div class="brand">TANIŞALIM</div>
 <div class="brand-line"></div>
 <div class="subtitle">Yeni insanlar, yeni hikâyeler...</div>
 <div class="privacy-note"><span>♢</span> Buradaki her şey gizlidir.</div>
 </div>
-
 <div class="auth-tabs">
 <button class="auth-tab active" id="loginTab" onclick="showLogin()">Giriş Yap</button>
 <button class="auth-tab" id="registerTab" onclick="showRegister()">Kayıt Ol</button>
 </div>
-
 <div id="loginBox">
 <h2>Hoş Geldin 💜</h2>
 <input class="field" id="loginEmail" type="email" placeholder="✉ E-posta adresin">
@@ -385,7 +306,6 @@ main{padding:12px}
 <button class="primary" id="loginButton" onclick="login()">Giriş Yap →</button>
 <div class="switch">Henüz hesabın yok mu? <button onclick="showRegister()">Hemen Kayıt Ol</button></div>
 </div>
-
 <div id="registerBox" class="hidden">
 <h2>Aramıza Katıl ✨</h2>
 <input class="field" id="regName" maxlength="40" placeholder="Görünen adın" required>
@@ -401,7 +321,6 @@ main{padding:12px}
 <button class="primary" id="registerButton" onclick="register()">Hesabımı Oluştur →</button>
 <div class="switch">Zaten hesabın var mı? <button onclick="showLogin()">Giriş Yap</button></div>
 </div>
-
 <div id="message" class="status" role="status"></div>
 <div class="secure-footer">TANIŞALIM · GÜVENLİ SOSYAL PLATFORM</div>
 </div>
@@ -527,17 +446,13 @@ say("Hesap kontrol ediliyor...");
 const {data:banned,error:banError}=await db.rpc("is_user_banned",{p_user_id:user.id});
 if(banError){
 await db.auth.signOut();
-currentUser=null;
-myProfile=null;
-showLogin();
+currentUser=null;myProfile=null;showLogin();
 say("Hesap kontrol edilemedi. Lütfen daha sonra tekrar dene.");
 return;
 }
 if(banned===true){
 await db.auth.signOut();
-currentUser=null;
-myProfile=null;
-showLogin();
+currentUser=null;myProfile=null;showLogin();
 say("Bu hesap yönetici tarafından yasaklanmıştır.");
 return;
 }
@@ -545,8 +460,7 @@ return;
 const {data,error}=await db.from("profiles").select("*").eq("id",user.id).maybeSingle();
 if(error||!data){
 await db.auth.signOut();
-currentUser=null;
-showLogin();
+currentUser=null;showLogin();
 say("Profil yüklenemedi. Tekrar giriş yapmayı dene.");
 return;
 }
@@ -560,9 +474,7 @@ if(updated)myProfile=updated;
 
 if(!Number.isInteger(Number(myProfile.age))||Number(myProfile.age)<18){
 await db.auth.signOut();
-currentUser=null;
-myProfile=null;
-showLogin();
+currentUser=null;myProfile=null;showLogin();
 say("Bu platform yalnızca 18 yaş ve üzeri kullanıcılar içindir.");
 return;
 }
@@ -772,36 +684,80 @@ if(error){alert("İstek reddedilemedi.");return}
 await showFriends();
 }
 
-/* PROFİL */
+/* PROFİLİM - DÜZENLENMİŞ */
 function showProfile(){
 const p=myProfile;
 $("content").innerHTML=`
 <h2>Profilim</h2>
-<div class="card">
-<img class="avatar" style="width:95px;height:95px" src="${safe(avatar(p.avatar_url))}">
-<h2>${safe(p.display_name||"")}</h2>
-${p.age?`<span class="tag">${safe(p.age)} yaşında</span>`:""}
-${p.city?`<p class="muted">📍 ${safe(p.city)}</p>`:""}
-<p class="muted">${safe(p.bio||"Henüz biyografi yok.")}</p>
+
+<div class="card profile-summary">
+<img class="profile-avatar" src="${safe(avatar(p.avatar_url))}" alt="Profil fotoğrafı">
+<h2>${safe(p.display_name||"İsimsiz Kullanıcı")}</h2>
+
+<div class="profile-details">
+<div class="profile-row">
+<div class="profile-icon">🎂</div>
+<div>
+<span class="profile-label">Yaş</span>
+<span class="profile-value">${p.age?safe(p.age)+" yaşında":"Belirtilmemiş"}</span>
 </div>
-<div class="card">
+</div>
+
+<div class="profile-row">
+<div class="profile-icon">📍</div>
+<div>
+<span class="profile-label">Yaşadığı şehir</span>
+<span class="profile-value">${safe(p.city||"Belirtilmemiş")}</span>
+</div>
+</div>
+</div>
+
+<div class="profile-bio">
+<div class="profile-bio-title">Hakkımda</div>
+<div class="profile-bio-text">${safe(p.bio||"Henüz biyografi eklenmemiş.")}</div>
+</div>
+</div>
+
+<div class="card profile-edit-card">
 <h3>Profili düzenle</h3>
-<label class="muted">Fotoğraf</label>
+
+<div class="edit-group">
+<label for="photo">Profil fotoğrafı</label>
 <input class="field" id="photo" type="file" accept="image/jpeg,image/png,image/webp">
-<label class="muted">Görünen ad</label>
-<input class="field" id="editName" maxlength="40" value="${safe(p.display_name||"")}">
-<label class="muted">Yaş</label>
-<input class="field" id="editAge" type="number" min="18" max="99" value="${safe(p.age||"")}">
-<label class="muted">Yaşadığın şehir</label>
+<div class="edit-hint">JPG, PNG veya WEBP. En fazla 3 MB.</div>
+</div>
+
+<div class="edit-group">
+<label for="editName">Görünen ad</label>
+<input class="field" id="editName" maxlength="40" value="${safe(p.display_name||"")}" placeholder="Görünen adın">
+</div>
+
+<div class="edit-group">
+<label for="editAge">Yaş</label>
+<input class="field" id="editAge" type="number" min="18" max="99" value="${safe(p.age||"")}" placeholder="Yaşın">
+</div>
+
+<div class="edit-group">
+<label for="editCity">Yaşadığın şehir</label>
 <input class="field" id="editCity" maxlength="60" placeholder="Örn. Mardin, İstanbul, Ankara" value="${safe(p.city||"")}">
-<div class="muted">Şehrin profilinde ve Keşfet bölümünde herkese açık görünür.</div>
-<label class="muted">Biyografi</label>
-<textarea class="field" id="editBio" maxlength="250">${safe(p.bio||"")}</textarea>
-<label class="muted">Hobiler (virgülle ayır)</label>
-<input class="field" id="editHobbies" value="${safe((p.hobbies||[]).join(", "))}">
-<button class="primary" onclick="saveProfile()">Kaydet</button>
+<div class="edit-hint">Şehrin profilinde ve Keşfet bölümünde herkese açık görünür.</div>
+</div>
+
+<div class="edit-group">
+<label for="editBio">Biyografi</label>
+<textarea class="field" id="editBio" maxlength="250" placeholder="Kendinden biraz bahset...">${safe(p.bio||"")}</textarea>
+</div>
+
+<div class="edit-group">
+<label for="editHobbies">Hobiler</label>
+<input class="field" id="editHobbies" value="${safe((p.hobbies||[]).join(", "))}" placeholder="Örn. müzik, spor, kitap">
+<div class="edit-hint">Hobilerini virgülle ayırarak yaz.</div>
+</div>
+
+<button class="primary" onclick="saveProfile()">Değişiklikleri Kaydet</button>
 <div id="profileMessage" class="muted"></div>
 </div>
+
 <button class="secondary" onclick="logout()">Çıkış Yap</button>`;
 }
 
@@ -962,13 +918,11 @@ if(myProfile?.gender!=="Erkek"){
 alert("Hediye gönderme seçeneği yalnızca erkek kullanıcılar içindir.");
 return;
 }
-
 const friend=await getProfile(activeChatFriend);
 if(friend?.gender!=="Kadın"){
 alert("Hediye yalnızca kadın arkadaşlara gönderilebilir.");
 return;
 }
-
 const choice=prompt(
 "🎁 HEDİYE SEÇ\n\n"+
 "1 - 🌹 Gül (5 jeton)\n"+
@@ -977,39 +931,26 @@ const choice=prompt(
 "4 - 💎 Elmas (50 jeton)\n\n"+
 "Göndermek istediğin hediyenin numarasını yaz:"
 );
-
 if(choice===null)return;
-
 const gifts={
 "1":{code:"rose",name:"🌹 Gül",price:5},
 "2":{code:"heart",name:"❤️ Kalp",price:10},
 "3":{code:"star",name:"⭐ Yıldız",price:20},
 "4":{code:"diamond",name:"💎 Elmas",price:50}
 };
-
 const gift=gifts[choice.trim()];
-if(!gift){
-alert("Geçersiz hediye seçimi.");
-return;
-}
-
+if(!gift){alert("Geçersiz hediye seçimi.");return}
 if(!confirm(gift.name+" hediyesini "+gift.price+" jeton karşılığında göndermek istiyor musun?"))return;
-
 const {data,error}=await db.rpc("send_gift_with_tokens",{
 p_receiver_id:activeChatFriend,
 p_gift_code:gift.code
 });
-
 if(error){
 console.error("Hediye gönderme hatası:",error);
-if(error.message?.includes("Yetersiz jeton")){
-alert("Bu hediyeyi göndermek için yeterli jetonun yok.");
-}else{
-alert("Hediye gönderilemedi. Lütfen tekrar dene.");
-}
+if(error.message?.includes("Yetersiz jeton"))alert("Bu hediyeyi göndermek için yeterli jetonun yok.");
+else alert("Hediye gönderilemedi. Lütfen tekrar dene.");
 return;
 }
-
 alert(gift.name+" hediyesi başarıyla gönderildi!");
 await updateNotificationBadge();
 }
@@ -1017,9 +958,7 @@ await updateNotificationBadge();
 /* OKUNDU BİLGİSİ */
 async function markChatAsRead(conversationId){
 if(!conversationId||!currentUser)return;
-const {error}=await db.rpc("mark_conversation_read",{
-p_conversation_id:conversationId
-});
+const {error}=await db.rpc("mark_conversation_read",{p_conversation_id:conversationId});
 if(error)console.error("Okundu bilgisi güncellenemedi:",error);
 }
 
@@ -1030,18 +969,14 @@ try{
 const conversationId=activeConversationId;
 await markChatAsRead(conversationId);
 if(activeConversationId!==conversationId)return;
-
 const {data,error}=await db.from("messages")
 .select("id,conversation_id,sender_id,content,created_at,read_at")
 .eq("conversation_id",conversationId)
 .order("created_at",{ascending:true}).limit(200);
-
 if(error){console.error("Mesajlar yüklenemedi:",error);return}
 const area=$("chatArea");
 if(!area)return;
-
 const wasAtBottom=area.scrollHeight-area.scrollTop-area.clientHeight<80;
-
 if(!data?.length){
 area.innerHTML="<div class='empty'>Henüz mesaj yok. İlk mesajı sen gönder!</div>";
 }else{
@@ -1050,14 +985,12 @@ const mine=m.sender_id===currentUser.id;
 const status=mine
 ?`<span class="message-status ${m.read_at?"read":""}">${m.read_at?"Okundu":"Gönderildi"}</span>`
 :"";
-
 return `<div class="bubble ${mine?"mine":"theirs"}">
 ${safe(m.content)}
 <div class="bubble-time">
 ${new Date(m.created_at).toLocaleString("tr-TR",{hour:"2-digit",minute:"2-digit"})}
 ${status}
-</div>
-</div>`;
+</div></div>`;
 }).join("");
 }
 if(wasAtBottom)area.scrollTop=area.scrollHeight;
@@ -1071,27 +1004,19 @@ if(!input||!activeConversationId)return;
 const content=input.value.trim();
 if(!content)return;
 if(content.length>2000){alert("Mesaj en fazla 2000 karakter olabilir.");return}
-
 const conversationId=activeConversationId;
 input.disabled=true;
-
 const {data,error}=await db.rpc("send_message_with_tokens",{
 p_conversation_id:conversationId,
 p_content:content
 });
-
 input.disabled=false;
-
 if(error){
 console.error("Mesaj gönderme hatası:",error);
-if(error.message?.includes("Yetersiz jeton")){
-alert("Yetersiz jeton! Kadın kullanıcıya mesaj göndermek için 1 jeton gerekiyor.");
-}else{
-alert("Mesaj gönderilemedi. Lütfen tekrar dene.");
-}
+if(error.message?.includes("Yetersiz jeton"))alert("Yetersiz jeton! Kadın kullanıcıya mesaj göndermek için 1 jeton gerekiyor.");
+else alert("Mesaj gönderilemedi. Lütfen tekrar dene.");
 return;
 }
-
 input.value="";
 await loadChatMessages();
 input.focus();
