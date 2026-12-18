@@ -20,14 +20,15 @@ button{background:#d84d91;color:white;border:0;font-weight:bold}
 .small{font-size:12px;color:#777;overflow-wrap:anywhere}
 .status{padding:12px;background:#f8edf4;border-radius:9px;margin:10px 0}
 .hidden{display:none}
+.user button{width:auto;padding:9px 13px}
 </style>
 </head>
 <body>
 <header><h2>♥ TANIŞALIM</h2>Yönetici Paneli</header>
 <main>
 <div id="loading" class="card">Bağlantı kuruluyor...</div>
-
 <div id="panel" class="hidden">
+
 <div class="card">
 <h3>Yönetici hesabı</h3>
 <div id="email" class="small"></div>
@@ -36,15 +37,19 @@ button{background:#d84d91;color:white;border:0;font-weight:bold}
 </div>
 
 <div class="card">
-<h3>Kullanıcı ara</h3>
-<input id="search" placeholder="İsim veya kullanıcı adı">
-<button onclick="searchUsers()">Kullanıcıları getir</button>
-<div id="users"></div>
+<h3>Üye yönetimi</h3>
+<p class="small">Kayıtlı üyeler en yeniden eskiye sıralanır.</p>
+<input id="search" placeholder="İsim veya kullanıcı adı ara">
+<button onclick="searchUsers()">Ara</button>
+<button class="secondary" onclick="loadAllUsers()">Bütün üyeleri göster</button>
+<div id="users">Üyeler yükleniyor...</div>
 </div>
 
 <div id="actions" class="card hidden">
 <h3>Seçilen kullanıcı</h3>
 <div id="selected" class="small"></div>
+<p>E-posta: <b id="userEmail">Henüz gösterilmedi</b></p>
+<button class="secondary" onclick="showUserEmail()">E-postayı göster</button>
 <p>Jeton bakiyesi: <b id="balance"></b></p>
 
 <h3>Jeton ekle</h3>
@@ -70,6 +75,7 @@ button{background:#d84d91;color:white;border:0;font-weight:bold}
 <input id="muteDate" type="datetime-local">
 <button class="danger" onclick="muteUser()">Kullanıcıyı sustur</button>
 </div>
+
 <div id="message" class="status hidden"></div>
 </div>
 </main>
@@ -77,8 +83,8 @@ button{background:#d84d91;color:white;border:0;font-weight:bold}
 <script>
 const SUPABASE_URL="https://gqwhazofjfstcmrnjstv.supabase.co";
 const SUPABASE_KEY="sb_publishable_B_Ntb70t5R8O4m0RX4XSVg_Dpx5BtiA";
-
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
 let selectedUser=null;
 
 function showMessage(t){
@@ -96,7 +102,6 @@ async function init(){
    loading.textContent="Ana siteden giriş yapmalısın.";
    return;
   }
-
   loading.textContent="Yönetici yetkisi kontrol ediliyor...";
   const {data:admin,error:adminError}=await db.rpc("is_site_admin");
   if(adminError)throw adminError;
@@ -104,41 +109,79 @@ async function init(){
    loading.textContent="Bu hesap yönetici olarak doğrulanamadı.";
    return;
   }
-
   loading.classList.add("hidden");
   document.getElementById("panel").classList.remove("hidden");
   document.getElementById("email").textContent=data.session.user.email;
+  await loadAllUsers();
  }catch(e){
   loading.textContent="HATA: "+e.message;
  }
 }
 
+async function loadAllUsers(){
+ document.getElementById("search").value="";
+ await fetchUsers("");
+}
+
 async function searchUsers(){
+ await fetchUsers(document.getElementById("search").value.trim());
+}
+
+async function fetchUsers(query){
  const list=document.getElementById("users");
- list.textContent="Aranıyor...";
- const {data,error}=await db.rpc("admin_search_users",{
-  p_search:document.getElementById("search").value.trim()
- });
+ list.textContent="Üyeler yükleniyor...";
+ const {data,error}=await db.rpc("admin_search_users",{p_search:query});
  if(error){list.textContent="Hata: "+error.message;return;}
  list.replaceChildren();
- if(!data||!data.length){list.textContent="Kullanıcı bulunamadı.";return;}
+ if(!data||!data.length){
+  list.textContent="Kullanıcı bulunamadı.";
+  return;
+ }
  data.forEach(u=>{
   const item=document.createElement("div");
   item.className="user";
+
   const name=document.createElement("b");
-  name.textContent=u.display_name||u.username||"Kullanıcı";
+  name.textContent=u.display_name||"İsimsiz kullanıcı";
+
   const detail=document.createElement("div");
   detail.className="small";
-  detail.textContent="@"+(u.username||"-")+" | Jeton: "+u.balance+" | "+(u.is_banned?"Banlı":"Aktif");
-  item.append(name,detail);
-  item.onclick=()=>{
-   selectedUser=u.user_id;
-   document.getElementById("actions").classList.remove("hidden");
-   document.getElementById("selected").textContent=name.textContent+" | "+u.user_id;
-   document.getElementById("balance").textContent=u.balance;
-  };
+  detail.textContent="@"+(u.username||"-");
+
+  const email=document.createElement("div");
+  email.className="small";
+  email.textContent="E-posta: "+(u.masked_email||"Gizli");
+
+  const date=document.createElement("div");
+  date.className="small";
+  date.textContent="Kayıt: "+(u.joined_at?new Date(u.joined_at).toLocaleString("tr-TR"):"-");
+
+  const status=document.createElement("div");
+  status.className="small";
+  status.textContent="Jeton: "+u.balance+" | "+(u.is_banned?"Banlı":"Aktif");
+
+  const select=document.createElement("button");
+  select.textContent="Kullanıcıyı yönet";
+  select.onclick=()=>selectUser(u);
+
+  item.append(name,detail,email,date,status,select);
   list.append(item);
  });
+}
+
+function selectUser(u){
+ selectedUser=u.user_id;
+ document.getElementById("actions").classList.remove("hidden");
+ document.getElementById("selected").textContent=(u.display_name||u.username||"Kullanıcı")+" | "+u.user_id;
+ document.getElementById("balance").textContent=u.balance;
+ document.getElementById("userEmail").textContent=u.masked_email||"Gizli";
+}
+
+async function showUserEmail(){
+ if(!hasUser())return;
+ const {data,error}=await db.rpc("admin_get_user_email",{p_user_id:selectedUser});
+ if(error){showMessage(error.message);return;}
+ document.getElementById("userEmail").textContent=data||"E-posta bulunamadı.";
 }
 
 function hasUser(){
@@ -158,7 +201,7 @@ async function addTokens(){
  });
  if(error){showMessage(error.message);return;}
  showMessage("Jeton eklendi.");
- await searchUsers();
+ await fetchUsers(document.getElementById("search").value.trim());
 }
 
 async function banUser(){
@@ -173,7 +216,7 @@ async function banUser(){
  });
  if(error){showMessage(error.message);return;}
  showMessage("Ban işlemi tamamlandı.");
- await searchUsers();
+ await fetchUsers(document.getElementById("search").value.trim());
 }
 
 async function unbanUser(){
@@ -181,7 +224,7 @@ async function unbanUser(){
  const {error}=await db.rpc("admin_unban_user",{p_user_id:selectedUser});
  if(error){showMessage(error.message);return;}
  showMessage("Ban kaldırıldı.");
- await searchUsers();
+ await fetchUsers(document.getElementById("search").value.trim());
 }
 
 async function warnUser(){
