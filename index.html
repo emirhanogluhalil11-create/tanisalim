@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -12,18 +11,149 @@ body{margin:0;background:#fff7fb;color:#30232b;font-family:Arial,sans-serif}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer;border:0}
 .hidden{display:none!important}
-#auth{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
-.panel{background:white;width:100%;max-width:420px;padding:25px;border-radius:22px;box-shadow:0 8px 35px #e9b8d055}
-.brand{text-align:center;color:#df4386;font-size:32px;font-weight:900;margin:10px}
-.subtitle{text-align:center;color:#887580;margin:10px 0 25px;font-size:14px}
-.field{width:100%;padding:13px;border:1px solid #f0dce7;border-radius:11px;margin:7px 0 12px;background:#fffafd}
-.primary{width:100%;padding:13px;border-radius:11px;background:linear-gradient(100deg,#e94b91,#f58ab8);color:white;font-weight:bold;margin:7px 0}
-.primary:disabled{opacity:.6;cursor:not-allowed}
+
+/* YENİ NEON GİRİŞ EKRANI */
+#auth{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:25px 16px;
+background:
+radial-gradient(ellipse at 15% 85%,#8c00d866,transparent 35%),
+radial-gradient(ellipse at 85% 15%,#a000b866,transparent 35%),
+linear-gradient(145deg,#080010,#190027 55%,#090014);
+position:relative;
+overflow:hidden
+}
+#auth:before,#auth:after{
+content:"♥";
+position:absolute;
+color:#d000ff33;
+font-size:180px;
+pointer-events:none;
+filter:blur(2px)
+}
+#auth:before{top:4%;left:5%;transform:rotate(-20deg)}
+#auth:after{bottom:3%;right:5%;transform:rotate(20deg)}
+#auth .panel{
+position:relative;
+z-index:1;
+width:100%;
+max-width:470px;
+padding:35px 30px;
+border-radius:28px;
+background:linear-gradient(145deg,#ffffff18,#ffffff08);
+border:1px solid #ed9aff66;
+box-shadow:0 0 45px #b000ff35,inset 0 0 30px #ffffff08;
+backdrop-filter:blur(22px);
+-webkit-backdrop-filter:blur(22px);
+color:white
+}
+#auth .brand{
+text-align:center;
+font-size:39px;
+font-weight:900;
+font-style:italic;
+letter-spacing:2px;
+margin:12px 0;
+color:#fff;
+text-shadow:0 0 12px #ff35f5,0 0 30px #a000ff
+}
+#auth .subtitle{
+text-align:center;
+color:#e6c8f5;
+margin:10px 0 28px;
+font-size:14px
+}
+#auth h2{
+text-align:center;
+color:white;
+font-size:23px;
+margin:20px 0
+}
+#auth .field{
+width:100%;
+padding:16px 15px;
+border:1px solid #d99bea55;
+border-radius:14px;
+margin:8px 0 13px;
+background:#160c24cc;
+color:white;
+outline:none;
+transition:.25s
+}
+#auth .field::placeholder{color:#bba9c8}
+#auth .field:focus{
+border-color:#e84cff;
+box-shadow:0 0 15px #c000ff45
+}
+#auth select option{background:#160c24;color:white}
+#auth label{color:#d9c4e8}
+#auth .primary{
+width:100%;
+padding:16px;
+border-radius:15px;
+background:linear-gradient(100deg,#8d20ff,#e52bdc);
+color:white;
+font-weight:bold;
+font-size:16px;
+margin:12px 0;
+box-shadow:0 5px 25px #c000ff55;
+transition:.25s
+}
+#auth .primary:hover{
+transform:translateY(-2px);
+box-shadow:0 8px 30px #e000ff88
+}
+#auth .primary:disabled{opacity:.6}
+#auth .switch{
+text-align:center;
+margin-top:20px;
+color:#d2bfdc;
+font-size:14px
+}
+#auth .switch button{
+background:none;
+color:#ff6af4;
+font-weight:bold
+}
+#auth .status{
+color:#ffc3f8;
+text-align:center;
+line-height:1.5
+}
+#auth .auth-tabs{
+display:flex;
+padding:5px;
+border:1px solid #d99bea44;
+border-radius:16px;
+background:#12091d;
+margin:25px 0
+}
+#auth .auth-tab{
+flex:1;
+padding:13px;
+border-radius:12px;
+background:transparent;
+color:#c8b6d2;
+font-weight:bold
+}
+#auth .auth-tab.active{
+background:linear-gradient(100deg,#8d20ff,#e52bdc);
+color:white;
+box-shadow:0 0 18px #c000ff66
+}
+@media(max-width:480px){
+#auth{padding:16px}
+#auth .panel{padding:27px 20px;border-radius:23px}
+#auth .brand{font-size:33px}
+}
+
+/* SİTENİN DİĞER TASARIMI */
 .secondary,.danger{padding:10px 13px;border-radius:10px;margin:3px;font-weight:bold}
 .secondary{background:#fff0f6;color:#c3437d}
 .danger{background:#fff0f0;color:#b33b55}
-.switch{text-align:center;margin-top:15px;color:#887580;font-size:14px}
-.switch button{background:none;color:#df4386;font-weight:bold}
 .status{font-size:13px;color:#a16b85;margin-top:10px}
 #app{max-width:760px;margin:auto;min-height:100vh;padding-bottom:80px}
 header{position:sticky;top:0;background:white;padding:15px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f4e4ec;z-index:2}
@@ -77,20 +207,25 @@ main{padding:12px}
 <section id="auth">
 <div class="panel">
 <div class="brand">♥ TANIŞALIM</div>
-<div class="subtitle">Arkadaşlarını keşfet, yeni bağlantılar kur.</div>
+<div class="subtitle">Yeni insanlar, yeni hikâyeler... 💜</div>
+
+<div class="auth-tabs">
+<button class="auth-tab active" id="loginTab" onclick="showLogin()">Giriş Yap</button>
+<button class="auth-tab" id="registerTab" onclick="showRegister()">Kayıt Ol</button>
+</div>
 
 <div id="loginBox">
-<h2>Giriş Yap</h2>
-<input class="field" id="loginEmail" type="email" placeholder="E-posta adresin">
-<input class="field" id="loginPassword" type="password" placeholder="Şifren">
-<button class="primary" id="loginButton" onclick="login()">Giriş Yap</button>
-<div class="switch">Hesabın yok mu? <button onclick="showRegister()">Kayıt Ol</button></div>
+<h2>Hoş Geldin 💜</h2>
+<input class="field" id="loginEmail" type="email" placeholder="✉ E-posta adresin">
+<input class="field" id="loginPassword" type="password" placeholder="🔒 Şifren">
+<button class="primary" id="loginButton" onclick="login()">Giriş Yap →</button>
+<div class="switch">Henüz hesabın yok mu? <button onclick="showRegister()">Hemen Kayıt Ol</button></div>
 </div>
 
 <div id="registerBox" class="hidden">
-<h2>Hesap Oluştur</h2>
+<h2>Aramıza Katıl ✨</h2>
 <input class="field" id="regName" maxlength="40" placeholder="Görünen adın" required>
-<input class="field" id="regAge" type="number" min="13" max="99" placeholder="Yaşın" required>
+<input class="field" id="regAge" type="number" min="18" max="99" placeholder="Yaşın (18 ve üzeri)" required>
 <input class="field" id="regEmail" type="email" placeholder="E-posta adresin" required>
 <input class="field" id="regPassword" type="password" minlength="8" placeholder="Şifre (en az 8 karakter)" required>
 <label class="muted" for="regGender">Cinsiyetini seç (zorunlu)</label>
@@ -99,8 +234,8 @@ main{padding:12px}
 <option value="Kadın">Kadın</option>
 <option value="Erkek">Erkek</option>
 </select>
-<button class="primary" id="registerButton" onclick="register()">Hesap Oluştur</button>
-<div class="switch">Hesabın var mı? <button onclick="showLogin()">Giriş Yap</button></div>
+<button class="primary" id="registerButton" onclick="register()">Hesabımı Oluştur →</button>
+<div class="switch">Zaten hesabın var mı? <button onclick="showLogin()">Giriş Yap</button></div>
 </div>
 <div id="message" class="status" role="status"></div>
 </div>
@@ -150,11 +285,15 @@ function say(t){$("message").textContent=t}
 function showRegister(){
 $("loginBox").classList.add("hidden");
 $("registerBox").classList.remove("hidden");
+$("loginTab").classList.remove("active");
+$("registerTab").classList.add("active");
 say("");
 }
 function showLogin(){
 $("registerBox").classList.add("hidden");
 $("loginBox").classList.remove("hidden");
+$("registerTab").classList.remove("active");
+$("loginTab").classList.add("active");
 say("");
 }
 
@@ -174,8 +313,8 @@ if(!name||!email||password.length<8||!$("regAge").value){
 say("Tüm alanları doldur. Şifre en az 8 karakter olmalı.");
 return;
 }
-if(!Number.isInteger(age)||age<13||age>99){
-say("Geçerli bir yaş gir (13-99).");
+if(!Number.isInteger(age)||age<18||age>99){
+say("Kayıt olmak için 18 yaşında veya daha büyük olmalısın.");
 return;
 }
 
@@ -248,9 +387,18 @@ return;
 myProfile=data;
 
 const metadataAge=Number(user.user_metadata?.age);
-if(!myProfile.age&&Number.isInteger(metadataAge)&&metadataAge>=13&&metadataAge<=99){
+if(!myProfile.age&&Number.isInteger(metadataAge)&&metadataAge>=18&&metadataAge<=99){
 const {data:updated}=await db.from("profiles").update({age:metadataAge}).eq("id",user.id).select().maybeSingle();
 if(updated)myProfile=updated;
+}
+
+if(!Number.isInteger(Number(myProfile.age))||Number(myProfile.age)<18){
+await db.auth.signOut();
+currentUser=null;
+myProfile=null;
+showLogin();
+say("Bu platform yalnızca 18 yaş ve üzeri kullanıcılar içindir.");
+return;
 }
 
 $("auth").classList.add("hidden");
@@ -330,7 +478,7 @@ const {data,error}=await db.from("profiles")
 .select("id,username,display_name,bio,avatar_url,hobbies,created_at,age,city")
 .neq("id",currentUser.id).order("created_at",{ascending:false});
 if(error){$("results").textContent="Profiller yüklenemedi.";return}
-profiles=data||[];
+profiles=(data||[]).filter(p=>Number(p.age)>=18);
 const r=await db.from("friend_requests")
 .select("id,requester,addressee,status")
 .or(`requester.eq.${currentUser.id},addressee.eq.${currentUser.id}`);
@@ -386,7 +534,7 @@ await showDiscover();
 async function viewProfile(id){
 const {data,error}=await db.from("profiles")
 .select("id,username,display_name,bio,avatar_url,hobbies,age,city").eq("id",id).maybeSingle();
-if(error||!data){$("content").innerHTML="Profil açılamadı.";return}
+if(error||!data||Number(data.age)<18){$("content").innerHTML="Profil açılamadı.";return}
 $("content").innerHTML=`
 <button class="secondary" onclick="showDiscover()">← Geri</button>
 <div class="card" style="text-align:center">
@@ -477,7 +625,7 @@ ${p.city?`<p class="muted">📍 ${safe(p.city)}</p>`:""}
 <label class="muted">Görünen ad</label>
 <input class="field" id="editName" maxlength="40" value="${safe(p.display_name||"")}">
 <label class="muted">Yaş</label>
-<input class="field" id="editAge" type="number" min="13" max="99" value="${safe(p.age||"")}">
+<input class="field" id="editAge" type="number" min="18" max="99" value="${safe(p.age||"")}">
 <label class="muted">Yaşadığın şehir</label>
 <input class="field" id="editCity" maxlength="60" placeholder="Örn. Mardin, İstanbul, Ankara" value="${safe(p.city||"")}">
 <div class="muted">Şehrin profilinde ve Keşfet bölümünde herkese açık görünür.</div>
@@ -498,7 +646,7 @@ const age=Number($("editAge").value);
 const city=$("editCity").value.trim();
 
 if(!name){msg.textContent="Görünen ad boş olamaz.";return}
-if(!Number.isInteger(age)||age<13||age>99){msg.textContent="13-99 arasında geçerli bir yaş gir.";return}
+if(!Number.isInteger(age)||age<18||age>99){msg.textContent="18-99 arasında geçerli bir yaş gir.";return}
 if(city.length>60){msg.textContent="Şehir adı en fazla 60 karakter olabilir.";return}
 
 let avatarUrl=myProfile.avatar_url||null;
