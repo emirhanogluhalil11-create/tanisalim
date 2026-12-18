@@ -23,69 +23,33 @@ radial-gradient(ellipse at 50% 100%,#6b00ff35,transparent 40%),
 linear-gradient(135deg,#07000e 0%,#160020 45%,#090014 100%);
 position:relative;overflow:hidden;isolation:isolate
 }
-#auth:before,#auth:after{
-content:"";position:absolute;border-radius:50%;pointer-events:none;
-filter:blur(2px);z-index:-1
-}
-#auth:before{
-width:340px;height:340px;top:-130px;left:-100px;
-background:radial-gradient(circle,#b500ff35,transparent 70%);
-animation:authFloat 8s ease-in-out infinite alternate
-}
-#auth:after{
-width:420px;height:420px;bottom:-190px;right:-140px;
-background:radial-gradient(circle,#ff00a52c,transparent 70%);
-animation:authFloat 10s ease-in-out infinite alternate-reverse
-}
+#auth:before,#auth:after{content:"";position:absolute;border-radius:50%;pointer-events:none;filter:blur(2px);z-index:-1}
+#auth:before{width:340px;height:340px;top:-130px;left:-100px;background:radial-gradient(circle,#b500ff35,transparent 70%);animation:authFloat 8s ease-in-out infinite alternate}
+#auth:after{width:420px;height:420px;bottom:-190px;right:-140px;background:radial-gradient(circle,#ff00a52c,transparent 70%);animation:authFloat 10s ease-in-out infinite alternate-reverse}
 #auth .auth-orb{position:absolute;border-radius:50%;pointer-events:none;filter:blur(1px);z-index:-1}
 #auth .orb-one{width:7px;height:7px;top:18%;left:17%;background:#ff75f7;box-shadow:0 0 20px 7px #d000ff80}
 #auth .orb-two{width:5px;height:5px;right:15%;top:30%;background:#b7a0ff;box-shadow:0 0 18px 6px #8c45ff80}
 #auth .orb-three{width:6px;height:6px;left:25%;bottom:17%;background:#ff8bdb;box-shadow:0 0 20px 7px #ff00aa70}
 @keyframes authFloat{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(35px,-25px,0) scale(1.15)}}
-#auth .panel{
-position:relative;z-index:1;width:100%;max-width:465px;padding:35px 32px 30px;
-border-radius:30px;background:linear-gradient(145deg,#ffffff19 0%,#ffffff09 45%,#c000ff0b 100%);
-border:1px solid #f0b5ff55;
-box-shadow:0 25px 90px #0009,0 0 55px #a000ff30,inset 0 1px 1px #ffffff35,inset 0 -1px 1px #ffffff10;
-backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);color:white;overflow:hidden
-}
-#auth .panel:before{
-content:"";position:absolute;top:0;left:12%;right:12%;height:1px;
-background:linear-gradient(90deg,transparent,#fff,#e28aff,transparent);opacity:.8
-}
+#auth .panel{position:relative;z-index:1;width:100%;max-width:465px;padding:35px 32px 30px;border-radius:30px;background:linear-gradient(145deg,#ffffff19 0%,#ffffff09 45%,#c000ff0b 100%);border:1px solid #f0b5ff55;box-shadow:0 25px 90px #0009,0 0 55px #a000ff30,inset 0 1px 1px #ffffff35,inset 0 -1px 1px #ffffff10;backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);color:white;overflow:hidden}
+#auth .panel:before{content:"";position:absolute;top:0;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,#fff,#e28aff,transparent);opacity:.8}
 #auth .logo-area{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:24px}
 #auth .logo-heart{width:104px;height:100px;position:relative;display:flex;align-items:center;justify-content:center;margin-bottom:8px;perspective:300px}
 #auth .logo-heart:before{content:"";position:absolute;width:86px;height:86px;border-radius:50%;background:#bd16ff;filter:blur(35px);opacity:.55}
-#auth .heart-3d{
-position:relative;font-size:76px;line-height:1;display:block;transform:rotate(-8deg) rotateY(-12deg);
-color:#ff6adf;background:linear-gradient(145deg,#fff 2%,#ffb5f1 18%,#ff43cf 45%,#b000ff 75%,#6800b9 100%);
--webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-filter:drop-shadow(0 3px 0 #9b00bb) drop-shadow(0 7px 0 #650080) drop-shadow(0 12px 9px #0009) drop-shadow(0 0 22px #ed38ffb0);
-animation:heartPulse 3s ease-in-out infinite
-}
+#auth .heart-3d{position:relative;font-size:76px;line-height:1;display:block;transform:rotate(-8deg) rotateY(-12deg);color:#ff6adf;background:linear-gradient(145deg,#fff 2%,#ffb5f1 18%,#ff43cf 45%,#b000ff 75%,#6800b9 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 0 #9b00bb) drop-shadow(0 7px 0 #650080) drop-shadow(0 12px 9px #0009) drop-shadow(0 0 22px #ed38ffb0);animation:heartPulse 3s ease-in-out infinite}
 @keyframes heartPulse{0%,100%{transform:rotate(-8deg) rotateY(-12deg) scale(1)}50%{transform:rotate(-5deg) rotateY(12deg) scale(1.07)}}
-#auth .brand{
-text-align:center;font-size:39px;font-weight:900;font-style:italic;letter-spacing:3px;margin:0;color:#fff;
-text-shadow:0 0 8px #fff,0 0 17px #ff35f5,0 0 35px #a000ff,0 0 55px #7c00ff
-}
+#auth .brand{text-align:center;font-size:39px;font-weight:900;font-style:italic;letter-spacing:3px;margin:0;color:#fff;text-shadow:0 0 8px #fff,0 0 17px #ff35f5,0 0 35px #a000ff,0 0 55px #7c00ff}
 #auth .brand-line{width:105px;height:3px;margin:13px auto 0;border-radius:10px;background:linear-gradient(90deg,transparent,#e85aff,#ff8ee7,transparent);box-shadow:0 0 15px #d000ff}
 #auth .subtitle{text-align:center;color:#f2dafa;margin:13px 0 5px;font-size:14px;letter-spacing:.3px}
 #auth .privacy-note{display:flex;align-items:center;justify-content:center;gap:7px;color:#c9b4d9;font-size:12px;letter-spacing:.4px;margin-top:9px}
 #auth .privacy-note span{color:#e78bff;font-size:14px;text-shadow:0 0 12px #cf48ff}
 #auth h2{text-align:center;color:white;font-size:23px;font-weight:700;margin:22px 0;text-shadow:0 0 15px #bd43ff50}
-#auth .field{
-width:100%;padding:16px 15px;border:1px solid #d99bea55;border-radius:14px;margin:8px 0 13px;
-background:linear-gradient(110deg,#160c24e8,#21102fe8);color:white;outline:none;transition:.25s;box-shadow:inset 0 2px 8px #0002
-}
+#auth .field{width:100%;padding:16px 15px;border:1px solid #d99bea55;border-radius:14px;margin:8px 0 13px;background:linear-gradient(110deg,#160c24e8,#21102fe8);color:white;outline:none;transition:.25s;box-shadow:inset 0 2px 8px #0002}
 #auth .field::placeholder{color:#bba9c8}
 #auth .field:focus{border-color:#e84cff;background:#21102fee;box-shadow:0 0 0 3px #c000ff18,0 0 20px #c000ff45}
 #auth select option{background:#160c24;color:white}
 #auth label{color:#d9c4e8}
-#auth .primary{
-width:100%;padding:16px;border-radius:15px;background:linear-gradient(105deg,#7920e8 0%,#b526ed 48%,#ed36b7 100%);
-color:white;font-weight:bold;font-size:16px;margin:12px 0;box-shadow:0 7px 25px #c000ff50,inset 0 1px 1px #ffffff55;
-transition:.25s;border:1px solid #ffffff25
-}
+#auth .primary{width:100%;padding:16px;border-radius:15px;background:linear-gradient(105deg,#7920e8 0%,#b526ed 48%,#ed36b7 100%);color:white;font-weight:bold;font-size:16px;margin:12px 0;box-shadow:0 7px 25px #c000ff50,inset 0 1px 1px #ffffff55;transition:.25s;border:1px solid #ffffff25}
 #auth .primary:hover{transform:translateY(-2px);box-shadow:0 10px 32px #e000ff80,inset 0 1px 1px #ffffff55}
 #auth .primary:active{transform:scale(.985)}
 #auth .primary:disabled{opacity:.6;cursor:not-allowed}
@@ -97,14 +61,7 @@ transition:.25s;border:1px solid #ffffff25
 #auth .auth-tab.active{background:linear-gradient(100deg,#8d20ff,#e52bdc);color:white;box-shadow:0 0 18px #c000ff66,inset 0 1px 1px #ffffff55}
 #auth .auth-tab:not(.active):hover{color:white;background:#ffffff0b}
 #auth .secure-footer{text-align:center;color:#8e7a9b;font-size:10px;margin-top:22px;letter-spacing:.5px}
-@media(max-width:480px){
-#auth{padding:16px;min-height:100svh}
-#auth .panel{padding:27px 20px 24px;border-radius:25px}
-#auth .brand{font-size:33px;letter-spacing:2px}
-#auth .logo-heart{width:88px;height:82px}
-#auth .heart-3d{font-size:65px}
-#auth .subtitle{font-size:13px}
-}
+@media(max-width:480px){#auth{padding:16px;min-height:100svh}#auth .panel{padding:27px 20px 24px;border-radius:25px}#auth .brand{font-size:33px;letter-spacing:2px}#auth .logo-heart{width:88px;height:82px}#auth .heart-3d{font-size:65px}#auth .subtitle{font-size:13px}}
 
 /* GENEL TASARIM */
 .secondary,.danger{padding:10px 13px;border-radius:10px;margin:3px;font-weight:bold}
@@ -152,133 +109,121 @@ nav button.active{color:#df4386;font-weight:bold}
 .chat-compose button{padding:13px 17px;background:#e94b91;color:white;border-radius:11px}
 .gift-button{padding:10px 13px;border-radius:10px;background:#fff0f6;color:#c3437d;font-weight:bold;white-space:nowrap}
 
-/* PROFİLİM - YENİ DÜZEN */
-.profile-summary{
-text-align:center;
-padding:26px 20px 24px;
-margin-bottom:18px
-}
-.profile-summary .profile-avatar{
-width:112px;height:112px;border-radius:50%;object-fit:cover;
-display:block;margin:0 auto 16px;
-border:4px solid #fff0f6;
-box-shadow:0 4px 18px #df438630
-}
-.profile-summary h2{
-margin:0 0 20px;
-font-size:23px;
-color:#30232b;
-overflow-wrap:anywhere
-}
-.profile-details{
-display:flex;
-flex-direction:column;
-gap:12px;
-text-align:left;
-margin-top:8px
-}
-.profile-row{
-display:flex;
-align-items:center;
-gap:12px;
-padding:13px 14px;
-background:#fff7fb;
-border:1px solid #f5e4ed;
-border-radius:12px;
-min-height:48px
-}
-.profile-row .profile-icon{
-width:30px;
-height:30px;
-border-radius:9px;
-background:#ffe8f2;
-display:flex;
-align-items:center;
-justify-content:center;
-flex-shrink:0;
-font-size:16px
-}
-.profile-row .profile-label{
-display:block;
-font-size:11px;
-color:#a18c98;
-margin-bottom:4px
-}
-.profile-row .profile-value{
-display:block;
-font-size:14px;
-font-weight:bold;
-color:#493540;
-overflow-wrap:anywhere
-}
-.profile-bio{
-margin-top:16px;
-padding:15px;
-background:#fff7fb;
-border:1px solid #f5e4ed;
-border-radius:12px;
-text-align:left
-}
-.profile-bio-title{
-font-size:12px;
-color:#a18c98;
-margin-bottom:8px;
-font-weight:bold
-}
-.profile-bio-text{
-font-size:14px;
-line-height:1.7;
-color:#493540;
-overflow-wrap:anywhere
-}
+/* PROFİLİM */
+.profile-summary{text-align:center;padding:26px 20px 24px;margin-bottom:18px}
+.profile-summary .profile-avatar{width:112px;height:112px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 16px;border:4px solid #fff0f6;box-shadow:0 4px 18px #df438630}
+.profile-summary h2{margin:0 0 20px;font-size:23px;color:#30232b;overflow-wrap:anywhere}
+.profile-details{display:flex;flex-direction:column;gap:12px;text-align:left;margin-top:8px}
+.profile-row{display:flex;align-items:center;gap:12px;padding:13px 14px;background:#fff7fb;border:1px solid #f5e4ed;border-radius:12px;min-height:48px}
+.profile-row .profile-icon{width:30px;height:30px;border-radius:9px;background:#ffe8f2;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px}
+.profile-row .profile-label{display:block;font-size:11px;color:#a18c98;margin-bottom:4px}
+.profile-row .profile-value{display:block;font-size:14px;font-weight:bold;color:#493540;overflow-wrap:anywhere}
+.profile-bio{margin-top:16px;padding:15px;background:#fff7fb;border:1px solid #f5e4ed;border-radius:12px;text-align:left}
+.profile-bio-title{font-size:12px;color:#a18c98;margin-bottom:8px;font-weight:bold}
+.profile-bio-text{font-size:14px;line-height:1.7;color:#493540;overflow-wrap:anywhere}
 .profile-edit-card{padding:20px}
 .profile-edit-card h3{margin:0 0 22px}
 .profile-edit-card .edit-group{margin-bottom:21px}
-.profile-edit-card .edit-group label{
-display:block;
-font-size:13px;
-font-weight:bold;
-color:#725866;
-margin-bottom:9px
-}
-.profile-edit-card .field{
-width:100%;
-margin:0;
-padding:14px;
-border:1px solid #ead9e2;
-border-radius:12px;
-background:#fffafd;
-color:#30232b;
-outline:none
-}
-.profile-edit-card .field:focus{
-border-color:#e94b91;
-box-shadow:0 0 0 3px #e94b9118
-}
+.profile-edit-card .edit-group label{display:block;font-size:13px;font-weight:bold;color:#725866;margin-bottom:9px}
+.profile-edit-card .field{width:100%;margin:0;padding:14px;border:1px solid #ead9e2;border-radius:12px;background:#fffafd;color:#30232b;outline:none}
+.profile-edit-card .field:focus{border-color:#e94b91;box-shadow:0 0 0 3px #e94b9118}
 .profile-edit-card textarea.field{min-height:100px;resize:vertical}
-.profile-edit-card .edit-hint{
-font-size:11px;
-line-height:1.5;
-color:#a18c98;
-margin-top:8px
-}
-.profile-edit-card .primary{
-width:100%;
-padding:14px;
-border-radius:12px;
-background:linear-gradient(100deg,#e94b91,#c3437d);
-color:white;font-weight:bold;margin-top:8px
-}
+.profile-edit-card .edit-hint{font-size:11px;line-height:1.5;color:#a18c98;margin-top:8px}
+.profile-edit-card .primary{width:100%;padding:14px;border-radius:12px;background:linear-gradient(100deg,#e94b91,#c3437d);color:white;font-weight:bold;margin-top:8px}
 #profileMessage{margin-top:13px;text-align:center}
 
-@media(max-width:480px){
-main{padding:12px}
-.chat-area{height:62vh;min-height:380px;padding:12px}
-.chat-header .avatar{width:48px;height:48px}
-.profile-summary{padding:22px 15px}
-.profile-summary .profile-avatar{width:104px;height:104px}
-.profile-edit-card{padding:16px}
+/* JETON MERKEZİ - PREMIUM SİYAH / ALTIN */
+.wallet-page{color:#f8f1df}
+.wallet-hero{
+position:relative;overflow:hidden;padding:25px 22px 23px;margin-bottom:17px;
+border:1px solid #b88b3d66;border-radius:23px;
+background:
+radial-gradient(circle at 85% 10%,#d6a84b24,transparent 35%),
+radial-gradient(circle at 0% 100%,#8c64251c,transparent 40%),
+linear-gradient(145deg,#171511,#090909 75%);
+box-shadow:0 15px 35px #0002,inset 0 1px 0 #ffffff13
 }
+.wallet-hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #d8aa4b20;border-radius:50%;right:-80px;top:-85px;box-shadow:0 0 0 18px #d8aa4b08,0 0 0 38px #d8aa4b06;pointer-events:none}
+.wallet-topline{display:flex;justify-content:space-between;align-items:center;gap:10px;position:relative;z-index:1}
+.wallet-kicker{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#c6a45f;font-weight:bold}
+.wallet-status{font-size:10px;color:#bda36b;border:1px solid #b88b3d55;border-radius:30px;padding:6px 9px;background:#d7a84b0c}
+.wallet-balance-label{font-size:13px;color:#b8ad99;margin:24px 0 7px}
+.wallet-balance{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.wallet-big-coin{
+width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+background:radial-gradient(circle at 35% 25%,#fff2a8 0%,#f4d36b 18%,#c38a25 58%,#704611 100%);
+border:3px solid #f5d989;box-shadow:0 0 0 4px #d6a84b1b,0 8px 18px #0009,inset 0 2px 5px #fff8;
+color:#69430b;font-size:30px;font-weight:900;text-shadow:0 1px #fff8
+}
+.wallet-balance-number{font-size:43px;line-height:1;font-weight:900;letter-spacing:-1.5px;color:#ffe5a0;text-shadow:0 2px 18px #d6a84b33}
+.wallet-balance-unit{font-size:13px;color:#c9aa65;margin-top:6px}
+.wallet-hero-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:24px;padding-top:15px;border-top:1px solid #d8b15a24;color:#b7aa91;font-size:11px}
+.wallet-hero-bottom strong{color:#e5c77e;font-size:12px}
+.wallet-section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 2px 12px}
+.wallet-section-title h3{font-size:16px;margin:0;color:#29231a}
+.wallet-section-title span{font-size:10px;color:#a58a55;letter-spacing:1px;text-transform:uppercase}
+.wallet-rewards{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.reward-card{
+position:relative;overflow:hidden;min-width:0;padding:15px 13px 14px;
+border:1px solid #d7c49b;border-radius:17px;
+background:linear-gradient(145deg,#fffdf7,#f6f0e3);
+box-shadow:0 5px 16px #5b45200b
+}
+.reward-card:after{content:"";position:absolute;width:85px;height:85px;right:-35px;top:-42px;border-radius:50%;background:#d8ad5b16}
+.reward-icon{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#fff1c3,#e4c16d);color:#765015;font-size:19px;margin-bottom:12px;box-shadow:inset 0 1px #fff}
+.reward-card h4{font-size:13px;color:#332a1d;margin:0 0 5px}
+.reward-card p{font-size:11px;line-height:1.5;color:#8b7b60;margin:0 0 12px;min-height:31px}
+.reward-amount{font-size:19px;font-weight:900;color:#a47727;margin-bottom:10px}
+.reward-amount small{font-size:10px;font-weight:bold;color:#9a896a}
+.reward-action{width:100%;padding:10px 8px;border-radius:10px;background:linear-gradient(105deg,#252018,#090909);color:#f5d98c;font-size:11px;font-weight:bold;border:1px solid #b88b3d55;transition:.2s}
+.reward-action:hover{transform:translateY(-1px);box-shadow:0 5px 13px #9c72252b}
+.reward-action:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.reward-card.wide{grid-column:1/-1;display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:12px;padding:14px}
+.reward-card.wide .reward-icon{margin:0}
+.reward-card.wide p{min-height:0;margin:4px 0 0}
+.reward-card.wide .reward-amount{margin:0 0 7px;text-align:right}
+.reward-card.wide .reward-action{min-width:105px}
+.wallet-invite{
+padding:18px;border-radius:18px;border:1px solid #b88b3d55;
+background:linear-gradient(145deg,#1b1914,#0d0c0a);color:#f7e8c4;
+box-shadow:0 10px 25px #0000000c
+}
+.wallet-invite h3{font-size:15px;margin:0 0 7px;color:#f3d58a}
+.wallet-invite>p{font-size:11px;line-height:1.6;color:#b9ad95;margin:0 0 14px}
+.referral-code-row{display:flex;gap:8px;align-items:center}
+.referral-code-box{flex:1;min-width:0;padding:12px;border:1px dashed #c49a4c88;border-radius:11px;background:#0005;color:#f5d98c;font-size:16px;font-weight:900;letter-spacing:2px;text-align:center;overflow-wrap:anywhere}
+.referral-copy{padding:12px 14px;border-radius:11px;background:linear-gradient(120deg,#f1d58c,#b98731);color:#291d09;font-size:12px;font-weight:900;white-space:nowrap}
+.referral-form{display:flex;gap:8px;margin-top:12px}
+.referral-form input{min-width:0;flex:1;padding:12px;border-radius:10px;border:1px solid #806638;background:#100f0c;color:#fff1c9;outline:none}
+.referral-form input::placeholder{color:#988b71}
+.referral-form button{padding:11px 13px;border-radius:10px;background:#e4c16d;color:#33240a;font-size:11px;font-weight:900}
+.referral-note{font-size:10px;color:#a99a7e;line-height:1.5;margin-top:10px}
+.wallet-ledger{background:#fffdf8;border:1px solid #e9dfc9;border-radius:16px;padding:0 14px;overflow:hidden}
+.ledger-item{display:flex;align-items:center;gap:11px;padding:14px 0;border-bottom:1px solid #eee7d9}
+.ledger-item:last-child{border-bottom:0}
+.ledger-icon{width:36px;height:36px;border-radius:11px;background:#f7edda;color:#a77927;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:17px}
+.ledger-info{flex:1;min-width:0}
+.ledger-info strong{display:block;color:#3c3325;font-size:12px;overflow-wrap:anywhere}
+.ledger-info small{display:block;color:#a09582;font-size:10px;margin-top:4px}
+.ledger-amount{font-size:13px;font-weight:900;white-space:nowrap}
+.ledger-amount.positive{color:#38865a}
+.ledger-amount.negative{color:#b84d4d}
+.wallet-empty{padding:22px;text-align:center;color:#9d907b;font-size:12px}
+.wallet-message{font-size:11px;line-height:1.5;text-align:center;margin:10px 0;color:#927b4d;min-height:16px}
+.wallet-buy-note{margin:12px 0 0;padding:12px;border-radius:12px;background:#f5f0e5;color:#8b7958;font-size:11px;line-height:1.5}
+@media(max-width:420px){
+.wallet-hero{padding:21px 17px}
+.wallet-balance-number{font-size:37px}
+.wallet-big-coin{width:55px;height:55px;font-size:26px}
+.wallet-rewards{gap:8px}
+.reward-card{padding:13px 10px}
+.reward-card.wide{grid-template-columns:38px 1fr}
+.reward-card.wide .reward-action{grid-column:1/-1}
+.reward-card.wide .reward-amount{position:absolute;right:12px;top:17px}
+.referral-form{flex-direction:column}
+.referral-form button{width:100%}
+}
+@media(max-width:480px){main{padding:12px}.chat-area{height:62vh;min-height:380px;padding:12px}.chat-header .avatar{width:48px;height:48px}.profile-summary{padding:22px 15px}.profile-summary .profile-avatar{width:104px;height:104px}.profile-edit-card{padding:16px}}
 </style>
 </head>
 <body>
@@ -360,6 +305,9 @@ let chatTimer=null;
 let activeConversationId=null;
 let activeChatFriend=null;
 let chatLoading=false;
+let activityTimer=null;
+let activityRequestRunning=false;
+let myReferralCode="";
 
 const $=id=>document.getElementById(id);
 const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -483,8 +431,43 @@ $("auth").classList.add("hidden");
 $("app").classList.remove("hidden");
 $("headerName").textContent=myProfile.display_name||"";
 startWarningChecks();
+startActivityTracking();
 await updateNotificationBadge();
 await openTab("discover",document.querySelector('[data-tab="discover"]'));
+}
+
+/* AKTİF KULLANIM TAKİBİ */
+async function sendActivityHeartbeat(){
+if(!currentUser||activityRequestRunning||document.visibilityState!=="visible")return;
+activityRequestRunning=true;
+try{
+const {data,error}=await db.rpc("record_activity_heartbeat");
+if(error){console.error("Aktif kullanım kaydedilemedi:",error);return}
+if(data===true){
+if(activeTab==="wallet")await showWallet();
+alert("🎉 Tebrikler! 1 saat aktif kullanım ödülün olan 20 jeton hesabına eklendi.");
+}
+}catch(e){console.error(e)}
+finally{activityRequestRunning=false}
+}
+
+function startActivityTracking(){
+stopActivityTracking();
+if(!currentUser)return;
+sendActivityHeartbeat();
+activityTimer=setInterval(sendActivityHeartbeat,60000);
+document.addEventListener("visibilitychange",handleActivityVisibility);
+}
+
+function handleActivityVisibility(){
+if(document.visibilityState==="visible")sendActivityHeartbeat();
+}
+
+function stopActivityTracking(){
+if(activityTimer)clearInterval(activityTimer);
+activityTimer=null;
+document.removeEventListener("visibilitychange",handleActivityVisibility);
+activityRequestRunning=false;
 }
 
 function showWarningPopup(message){
@@ -684,80 +667,31 @@ if(error){alert("İstek reddedilemedi.");return}
 await showFriends();
 }
 
-/* PROFİLİM - DÜZENLENMİŞ */
+/* PROFİLİM */
 function showProfile(){
 const p=myProfile;
 $("content").innerHTML=`
 <h2>Profilim</h2>
-
 <div class="card profile-summary">
 <img class="profile-avatar" src="${safe(avatar(p.avatar_url))}" alt="Profil fotoğrafı">
 <h2>${safe(p.display_name||"İsimsiz Kullanıcı")}</h2>
-
 <div class="profile-details">
-<div class="profile-row">
-<div class="profile-icon">🎂</div>
-<div>
-<span class="profile-label">Yaş</span>
-<span class="profile-value">${p.age?safe(p.age)+" yaşında":"Belirtilmemiş"}</span>
+<div class="profile-row"><div class="profile-icon">🎂</div><div><span class="profile-label">Yaş</span><span class="profile-value">${p.age?safe(p.age)+" yaşında":"Belirtilmemiş"}</span></div></div>
+<div class="profile-row"><div class="profile-icon">📍</div><div><span class="profile-label">Yaşadığı şehir</span><span class="profile-value">${safe(p.city||"Belirtilmemiş")}</span></div></div>
 </div>
+<div class="profile-bio"><div class="profile-bio-title">Hakkımda</div><div class="profile-bio-text">${safe(p.bio||"Henüz biyografi eklenmemiş.")}</div></div>
 </div>
-
-<div class="profile-row">
-<div class="profile-icon">📍</div>
-<div>
-<span class="profile-label">Yaşadığı şehir</span>
-<span class="profile-value">${safe(p.city||"Belirtilmemiş")}</span>
-</div>
-</div>
-</div>
-
-<div class="profile-bio">
-<div class="profile-bio-title">Hakkımda</div>
-<div class="profile-bio-text">${safe(p.bio||"Henüz biyografi eklenmemiş.")}</div>
-</div>
-</div>
-
 <div class="card profile-edit-card">
 <h3>Profili düzenle</h3>
-
-<div class="edit-group">
-<label for="photo">Profil fotoğrafı</label>
-<input class="field" id="photo" type="file" accept="image/jpeg,image/png,image/webp">
-<div class="edit-hint">JPG, PNG veya WEBP. En fazla 3 MB.</div>
-</div>
-
-<div class="edit-group">
-<label for="editName">Görünen ad</label>
-<input class="field" id="editName" maxlength="40" value="${safe(p.display_name||"")}" placeholder="Görünen adın">
-</div>
-
-<div class="edit-group">
-<label for="editAge">Yaş</label>
-<input class="field" id="editAge" type="number" min="18" max="99" value="${safe(p.age||"")}" placeholder="Yaşın">
-</div>
-
-<div class="edit-group">
-<label for="editCity">Yaşadığın şehir</label>
-<input class="field" id="editCity" maxlength="60" placeholder="Örn. Mardin, İstanbul, Ankara" value="${safe(p.city||"")}">
-<div class="edit-hint">Şehrin profilinde ve Keşfet bölümünde herkese açık görünür.</div>
-</div>
-
-<div class="edit-group">
-<label for="editBio">Biyografi</label>
-<textarea class="field" id="editBio" maxlength="250" placeholder="Kendinden biraz bahset...">${safe(p.bio||"")}</textarea>
-</div>
-
-<div class="edit-group">
-<label for="editHobbies">Hobiler</label>
-<input class="field" id="editHobbies" value="${safe((p.hobbies||[]).join(", "))}" placeholder="Örn. müzik, spor, kitap">
-<div class="edit-hint">Hobilerini virgülle ayırarak yaz.</div>
-</div>
-
+<div class="edit-group"><label for="photo">Profil fotoğrafı</label><input class="field" id="photo" type="file" accept="image/jpeg,image/png,image/webp"><div class="edit-hint">JPG, PNG veya WEBP. En fazla 3 MB.</div></div>
+<div class="edit-group"><label for="editName">Görünen ad</label><input class="field" id="editName" maxlength="40" value="${safe(p.display_name||"")}" placeholder="Görünen adın"></div>
+<div class="edit-group"><label for="editAge">Yaş</label><input class="field" id="editAge" type="number" min="18" max="99" value="${safe(p.age||"")}" placeholder="Yaşın"></div>
+<div class="edit-group"><label for="editCity">Yaşadığın şehir</label><input class="field" id="editCity" maxlength="60" placeholder="Örn. Mardin, İstanbul, Ankara" value="${safe(p.city||"")}"><div class="edit-hint">Şehrin profilinde ve Keşfet bölümünde herkese açık görünür.</div></div>
+<div class="edit-group"><label for="editBio">Biyografi</label><textarea class="field" id="editBio" maxlength="250" placeholder="Kendinden biraz bahset...">${safe(p.bio||"")}</textarea></div>
+<div class="edit-group"><label for="editHobbies">Hobiler</label><input class="field" id="editHobbies" value="${safe((p.hobbies||[]).join(", "))}" placeholder="Örn. müzik, spor, kitap"><div class="edit-hint">Hobilerini virgülle ayırarak yaz.</div></div>
 <button class="primary" onclick="saveProfile()">Değişiklikleri Kaydet</button>
 <div id="profileMessage" class="muted"></div>
 </div>
-
 <button class="secondary" onclick="logout()">Çıkış Yap</button>`;
 }
 
@@ -774,9 +708,7 @@ if(city.length>60){msg.textContent="Şehir adı en fazla 60 karakter olabilir.";
 let avatarUrl=myProfile.avatar_url||null;
 const file=$("photo").files[0];
 if(file){
-if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>3*1024*1024){
-msg.textContent="JPG, PNG veya WEBP seç. En fazla 3 MB.";return;
-}
+if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>3*1024*1024){msg.textContent="JPG, PNG veya WEBP seç. En fazla 3 MB.";return}
 const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
 const path=`${currentUser.id}/${crypto.randomUUID()}.${ext}`;
 const {error}=await db.storage.from("profile-photos").upload(path,file,{contentType:file.type});
@@ -784,10 +716,7 @@ if(error){msg.textContent="Fotoğraf yüklenemedi.";return}
 avatarUrl=db.storage.from("profile-photos").getPublicUrl(path).data.publicUrl;
 }
 const {data,error}=await db.from("profiles").update({
-display_name:name,
-age:age,
-city:city||null,
-bio:$("editBio").value.trim(),
+display_name:name,age:age,city:city||null,bio:$("editBio").value.trim(),
 hobbies:$("editHobbies").value.split(",").map(x=>x.trim()).filter(Boolean).slice(0,20),
 avatar_url:avatarUrl
 }).eq("id",currentUser.id).select().single();
@@ -798,26 +727,164 @@ $("headerName").textContent=name;
 showProfile();
 }
 
-/* JETONLAR */
+/* JETON MERKEZİ */
 async function showWallet(){
-$("content").innerHTML="<h2>Jetonlarım</h2><div class='card'>Yükleniyor...</div>";
-const {data,error}=await db.from("wallets").select("balance").eq("user_id",currentUser.id).maybeSingle();
-if(error){$("content").innerHTML="Bakiye yüklenemedi.";return}
-const {data:ledger}=await db.from("wallet_ledger")
-.select("amount,description,created_at").eq("user_id",currentUser.id)
-.order("created_at",{ascending:false}).limit(20);
 $("content").innerHTML=`
-<h2>Jetonlarım</h2>
-<div class="card" style="text-align:center">
-<div style="font-size:40px">🪙</div><p class="muted">Mevcut bakiyen</p>
-<h1>${safe(data?.balance??0)}</h1></div>
-<button class="primary" type="button">🪙 Jeton Satın Al</button>
-<h3>Hareketler</h3>
-${ledger?.length?ledger.map(x=>`<div class="card">
-<strong>${safe(x.description||"Jeton hareketi")}</strong>
-<p class="muted">${safe(x.amount)} jeton · ${new Date(x.created_at).toLocaleDateString("tr-TR")}</p>
-</div>`).join(""):"<div class='card muted'>Henüz hareket yok.</div>"}
-<p class="muted">Jeton satın alma henüz aktif değil.</p>`;
+<div class="wallet-page">
+<h2 style="color:#302719;margin:5px 2px 15px">Jeton Merkezi</h2>
+<div class="wallet-hero">
+<div class="wallet-topline"><span class="wallet-kicker">TANIŞALIM PREMIUM</span><span class="wallet-status">✦ ÖDÜL MERKEZİ</span></div>
+<div class="wallet-balance-label">Toplam jeton bakiyen</div>
+<div class="wallet-balance"><div class="wallet-big-coin">₮</div><div><div class="wallet-balance-number" id="walletBalance">...</div><div class="wallet-balance-unit">JETON</div></div></div>
+<div class="wallet-hero-bottom"><span>Hesabına özel jeton bakiyesi</span><strong>✦ TANIŞALIM</strong></div>
+</div>
+
+<div class="wallet-section-title"><h3>Ödüllerini Kazan</h3><span>Ücretsiz ödüller</span></div>
+<div class="wallet-rewards">
+<div class="reward-card">
+<div class="reward-icon">☀</div>
+<h4>Günlük Giriş</h4>
+<p>Her gün giriş yap, günlük ödülünü al.</p>
+<div class="reward-amount">+40 <small>JETON</small></div>
+<button class="reward-action" id="dailyRewardButton" onclick="claimDailyReward()">ÖDÜLÜ AL</button>
+</div>
+<div class="reward-card">
+<div class="reward-icon">♧</div>
+<h4>Arkadaşını Davet Et</h4>
+<p>Davet kodunla katılan arkadaşın için ödül kazan.</p>
+<div class="reward-amount">+30 <small>JETON</small></div>
+<button class="reward-action" onclick="document.getElementById('referralCodeInput').focus()">KODU KULLAN</button>
+</div>
+<div class="reward-card wide">
+<div class="reward-icon">◷</div>
+<div><h4>1 Saat Aktif Kullanım</h4><p>Sitede aktif kaldığın her gün 1 saatini tamamla.</p></div>
+<div><div class="reward-amount">+20 <small>JETON</small></div><button class="reward-action" disabled>OTOMATİK</button></div>
+</div>
+</div>
+
+<div class="wallet-section-title"><h3>Arkadaşını Davet Et</h3><span>30 jeton kazan</span></div>
+<div class="wallet-invite">
+<h3>✦ Davet kodun</h3>
+<p>Kodunu arkadaşınla paylaş. Arkadaşın kayıt olup kodunu kullandığında davet ödülün hesabına eklensin.</p>
+<div class="referral-code-row">
+<div class="referral-code-box" id="myReferralCode">Yükleniyor...</div>
+<button class="referral-copy" id="copyReferralButton" onclick="copyReferralCode()">KOPYALA</button>
+</div>
+<div class="referral-form">
+<input id="referralCodeInput" maxlength="30" placeholder="Arkadaşının davet kodunu gir">
+<button id="applyReferralButton" onclick="applyReferralCode()">KODU UYGULA</button>
+</div>
+<div class="referral-note" id="referralMessage">Bir davet kodu yalnızca bir kez kullanılabilir. Kendi kodunu kullanamazsın.</div>
+</div>
+
+<div class="wallet-section-title"><h3>Jeton Hareketleri</h3><span>Son işlemler</span></div>
+<div class="wallet-ledger" id="walletLedger"><div class="wallet-empty">Hareketler yükleniyor...</div></div>
+<div class="wallet-buy-note">🪙 Jeton satın alma özelliği henüz aktif değil. Ücretsiz ödüllerini bu bölümden toplayabilirsin.</div>
+<div class="wallet-message" id="walletMessage"></div>
+</div>`;
+
+const [{data,error},{data:ledger,error:ledgerError},{data:code,error:codeError}] = await Promise.all([
+db.from("wallets").select("balance").eq("user_id",currentUser.id).maybeSingle(),
+db.from("wallet_ledger").select("amount,description,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(20),
+db.rpc("get_my_referral_code")
+]);
+
+if(error){
+$("walletBalance").textContent="—";
+$("walletMessage").textContent="Bakiye yüklenemedi.";
+}else{
+$("walletBalance").textContent=Number(data?.balance??0).toLocaleString("tr-TR");
+}
+
+if(!ledgerError&&$("walletLedger")){
+$("walletLedger").innerHTML=ledger?.length?ledger.map(x=>{
+const amount=Number(x.amount||0);
+const positive=amount>=0;
+return `<div class="ledger-item">
+<div class="ledger-icon">${positive?"✦":"↗"}</div>
+<div class="ledger-info"><strong>${safe(x.description||"Jeton hareketi")}</strong><small>${new Date(x.created_at).toLocaleString("tr-TR")}</small></div>
+<div class="ledger-amount ${positive?"positive":"negative"}">${positive?"+":""}${safe(amount)} 🪙</div>
+</div>`;
+}).join(""):"<div class='wallet-empty'>Henüz jeton hareketin yok.</div>";
+}else if($("walletLedger")){
+$("walletLedger").innerHTML="<div class='wallet-empty'>Jeton hareketleri yüklenemedi.</div>";
+}
+
+if(!codeError&&code){
+myReferralCode=String(code).toUpperCase();
+$("myReferralCode").textContent=myReferralCode;
+}else{
+$("myReferralCode").textContent="Kod alınamadı";
+$("referralMessage").textContent="Davet kodu şu anda yüklenemedi. Daha sonra tekrar dene.";
+}
+}
+
+async function claimDailyReward(){
+const button=$("dailyRewardButton");
+const message=$("walletMessage");
+if(!currentUser||!button)return;
+button.disabled=true;
+button.textContent="İŞLENİYOR...";
+if(message)message.textContent="Günlük ödül kontrol ediliyor...";
+const {data,error}=await db.rpc("claim_daily_reward");
+if(error){
+console.error("Günlük ödül hatası:",error);
+if(message)message.textContent="Ödül alınamadı. Biraz sonra tekrar dene.";
+button.disabled=false;
+button.textContent="TEKRAR DENE";
+return;
+}
+if(data===true){
+if(message)message.textContent="🎉 Günlük 40 jeton ödülün hesabına eklendi!";
+alert("🎉 Günlük giriş ödülün olan 40 jeton hesabına eklendi!");
+}else{
+if(message)message.textContent="Bugünkü günlük ödülünü zaten almışsın. Yarın tekrar gelebilirsin.";
+button.textContent="BUGÜN ALINDI";
+button.disabled=true;
+}
+await showWallet();
+}
+
+async function copyReferralCode(){
+if(!myReferralCode){alert("Davet kodun henüz hazır değil.");return}
+try{
+await navigator.clipboard.writeText(myReferralCode);
+const button=$("copyReferralButton");
+if(button){button.textContent="KOPYALANDI ✓";setTimeout(()=>{if($("copyReferralButton"))$("copyReferralButton").textContent="KOPYALA"},1800)}
+}catch(e){
+const temp=document.createElement("textarea");
+temp.value=myReferralCode;
+document.body.appendChild(temp);
+temp.select();
+try{document.execCommand("copy");alert("Davet kodun kopyalandı: "+myReferralCode)}
+catch(err){alert("Davet kodun: "+myReferralCode)}
+temp.remove();
+}
+}
+
+async function applyReferralCode(){
+const input=$("referralCodeInput");
+const button=$("applyReferralButton");
+const message=$("referralMessage");
+const code=input?.value.trim().toUpperCase();
+if(!code){message.textContent="Önce arkadaşının davet kodunu yaz.";return}
+button.disabled=true;
+button.textContent="KONTROL...";
+message.textContent="Davet kodu kontrol ediliyor...";
+const {data,error}=await db.rpc("claim_referral_code",{p_code:code});
+button.disabled=false;
+button.textContent="KODU UYGULA";
+if(error){
+console.error("Davet kodu hatası:",error);
+message.textContent="Kod kullanılamadı. Kodun doğru olduğundan emin ol.";
+return;
+}
+if(data===true){
+message.textContent="✓ Davet kodu başarıyla kullanıldı. Davet eden kişinin hesabına 30 jeton eklendi.";
+input.value="";
+}else{
+message.textContent="Bu davet kodu daha önce kullanılmış veya geçersiz.";
+}
 }
 
 /* MESAJLAŞMA */
@@ -850,24 +917,15 @@ if(memberError||!otherMembers?.length)continue;
 const friendId=otherMembers[0].user_id;
 const p=await getProfile(friendId);
 const {data:messages}=await db.from("messages")
-.select("content,created_at,sender_id")
-.eq("conversation_id",cid).order("created_at",{ascending:false}).limit(1);
+.select("content,created_at,sender_id").eq("conversation_id",cid).order("created_at",{ascending:false}).limit(1);
 const last=messages?.[0];
-
 const {count:unreadCount,error:unreadError}=await db.from("messages")
-.select("id",{count:"exact",head:true})
-.eq("conversation_id",cid)
-.neq("sender_id",currentUser.id)
-.is("read_at",null);
-
+.select("id",{count:"exact",head:true}).eq("conversation_id",cid).neq("sender_id",currentUser.id).is("read_at",null);
 const hasUnread=!unreadError&&(unreadCount||0)>0;
-
 html+=`<div class="chat-item" onclick="openExistingChat('${safe(cid)}','${safe(friendId)}')">
 <img class="avatar" src="${safe(avatar(p?.avatar_url))}">
 <div class="userinfo"><strong>${safe(p?.display_name||"Arkadaş")}</strong>
-${hasUnread
-?`<div class="unread-message">Açılmamış mesaj${unreadCount>1?` (${unreadCount})`:""}</div>`
-:`<div class="muted">${safe(last?.content||"Henüz mesaj yok")}</div>`}
+${hasUnread?`<div class="unread-message">Açılmamış mesaj${unreadCount>1?` (${unreadCount})`:""}</div>`:`<div class="muted">${safe(last?.content||"Henüz mesaj yok")}</div>`}
 </div></div>`;
 }
 $("chatList").innerHTML=html||"<div class='card empty'>Henüz konuşman yok. Arkadaşlar bölümünden mesaj başlatabilirsin.</div>";
@@ -877,8 +935,7 @@ async function openChatWith(friendId){
 if(!currentUser||friendId===currentUser.id)return;
 const {data:friendship,error:friendError}=await db.from("friend_requests")
 .select("id").eq("status","accepted")
-.or(`and(requester.eq.${currentUser.id},addressee.eq.${friendId}),and(requester.eq.${friendId},addressee.eq.${currentUser.id})`)
-.limit(1);
+.or(`and(requester.eq.${currentUser.id},addressee.eq.${friendId}),and(requester.eq.${friendId},addressee.eq.${currentUser.id})`).limit(1);
 if(friendError||!friendship?.length){alert("Yalnızca kabul edilmiş arkadaşlarınla mesajlaşabilirsin.");return}
 const {data:conversationId,error}=await db.rpc("start_friend_conversation",{p_friend_id:friendId});
 if(error||!conversationId){alert("Sohbet başlatılamadı.");return}
@@ -897,8 +954,7 @@ $("content").innerHTML=`
 <button class="secondary" onclick="showMessages()">← Mesajlara dön</button>
 <div class="chat-header">
 <img class="avatar" src="${safe(avatar(p?.avatar_url))}" alt="">
-<div class="chat-header-info"><strong>${safe(name)}</strong>
-<div class="muted">TANIŞALIM sohbeti</div></div>
+<div class="chat-header-info"><strong>${safe(name)}</strong><div class="muted">TANIŞALIM sohbeti</div></div>
 ${canSendGift?'<button class="gift-button" onclick="openGiftMenu()">🎁 Hediye</button>':""}
 </div>
 <div class="chat-area" id="chatArea">Mesajlar yükleniyor...</div>
@@ -914,37 +970,16 @@ chatTimer=setInterval(loadChatMessages,3000);
 /* HEDİYE GÖNDERME */
 async function openGiftMenu(){
 if(!activeChatFriend||!currentUser)return;
-if(myProfile?.gender!=="Erkek"){
-alert("Hediye gönderme seçeneği yalnızca erkek kullanıcılar içindir.");
-return;
-}
+if(myProfile?.gender!=="Erkek"){alert("Hediye gönderme seçeneği yalnızca erkek kullanıcılar içindir.");return}
 const friend=await getProfile(activeChatFriend);
-if(friend?.gender!=="Kadın"){
-alert("Hediye yalnızca kadın arkadaşlara gönderilebilir.");
-return;
-}
-const choice=prompt(
-"🎁 HEDİYE SEÇ\n\n"+
-"1 - 🌹 Gül (5 jeton)\n"+
-"2 - ❤️ Kalp (10 jeton)\n"+
-"3 - ⭐ Yıldız (20 jeton)\n"+
-"4 - 💎 Elmas (50 jeton)\n\n"+
-"Göndermek istediğin hediyenin numarasını yaz:"
-);
+if(friend?.gender!=="Kadın"){alert("Hediye yalnızca kadın arkadaşlara gönderilebilir.");return}
+const choice=prompt("🎁 HEDİYE SEÇ\n\n1 - 🌹 Gül (5 jeton)\n2 - ❤️ Kalp (10 jeton)\n3 - ⭐ Yıldız (20 jeton)\n4 - 💎 Elmas (50 jeton)\n\nGöndermek istediğin hediyenin numarasını yaz:");
 if(choice===null)return;
-const gifts={
-"1":{code:"rose",name:"🌹 Gül",price:5},
-"2":{code:"heart",name:"❤️ Kalp",price:10},
-"3":{code:"star",name:"⭐ Yıldız",price:20},
-"4":{code:"diamond",name:"💎 Elmas",price:50}
-};
+const gifts={"1":{code:"rose",name:"🌹 Gül",price:5},"2":{code:"heart",name:"❤️ Kalp",price:10},"3":{code:"star",name:"⭐ Yıldız",price:20},"4":{code:"diamond",name:"💎 Elmas",price:50}};
 const gift=gifts[choice.trim()];
 if(!gift){alert("Geçersiz hediye seçimi.");return}
 if(!confirm(gift.name+" hediyesini "+gift.price+" jeton karşılığında göndermek istiyor musun?"))return;
-const {data,error}=await db.rpc("send_gift_with_tokens",{
-p_receiver_id:activeChatFriend,
-p_gift_code:gift.code
-});
+const {data,error}=await db.rpc("send_gift_with_tokens",{p_receiver_id:activeChatFriend,p_gift_code:gift.code});
 if(error){
 console.error("Hediye gönderme hatası:",error);
 if(error.message?.includes("Yetersiz jeton"))alert("Bu hediyeyi göndermek için yeterli jetonun yok.");
@@ -971,8 +1006,7 @@ await markChatAsRead(conversationId);
 if(activeConversationId!==conversationId)return;
 const {data,error}=await db.from("messages")
 .select("id,conversation_id,sender_id,content,created_at,read_at")
-.eq("conversation_id",conversationId)
-.order("created_at",{ascending:true}).limit(200);
+.eq("conversation_id",conversationId).order("created_at",{ascending:true}).limit(200);
 if(error){console.error("Mesajlar yüklenemedi:",error);return}
 const area=$("chatArea");
 if(!area)return;
@@ -982,15 +1016,8 @@ area.innerHTML="<div class='empty'>Henüz mesaj yok. İlk mesajı sen gönder!</
 }else{
 area.innerHTML=data.map(m=>{
 const mine=m.sender_id===currentUser.id;
-const status=mine
-?`<span class="message-status ${m.read_at?"read":""}">${m.read_at?"Okundu":"Gönderildi"}</span>`
-:"";
-return `<div class="bubble ${mine?"mine":"theirs"}">
-${safe(m.content)}
-<div class="bubble-time">
-${new Date(m.created_at).toLocaleString("tr-TR",{hour:"2-digit",minute:"2-digit"})}
-${status}
-</div></div>`;
+const status=mine?`<span class="message-status ${m.read_at?"read":""}">${m.read_at?"Okundu":"Gönderildi"}</span>`:"";
+return `<div class="bubble ${mine?"mine":"theirs"}">${safe(m.content)}<div class="bubble-time">${new Date(m.created_at).toLocaleString("tr-TR",{hour:"2-digit",minute:"2-digit"})}${status}</div></div>`;
 }).join("");
 }
 if(wasAtBottom)area.scrollTop=area.scrollHeight;
@@ -1006,10 +1033,7 @@ if(!content)return;
 if(content.length>2000){alert("Mesaj en fazla 2000 karakter olabilir.");return}
 const conversationId=activeConversationId;
 input.disabled=true;
-const {data,error}=await db.rpc("send_message_with_tokens",{
-p_conversation_id:conversationId,
-p_content:content
-});
+const {data,error}=await db.rpc("send_message_with_tokens",{p_conversation_id:conversationId,p_content:content});
 input.disabled=false;
 if(error){
 console.error("Mesaj gönderme hatası:",error);
@@ -1026,8 +1050,7 @@ input.focus();
 async function updateNotificationBadge(){
 if(!currentUser)return;
 const {count,error}=await db.from("notifications")
-.select("*",{count:"exact",head:true})
-.eq("user_id",currentUser.id).eq("is_read",false);
+.select("*",{count:"exact",head:true}).eq("user_id",currentUser.id).eq("is_read",false);
 $("notificationBadge").textContent=!error&&count>0?count:"";
 }
 
@@ -1035,23 +1058,14 @@ async function showNotifications(){
 stopChatPolling();
 $("content").innerHTML="<h2>Bildirimler</h2><div class='card'>Yükleniyor...</div>";
 const {data,error}=await db.from("notifications")
-.select("id,actor_id,message,is_read,created_at")
-.eq("user_id",currentUser.id)
+.select("id,actor_id,message,is_read,created_at").eq("user_id",currentUser.id)
 .order("created_at",{ascending:false}).limit(50);
 if(error){$("content").innerHTML="Bildirimler yüklenemedi.";return}
-if(!data?.length){
-$("content").innerHTML="<h2>Bildirimler</h2><div class='card empty'>Henüz bildirimin yok.</div>";
-return;
-}
+if(!data?.length){$("content").innerHTML="<h2>Bildirimler</h2><div class='card empty'>Henüz bildirimin yok.</div>";return}
 let html="<h2>Bildirimler</h2>";
 for(const n of data){
 const p=n.actor_id?await getProfile(n.actor_id):null;
-html+=`<div class="card">
-<strong>${safe(p?.display_name||"Bildirim")}</strong>
-<p class="muted">${safe(n.message)}</p>
-<p class="muted">${new Date(n.created_at).toLocaleString("tr-TR")}</p>
-${n.is_read?"<span class='tag'>Okundu</span>":""}
-</div>`;
+html+=`<div class="card"><strong>${safe(p?.display_name||"Bildirim")}</strong><p class="muted">${safe(n.message)}</p><p class="muted">${new Date(n.created_at).toLocaleString("tr-TR")}</p>${n.is_read?"<span class='tag'>Okundu</span>":""}</div>`;
 }
 $("content").innerHTML=html;
 }
@@ -1059,6 +1073,7 @@ $("content").innerHTML=html;
 /* ÇIKIŞ */
 async function logout(){
 stopChatPolling();
+stopActivityTracking();
 if(warningTimer)clearInterval(warningTimer);
 warningTimer=null;
 warningCheckRunning=false;
@@ -1067,6 +1082,7 @@ currentUser=null;
 myProfile=null;
 profiles=[];
 requests=[];
+myReferralCode="";
 $("app").classList.add("hidden");
 $("auth").classList.remove("hidden");
 showLogin();
