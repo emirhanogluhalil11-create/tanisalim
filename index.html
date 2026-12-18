@@ -9,7 +9,7 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#fff7fb;color:#30232b;font-family:Arial,sans-serif}
-button,input,textarea,select{font:inherit}
+button,input,textarea{font:inherit}
 button{cursor:pointer;border:0}
 .hidden{display:none!important}
 #auth{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
@@ -36,12 +36,16 @@ main{padding:18px}
 .muted{color:#917f89;font-size:13px;line-height:1.5}
 .tag{display:inline-block;background:#fff0f6;color:#c3437d;border-radius:20px;padding:5px 9px;font-size:12px;margin:4px}
 .friend-btn{width:100%;padding:11px;background:#e94b91;color:white;border-radius:10px;margin-top:10px}
+.notice{background:#fff0f6;padding:12px;border-radius:12px;color:#9b4770;font-size:13px;margin-bottom:15px}
+.empty{text-align:center;padding:22px;color:#917f89}
 nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #f0dfe8;display:flex;justify-content:center;z-index:5}
 nav button{flex:1;max-width:150px;background:white;color:#907d88;padding:10px 2px;font-size:11px}
 nav button span{display:block;font-size:19px;margin-bottom:4px}
 nav button.active{color:#df4386;font-weight:bold}
-.notice{background:#fff0f6;padding:12px;border-radius:12px;color:#9b4770;font-size:13px;margin-bottom:15px}
-.empty{text-align:center;padding:22px;color:#917f89}
+#warningPopup{position:fixed;inset:0;background:#0009;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px}
+.warningBox{background:white;border-radius:20px;padding:25px;width:100%;max-width:360px;text-align:center;box-shadow:0 10px 40px #0003}
+.warningBox h2{color:#d97706}
+.warningBox p{line-height:1.6;color:#44333b;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -98,11 +102,13 @@ let currentUser=null;
 let myProfile=null;
 let profiles=[];
 let requests=[];
+let warningTimer=null;
 let activeTab="discover";
 
 const $=id=>document.getElementById(id);
 const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const avatar=url=>url||"https://placehold.co/120x120/f8dce9/c3437d?text=♥";
+
 function say(t){$("message").textContent=t}
 
 function showRegister(){
@@ -120,26 +126,42 @@ async function register(){
 const name=$("regName").value.trim();
 const email=$("regEmail").value.trim();
 const password=$("regPassword").value;
-if(!name||!email||password.length<8){say("Tüm alanları doldur. Şifre en az 8 karakter olmalı.");return}
+
+if(!name||!email||password.length<8){
+say("Tüm alanları doldur. Şifre en az 8 karakter olmalı.");
+return;
+}
+
 $("registerButton").disabled=true;
 say("Hesap oluşturuluyor...");
+
 const {data,error}=await db.auth.signUp({
 email,password,options:{data:{display_name:name}}
 });
+
 $("registerButton").disabled=false;
+
 if(error){say(error.message);return}
 if(data.session)await startApp(data.session.user);
-else{showLogin();say("Hesap oluşturuldu. E-postanı doğrulayıp giriş yap.");}
+else{
+showLogin();
+say("Hesap oluşturuldu. E-postanı doğrulayıp giriş yap.");
+}
 }
 
 async function login(){
 const email=$("loginEmail").value.trim();
 const password=$("loginPassword").value;
+
 if(!email||!password){say("E-posta ve şifreni gir.");return}
+
 $("loginButton").disabled=true;
 say("Giriş yapılıyor...");
+
 const {data,error}=await db.auth.signInWithPassword({email,password});
+
 $("loginButton").disabled=false;
+
 if(error){say("Giriş yapılamadı. Bilgilerini kontrol et.");return}
 await startApp(data.user);
 }
@@ -187,14 +209,79 @@ myProfile=data;
 $("auth").classList.add("hidden");
 $("app").classList.remove("hidden");
 $("headerName").textContent=myProfile.display_name||"";
+
+startWarningChecks();
 await updateNotificationBadge();
 await openTab("discover",document.querySelector('[data-tab="discover"]'));
 }
+
+/* YÖNETİCİ UYARILARI */
+
+function showWarningPopup(message){
+const old=$("warningPopup");
+if(old)old.remove();
+
+const popup=document.createElement("div");
+popup.id="warningPopup";
+
+const box=document.createElement("div");
+box.className="warningBox";
+
+const title=document.createElement("h2");
+title.textContent="⚠️ Yönetici Uyarısı";
+
+const content=document.createElement("p");
+content.textContent=message;
+
+const button=document.createElement("button");
+button.className="primary";
+button.textContent="Anladım";
+button.onclick=()=>popup.remove();
+
+box.append(title,content,button);
+popup.appendChild(box);
+document.body.appendChild(popup);
+}
+
+async function checkAdminWarnings(){
+if(!currentUser)return;
+
+const {data,error}=await db.from("notifications")
+.select("id,message,created_at")
+.eq("user_id",currentUser.id)
+.eq("is_read",false)
+.ilike("message","%Yönetici tarafından uyarıldınız%")
+.order("created_at",{ascending:true})
+.limit(10);
+
+if(error)return;
+
+for(const warning of (data||[])){
+showWarningPopup(warning.message);
+
+await db.from("notifications")
+.update({is_read:true})
+.eq("id",warning.id)
+.eq("user_id",currentUser.id);
+
+await updateNotificationBadge();
+}
+}
+
+function startWarningChecks(){
+if(warningTimer)clearInterval(warningTimer);
+
+checkAdminWarnings();
+warningTimer=setInterval(checkAdminWarnings,5000);
+}
+
+/* SAYFA MENÜLERİ */
 
 async function openTab(tab,button){
 activeTab=tab;
 document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
 if(button)button.classList.add("active");
+
 if(tab==="discover")await showDiscover();
 if(tab==="friends")await showFriends();
 if(tab==="profile")showProfile();
@@ -208,14 +295,20 @@ $("content").innerHTML=`
 <div class="notice">Yalnızca tanıdığın ve güvendiğin kişilerle iletişim kur. Rahatsız olduğun kullanıcıları engelle ve bildir.</div>
 <input class="field" id="search" placeholder="İsim veya kullanıcı ara..." oninput="filterProfiles()">
 <div id="results" class="card">Profiller yükleniyor...</div>`;
+
 const {data,error}=await db.from("profiles")
 .select("id,username,display_name,bio,avatar_url,hobbies,created_at")
-.neq("id",currentUser.id).order("created_at",{ascending:false});
+.neq("id",currentUser.id)
+.order("created_at",{ascending:false});
+
 if(error){$("results").textContent="Profiller yüklenemedi.";return}
+
 profiles=data||[];
+
 const r=await db.from("friend_requests")
 .select("id,requester,addressee,status")
 .or(`requester.eq.${currentUser.id},addressee.eq.${currentUser.id}`);
+
 requests=r.data||[];
 filterProfiles();
 }
@@ -238,17 +331,30 @@ return requests.find(r=>
 function renderProfiles(list){
 const target=$("results");
 if(!target)return;
-if(!list.length){target.innerHTML="Uygun kullanıcı bulunamadı.";return}
+
+if(!list.length){
+target.innerHTML="Uygun kullanıcı bulunamadı.";
+return;
+}
+
 target.innerHTML=list.map(p=>{
 const r=relationFor(p.id);
 let button="";
-if(r?.status==="accepted")button="<button class='friend-btn' disabled>✓ Arkadaşsınız</button>";
-else if(r?.status==="pending")button="<button class='friend-btn' disabled>İstek bekliyor</button>";
-else button=`<button class="friend-btn" onclick="sendRequest('${safe(p.id)}')">♡ Arkadaş Ekle</button>`;
+
+if(r?.status==="accepted")
+button="<button class='friend-btn' disabled>✓ Arkadaşsınız</button>";
+else if(r?.status==="pending")
+button="<button class='friend-btn' disabled>İstek bekliyor</button>";
+else
+button=`<button class="friend-btn" onclick="sendRequest('${safe(p.id)}')">♡ Arkadaş Ekle</button>`;
+
 return `<div class="card">
 <div class="usercard">
 <img class="avatar" src="${safe(avatar(p.avatar_url))}" alt="">
-<div class="userinfo"><strong>${safe(p.display_name||p.username||"Kullanıcı")}</strong><div class="muted">${safe(p.bio||"Henüz biyografi yok.")}</div></div>
+<div class="userinfo">
+<strong>${safe(p.display_name||p.username||"Kullanıcı")}</strong>
+<div class="muted">${safe(p.bio||"Henüz biyografi yok.")}</div>
+</div>
 </div>
 ${(p.hobbies||[]).map(h=>`<span class="tag">${safe(h)}</span>`).join("")}
 <button class="secondary" onclick="viewProfile('${safe(p.id)}')">Profili Gör</button>
@@ -259,12 +365,16 @@ ${button}
 
 async function sendRequest(id){
 if(id===currentUser.id)return;
-const existing=relationFor(id);
-if(existing){alert("Bu kullanıcıyla zaten bir isteğin var.");return}
+if(relationFor(id)){alert("Bu kullanıcıyla zaten bir isteğin var.");return}
+
 const {error}=await db.from("friend_requests").insert({
-requester:currentUser.id,addressee:id,status:"pending"
+requester:currentUser.id,
+addressee:id,
+status:"pending"
 });
+
 if(error){alert("İstek gönderilemedi.");return}
+
 alert("Arkadaşlık isteği gönderildi.");
 await showDiscover();
 }
@@ -273,7 +383,9 @@ async function viewProfile(id){
 const {data,error}=await db.from("profiles")
 .select("id,username,display_name,bio,avatar_url,hobbies")
 .eq("id",id).maybeSingle();
+
 if(error||!data){$("content").innerHTML="Profil açılamadı.";return}
+
 $("content").innerHTML=`
 <button class="secondary" onclick="showDiscover()">← Geri</button>
 <div class="card" style="text-align:center">
@@ -285,42 +397,72 @@ ${(data.hobbies||[]).map(h=>`<span class="tag">${safe(h)}</span>`).join("")}
 </div>`;
 }
 
+/* ARKADAŞLAR */
+
+async function getProfile(id){
+const {data}=await db.from("profiles")
+.select("id,display_name,avatar_url")
+.eq("id",id).maybeSingle();
+return data;
+}
+
 async function showFriends(){
 $("content").innerHTML="<h2>Arkadaşlar</h2><div class='card'>Yükleniyor...</div>";
+
 const {data,error}=await db.from("friend_requests")
 .select("id,requester,addressee,status,created_at")
 .or(`requester.eq.${currentUser.id},addressee.eq.${currentUser.id}`)
 .order("created_at",{ascending:false});
+
 if(error){$("content").innerHTML="Arkadaşlar yüklenemedi.";return}
+
 requests=data||[];
+
 const incoming=requests.filter(r=>r.addressee===currentUser.id&&r.status==="pending");
 const outgoing=requests.filter(r=>r.requester===currentUser.id&&r.status==="pending");
 const accepted=requests.filter(r=>r.status==="accepted");
+
 let html="<h2>Arkadaşlar</h2><h3>Gelen istekler</h3>";
+
 if(!incoming.length)html+="<div class='card muted'>Gelen istek yok.</div>";
+
 for(const r of incoming){
 const p=await getProfile(r.requester);
-html+=`<div class="card usercard"><img class="avatar" src="${safe(avatar(p?.avatar_url))}"><div class="userinfo"><strong>${safe(p?.display_name||"Kullanıcı")}</strong><button class="secondary" onclick="acceptRequest('${safe(r.id)}')">Kabul Et</button><button class="danger" onclick="rejectRequest('${safe(r.id)}')">Reddet</button></div></div>`;
+html+=`<div class="card usercard">
+<img class="avatar" src="${safe(avatar(p?.avatar_url))}">
+<div class="userinfo">
+<strong>${safe(p?.display_name||"Kullanıcı")}</strong>
+<button class="secondary" onclick="acceptRequest('${safe(r.id)}')">Kabul Et</button>
+<button class="danger" onclick="rejectRequest('${safe(r.id)}')">Reddet</button>
+</div></div>`;
 }
+
 html+="<h3>Gönderilen istekler</h3>";
+
 if(!outgoing.length)html+="<div class='card muted'>Gönderilmiş istek yok.</div>";
+
 for(const r of outgoing){
 const p=await getProfile(r.addressee);
-html+=`<div class="card usercard"><img class="avatar" src="${safe(avatar(p?.avatar_url))}"><div class="userinfo"><strong>${safe(p?.display_name||"Kullanıcı")}</strong><span class="muted">İstek bekliyor</span></div></div>`;
+html+=`<div class="card usercard">
+<img class="avatar" src="${safe(avatar(p?.avatar_url))}">
+<div class="userinfo"><strong>${safe(p?.display_name||"Kullanıcı")}</strong><span class="muted">İstek bekliyor</span></div>
+</div>`;
 }
+
 html+="<h3>Arkadaş listem</h3>";
+
 if(!accepted.length)html+="<div class='card muted'>Henüz arkadaşın yok.</div>";
+
 for(const r of accepted){
 const id=r.requester===currentUser.id?r.addressee:r.requester;
 const p=await getProfile(id);
-html+=`<div class="card usercard"><img class="avatar" src="${safe(avatar(p?.avatar_url))}"><div class="userinfo"><strong>${safe(p?.display_name||"Kullanıcı")}</strong><span class="tag">Arkadaş</span></div></div>`;
-}
-$("content").innerHTML=html;
+html+=`<div class="card usercard">
+<img class="avatar" src="${safe(avatar(p?.avatar_url))}">
+<div class="userinfo"><strong>${safe(p?.display_name||"Kullanıcı")}</strong><span class="tag">Arkadaş</span></div>
+</div>`;
 }
 
-async function getProfile(id){
-const {data}=await db.from("profiles").select("id,display_name,avatar_url").eq("id",id).maybeSingle();
-return data;
+$("content").innerHTML=html;
 }
 
 async function acceptRequest(id){
@@ -328,6 +470,7 @@ const {error}=await db.rpc("accept_friend_request",{request_id:id});
 if(error){alert("İstek kabul edilemedi.");return}
 await showFriends();
 }
+
 async function rejectRequest(id){
 if(!confirm("İsteği reddetmek istiyor musun?"))return;
 const {error}=await db.rpc("reject_friend_request",{request_id:id});
@@ -335,8 +478,11 @@ if(error){alert("İstek reddedilemedi.");return}
 await showFriends();
 }
 
+/* PROFİL */
+
 function showProfile(){
 const p=myProfile;
+
 $("content").innerHTML=`
 <h2>Profilim</h2>
 <div class="card">
@@ -363,77 +509,138 @@ $("content").innerHTML=`
 async function saveProfile(){
 const msg=$("profileMessage");
 const name=$("editName").value.trim();
+
 if(!name){msg.textContent="Görünen ad boş olamaz.";return}
+
 let avatarUrl=myProfile.avatar_url||null;
 const file=$("photo").files[0];
+
 if(file){
-if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>3*1024*1024){msg.textContent="JPG, PNG veya WEBP seç. En fazla 3 MB.";return}
+if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>3*1024*1024){
+msg.textContent="JPG, PNG veya WEBP seç. En fazla 3 MB.";
+return;
+}
+
 const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
 const path=`${currentUser.id}/${crypto.randomUUID()}.${ext}`;
-const {error}=await db.storage.from("profile-photos").upload(path,file,{contentType:file.type});
+
+const {error}=await db.storage.from("profile-photos")
+.upload(path,file,{contentType:file.type});
+
 if(error){msg.textContent="Fotoğraf yüklenemedi.";return}
+
 avatarUrl=db.storage.from("profile-photos").getPublicUrl(path).data.publicUrl;
 }
+
 const {data,error}=await db.from("profiles").update({
-display_name:name,bio:$("editBio").value.trim(),
+display_name:name,
+bio:$("editBio").value.trim(),
 hobbies:$("editHobbies").value.split(",").map(x=>x.trim()).filter(Boolean).slice(0,20),
 avatar_url:avatarUrl
 }).eq("id",currentUser.id).select().single();
+
 if(error){msg.textContent="Profil kaydedilemedi.";return}
+
 myProfile=data;
 $("headerName").textContent=name;
 showProfile();
 }
 
+/* JETONLAR */
+
 async function showWallet(){
 $("content").innerHTML="<h2>Jetonlarım</h2><div class='card'>Yükleniyor...</div>";
-const {data,error}=await db.from("wallets").select("balance").eq("user_id",currentUser.id).maybeSingle();
+
+const {data,error}=await db.from("wallets")
+.select("balance").eq("user_id",currentUser.id).maybeSingle();
+
 if(error){$("content").innerHTML="Bakiye yüklenemedi.";return}
-const {data:ledger}=await db.from("wallet_ledger").select("amount,description,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(20);
+
+const {data:ledger}=await db.from("wallet_ledger")
+.select("amount,description,created_at")
+.eq("user_id",currentUser.id)
+.order("created_at",{ascending:false}).limit(20);
+
 $("content").innerHTML=`
 <h2>Jetonlarım</h2>
-<div class="card" style="text-align:center"><div style="font-size:40px">🪙</div><p class="muted">Mevcut bakiyen</p><h1>${safe(data?.balance??0)}</h1></div>
+<div class="card" style="text-align:center">
+<div style="font-size:40px">🪙</div>
+<p class="muted">Mevcut bakiyen</p>
+<h1>${safe(data?.balance??0)}</h1>
+</div>
 <h3>Hareketler</h3>
-${ledger?.length?ledger.map(x=>`<div class="card"><strong>${safe(x.description||"Jeton hareketi")}</strong><p class="muted">${safe(x.amount)} jeton · ${new Date(x.created_at).toLocaleDateString("tr-TR")}</p></div>`).join(""):"<div class='card muted'>Henüz hareket yok.</div>"}
+${ledger?.length?ledger.map(x=>`
+<div class="card">
+<strong>${safe(x.description||"Jeton hareketi")}</strong>
+<p class="muted">${safe(x.amount)} jeton · ${new Date(x.created_at).toLocaleDateString("tr-TR")}</p>
+</div>`).join(""):"<div class='card muted'>Henüz hareket yok.</div>"}
 <p class="muted">Bu bölüm mevcut bakiyeni gösterir. Gerçek para yükleme veya çekme işlemi bulunmaz.</p>`;
 }
 
+/* MESAJLAR */
+
 function showMessages(){
-$("content").innerHTML="<h2>Mesajlar</h2><div class='card'>Mesajlaşma bölümü henüz etkinleştirilmedi.</div>";
+$("content").innerHTML=`
+<h2>Mesajlar</h2>
+<div class="card">
+Mesajlaşma bölümü henüz etkinleştirilmedi.
+</div>`;
 }
+
+/* BİLDİRİMLER */
 
 async function updateNotificationBadge(){
 if(!currentUser)return;
-const {count,error}=await db.from("notifications").select("*",{count:"exact",head:true}).eq("user_id",currentUser.id).eq("is_read",false);
+
+const {count,error}=await db.from("notifications")
+.select("*",{count:"exact",head:true})
+.eq("user_id",currentUser.id)
+.eq("is_read",false);
+
 $("notificationBadge").textContent=!error&&count>0?count:"";
 }
 
 async function showNotifications(){
 $("content").innerHTML="<h2>Bildirimler</h2><div class='card'>Yükleniyor...</div>";
-const {data,error}=await db.from("notifications").select("id,actor_id,message,is_read,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(50);
+
+const {data,error}=await db.from("notifications")
+.select("id,actor_id,message,is_read,created_at")
+.eq("user_id",currentUser.id)
+.order("created_at",{ascending:false})
+.limit(50);
+
 if(error){$("content").innerHTML="Bildirimler yüklenemedi.";return}
-if(!data?.length){$("content").innerHTML="<h2>Bildirimler</h2><div class='card empty'>Henüz bildirimin yok.</div>";return}
+
+if(!data?.length){
+$("content").innerHTML="<h2>Bildirimler</h2><div class='card empty'>Henüz bildirimin yok.</div>";
+return;
+}
+
 let html="<h2>Bildirimler</h2>";
+
 for(const n of data){
 const p=n.actor_id?await getProfile(n.actor_id):null;
-html+=`<div class="card"><strong>${safe(p?.display_name||"Bir kullanıcı")}</strong><p class="muted">${safe(n.message)}</p><p class="muted">${new Date(n.created_at).toLocaleString("tr-TR")}</p>${n.is_read?"<span class='tag'>Okundu</span>":`<button class="secondary" onclick="markNotificationRead('${safe(n.id)}')">Okundu olarak işaretle</button>`}</div>`;
+
+html+=`<div class="card">
+<strong>${safe(p?.display_name||"Bildirim")}</strong>
+<p class="muted">${safe(n.message)}</p>
+<p class="muted">${new Date(n.created_at).toLocaleString("tr-TR")}</p>
+${n.is_read?"<span class='tag'>Okundu</span>":""}
+</div>`;
 }
+
 $("content").innerHTML=html;
 }
 
-async function markNotificationRead(id){
-const {error}=await db.rpc("mark_notification_read",{notification_id:id});
-if(error){alert("Bildirim güncellenemedi.");return}
-await showNotifications();
-await updateNotificationBadge();
-}
-
 async function logout(){
+if(warningTimer)clearInterval(warningTimer);
+
 await db.auth.signOut();
 currentUser=null;
 myProfile=null;
 profiles=[];
 requests=[];
+
 $("app").classList.add("hidden");
 $("auth").classList.remove("hidden");
 showLogin();
