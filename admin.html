@@ -3,138 +3,180 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TANIŞALIM - Yönetici Paneli</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TANIŞALIM | Yönetici Paneli</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f7f5fa;font-family:Arial,sans-serif;color:#292333}
+body{margin:0;background:#f7f5fa;color:#302638;font-family:Arial,sans-serif}
 header{background:#fff;padding:20px;border-bottom:1px solid #eee}
 header h2{margin:0;color:#d84d91}
-header p{margin:7px 0 0;color:#777;font-size:13px}
-main{max-width:850px;margin:22px auto;padding:0 14px}
-.card{background:white;border-radius:15px;padding:18px;margin-bottom:15px;box-shadow:0 3px 15px #00000008}
-h3{margin:0 0 14px;font-size:17px}
-input,select,button{width:100%;padding:13px;border-radius:10px;border:1px solid #ddd;font-size:15px;margin:5px 0}
-button{background:#d84d91;color:white;border:0;font-weight:bold;cursor:pointer}
+header p{color:#888;font-size:13px;margin-bottom:0}
+main{max-width:850px;margin:20px auto;padding:0 13px}
+.card{background:white;padding:18px;border-radius:15px;margin-bottom:15px;box-shadow:0 3px 15px #00000008}
+h3{font-size:17px;margin:0 0 13px}
+input,button{width:100%;padding:13px;margin:5px 0;border-radius:10px;border:1px solid #ddd;font-size:15px}
+button{background:#d84d91;color:white;border:0;font-weight:bold}
 button.secondary{background:#eee;color:#333}
 button.danger{background:#bd354b}
-button:disabled{opacity:.5}
-.user{padding:13px;border:1px solid #eee;border-radius:10px;margin:8px 0;cursor:pointer}
-.user.active{border:2px solid #d84d91;background:#fff7fb}
+.user{border:1px solid #eee;padding:13px;border-radius:10px;margin:9px 0;cursor:pointer}
+.user.active{border:2px solid #d84d91}
 .small{font-size:12px;color:#777;overflow-wrap:anywhere}
-.status{padding:12px;background:#f8edf4;border-radius:10px;margin:10px 0;font-size:13px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.status{background:#fff1f7;padding:12px;border-radius:10px;margin:10px 0;font-size:13px;overflow-wrap:anywhere}
 .hidden{display:none}
-@media(max-width:480px){.grid{grid-template-columns:1fr}}
+hr{border:0;border-top:1px solid #eee;margin:18px 0}
 </style>
 </head>
 <body>
-
 <header>
 <h2>♥ TANIŞALIM</h2>
-<p>Yönetici kontrol paneli</p>
+<p>Yönetici kontrol merkezi</p>
 </header>
 
 <main>
-<div id="loading" class="card">Yönetici yetkisi kontrol ediliyor...</div>
+<div id="loading" class="card">Hesap kontrol ediliyor...</div>
 
 <div id="panel" class="hidden">
 <div class="card">
 <h3>Yönetici hesabı</h3>
-<div id="adminEmail" class="small"></div>
+<div id="account" class="small"></div>
+<div id="serverStatus" class="status">Sunucu yetkisi kontrol ediliyor...</div>
 <button class="secondary" onclick="location.href='index.html'">Ana siteye dön</button>
 <button class="danger" onclick="logout()">Çıkış yap</button>
 </div>
 
 <div class="card">
-<h3>Kullanıcı ara</h3>
+<h3>Üye arama</h3>
 <input id="search" placeholder="İsim veya kullanıcı adı">
-<button onclick="searchUsers()">Ara</button>
+<button onclick="searchUsers()">Kullanıcıları ara</button>
 <div id="users"></div>
 </div>
 
-<div id="selectedCard" class="card hidden">
+<div id="selected" class="card hidden">
 <h3>Seçilen kullanıcı</h3>
-<div id="selectedInfo" class="small"></div>
-<input id="targetId" type="hidden">
-
+<div id="userInfo" class="small"></div>
 <div class="status">Jeton bakiyesi: <b id="balance">0</b></div>
 
+<hr>
 <h3>Jeton ekle</h3>
-<input id="tokenAmount" type="number" min="1" max="10000" placeholder="Jeton miktarı">
+<input id="amount" type="number" min="1" max="10000" placeholder="Jeton miktarı">
 <input id="tokenReason" placeholder="Açıklama">
 <button onclick="addTokens()">Jeton ekle</button>
 
 <hr>
 <h3>Ban yönetimi</h3>
 <input id="banReason" placeholder="Ban sebebi">
-<label class="small">Bitiş zamanı (boş bırakırsan kalıcı ban)</label>
+<label class="small">Bitiş tarihi (boş bırakılırsa kalıcı)</label>
 <input id="banDate" type="datetime-local">
 <button class="danger" onclick="banUser()">Kullanıcıyı banla</button>
 <button class="secondary" onclick="unbanUser()">Banı kaldır</button>
 
 <hr>
-<h3>Uyarı ver</h3>
+<h3>Uyarı gönder</h3>
 <input id="warningReason" placeholder="Uyarı sebebi">
-<button onclick="warnUser()">Uyarı gönder</button>
+<button onclick="warnUser()">Uyarı ver</button>
 
 <hr>
 <h3>Susturma</h3>
 <input id="muteReason" placeholder="Susturma sebebi">
-<label class="small">Susturma bitiş zamanı</label>
+<label class="small">Susturma bitiş tarihi</label>
 <input id="muteDate" type="datetime-local">
 <button class="danger" onclick="muteUser()">Kullanıcıyı sustur</button>
 </div>
 
-<div id="message" class="status hidden"></div>
+<div class="card">
+<h3>İşlem bildirimi</h3>
+<div id="message">Henüz işlem yapılmadı.</div>
+</div>
 </div>
 </main>
 
 <script>
-const SUPABASE_URL="https://gqwhazofjfstcmrnjstv.supabase.co";
-const SUPABASE_KEY="sb_publishable_B_Ntb70t5R8O4m0RX4XSVg_Dpx5BtiA";
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const URL="https://gqwhazofjfstcmrnjstv.supabase.co";
+const KEY="sb_publishable_B_Ntb70t5R8O4m0RX4XSVg_Dpx5BtiA";
+const ADMIN_ID="f0d998ac-05ce-4216-9cdb-f7b7f545f799";
 
+const db=window.supabase.createClient(URL,KEY);
 let selectedUser=null;
+let serverAdmin=false;
 
-function msg(text){
- const el=document.getElementById("message");
- el.textContent=text;
- el.classList.remove("hidden");
+function notify(t){
+ document.getElementById("message").textContent=t;
 }
 
 async function init(){
- const {data:{session},error}=await db.auth.getSession();
+ try{
+  const {data,error}=await db.auth.getSession();
+  if(error)throw error;
 
- if(error || !session){
-  document.getElementById("loading").textContent="Önce ana siteden giriş yapmalısın.";
-  return;
+  const session=data.session;
+  if(!session){
+   document.getElementById("loading").textContent=
+   "Oturum bulunamadı. Ana siteden giriş yapıp tekrar gel.";
+   return;
+  }
+
+  if(session.user.id!==ADMIN_ID){
+   document.getElementById("loading").textContent=
+   "Bu hesap yönetici olarak tanımlanmamış.";
+   return;
+  }
+
+  document.getElementById("account").textContent=
+  "Hesap ID: "+session.user.id;
+
+  document.getElementById("loading").classList.add("hidden");
+  document.getElementById("panel").classList.remove("hidden");
+
+  const {data:admin,error:adminError}=await db.rpc("is_site_admin");
+
+  if(adminError){
+   document.getElementById("serverStatus").textContent=
+   "Sunucu yetki kontrolü hatası: "+adminError.message;
+   return;
+  }
+
+  serverAdmin=admin===true;
+
+  document.getElementById("serverStatus").textContent=
+   serverAdmin
+   ?"Sunucu doğrulaması başarılı. Yönetici işlemleri kullanılabilir."
+   :"Hesap ID doğru ancak sunucu yönetici yetkisini doğrulamadı. İşlemler güvenlik nedeniyle kapalı.";
+
+  if(serverAdmin){
+   await searchUsers();
+  }
+ }catch(e){
+  document.getElementById("loading").textContent="Hata: "+e.message;
  }
+}
 
- const {data:admin,error:adminError}=await db.rpc("is_site_admin");
-
- if(adminError || admin!==true){
-  document.getElementById("loading").textContent="Bu sayfaya erişim yetkin yok.";
-  return;
+function requireAdmin(){
+ if(!serverAdmin){
+  notify("Sunucu yönetici yetkisini doğrulamadı. İşlem yapılamadı.");
+  return false;
  }
-
- document.getElementById("loading").classList.add("hidden");
- document.getElementById("panel").classList.remove("hidden");
- document.getElementById("adminEmail").textContent=session.user.email||"Yönetici";
+ return true;
 }
 
 async function searchUsers(){
- const term=document.getElementById("search").value.trim();
+ if(!requireAdmin())return;
+
  const list=document.getElementById("users");
  list.textContent="Aranıyor...";
 
- const {data,error}=await db.rpc("admin_search_users",{p_search:term});
+ const {data,error}=await db.rpc("admin_search_users",{
+  p_search:document.getElementById("search").value.trim()
+ });
 
- if(error){list.textContent="Hata: "+error.message;return;}
+ if(error){
+  list.textContent="Arama hatası: "+error.message;
+  return;
+ }
+
  list.replaceChildren();
 
- if(!data || data.length===0){
+ if(!data||data.length===0){
   list.textContent="Kullanıcı bulunamadı.";
   return;
  }
@@ -142,53 +184,83 @@ async function searchUsers(){
  data.forEach(u=>{
   const item=document.createElement("div");
   item.className="user";
+
   const name=document.createElement("b");
   name.textContent=u.display_name||u.username||"İsimsiz kullanıcı";
+
   const detail=document.createElement("div");
   detail.className="small";
-  detail.textContent="@"+(u.username||"-")+" | Jeton: "+u.balance+" | "+(u.is_banned?"Banlı":"Aktif");
+  detail.textContent="@"+(u.username||"-")+
+   " | Jeton: "+u.balance+
+   " | "+(u.is_banned?"Banlı":"Aktif");
+
   item.append(name,detail);
   item.onclick=()=>selectUser(u,item);
-  list.appendChild(item);
+  list.append(item);
  });
 }
 
 function selectUser(u,item){
  selectedUser=u;
+
  document.querySelectorAll(".user").forEach(x=>x.classList.remove("active"));
  item.classList.add("active");
- document.getElementById("selectedCard").classList.remove("hidden");
- document.getElementById("targetId").value=u.user_id;
- document.getElementById("selectedInfo").textContent=
+
+ document.getElementById("selected").classList.remove("hidden");
+ document.getElementById("userInfo").textContent=
  (u.display_name||u.username||"Kullanıcı")+" | "+u.user_id;
+
  document.getElementById("balance").textContent=u.balance;
 }
 
 function target(){
- if(!selectedUser){msg("Önce bir kullanıcı seç.");return null;}
+ if(!requireAdmin())return null;
+ if(!selectedUser){
+  notify("Önce kullanıcı seç.");
+  return null;
+ }
  return selectedUser.user_id;
 }
 
 async function addTokens(){
- const id=target();if(!id)return;
- const amount=Number(document.getElementById("tokenAmount").value);
+ const id=target();
+ if(!id)return;
+
+ const amount=Number(document.getElementById("amount").value);
  const reason=document.getElementById("tokenReason").value.trim();
+
  if(!Number.isInteger(amount)||amount<1||amount>10000||reason.length<3){
-  msg("Jeton miktarını ve açıklamayı kontrol et.");return;
+  notify("Jeton miktarını veya açıklamayı kontrol et.");
+  return;
  }
+
  const {data,error}=await db.rpc("admin_add_tokens",{
   p_user_id:id,p_amount:amount,p_reason:reason
  });
- if(error){msg(error.message);return;}
- msg(data);
+
+ if(error){notify(error.message);return;}
+
+ notify(data);
  await searchUsers();
 }
 
 async function banUser(){
- const id=target();if(!id)return;
+ const id=target();
+ if(!id)return;
+
  const reason=document.getElementById("banReason").value.trim();
  const date=document.getElementById("banDate").value;
- if(reason.length<3){msg("Ban sebebi yaz.");return;}
+
+ if(reason.length<3){
+  notify("Ban sebebi en az 3 karakter olmalı.");
+  return;
+ }
+
+ if(date&&new Date(date)<=new Date()){
+  notify("Gelecekte bir tarih seç.");
+  return;
+ }
+
  if(!confirm("Bu kullanıcıyı banlamak istiyor musun?"))return;
 
  const {data,error}=await db.rpc("admin_ban_user",{
@@ -196,45 +268,65 @@ async function banUser(){
   p_reason:reason,
   p_expires_at:date?new Date(date).toISOString():null
  });
- if(error){msg(error.message);return;}
- msg(data);
+
+ if(error){notify(error.message);return;}
+ notify(data);
  await searchUsers();
 }
 
 async function unbanUser(){
- const id=target();if(!id)return;
- if(!confirm("Bu kullanıcının banını kaldırmak istiyor musun?"))return;
- const {data,error}=await db.rpc("admin_unban_user",{p_user_id:id});
- if(error){msg(error.message);return;}
- msg(data);
+ const id=target();
+ if(!id)return;
+
+ if(!confirm("Banı kaldırmak istiyor musun?"))return;
+
+ const {data,error}=await db.rpc("admin_unban_user",{
+  p_user_id:id
+ });
+
+ if(error){notify(error.message);return;}
+ notify(data);
  await searchUsers();
 }
 
 async function warnUser(){
- const id=target();if(!id)return;
+ const id=target();
+ if(!id)return;
+
  const reason=document.getElementById("warningReason").value.trim();
- if(reason.length<3){msg("Uyarı sebebi yaz.");return;}
+ if(reason.length<3){
+  notify("Uyarı sebebi yaz.");
+  return;
+ }
+
  const {data,error}=await db.rpc("admin_warn_user",{
   p_user_id:id,p_reason:reason
  });
- if(error){msg(error.message);return;}
- msg(data);
+
+ if(error){notify(error.message);return;}
+ notify(data);
 }
 
 async function muteUser(){
- const id=target();if(!id)return;
+ const id=target();
+ if(!id)return;
+
  const reason=document.getElementById("muteReason").value.trim();
  const date=document.getElementById("muteDate").value;
- if(reason.length<3||!date){msg("Sebep ve bitiş zamanı gerekli.");return;}
- const expires=new Date(date);
- if(expires<=new Date()){msg("Gelecekte bir tarih seç.");return;}
+
+ if(reason.length<3||!date||new Date(date)<=new Date()){
+  notify("Geçerli bir sebep ve gelecekte bir bitiş tarihi gir.");
+  return;
+ }
+
  const {data,error}=await db.rpc("admin_mute_user",{
   p_user_id:id,
   p_reason:reason,
-  p_expires_at:expires.toISOString()
+  p_expires_at:new Date(date).toISOString()
  });
- if(error){msg(error.message);return;}
- msg(data);
+
+ if(error){notify(error.message);return;}
+ notify(data);
 }
 
 async function logout(){
@@ -246,4 +338,3 @@ init();
 </script>
 </body>
 </html>
-
