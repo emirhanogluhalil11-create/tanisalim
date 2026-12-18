@@ -119,6 +119,10 @@ nav button.active{color:#df4386;font-weight:bold}
 .chat-back{width:100%;padding:11px 13px;border-radius:12px;background:#fff;color:#a34d78;border:1px solid #f0dce7;text-align:left;font-size:12px;font-weight:700}
 .chat-info-note{font-size:10px;line-height:1.5;color:#a18d98;text-align:center;margin:9px 5px}
 
+/* HEDİYE BUTONU - SOHBETİN ALT KISMI */
+.chat-gift-row{display:flex;justify-content:flex-end;margin:0 2px 11px}
+.chat-gift-row .gift-button{padding:11px 17px;border-radius:13px;background:linear-gradient(120deg,#fff0f6,#ffe1ed);color:#c3437d;font-weight:800;font-size:12px;border:1px solid #f4d2e1;box-shadow:0 3px 12px #df438610}
+
 /* FOTOĞRAF MESAJLARI */
 .chat-attach-button{width:43px;height:43px;flex-shrink:0;padding:0!important;border-radius:13px;background:#fff0f6!important;color:#c3437d!important;font-size:21px!important;display:flex;align-items:center;justify-content:center}
 .chat-send-button{flex-shrink:0}
@@ -1265,6 +1269,7 @@ if(error||!conversationId){alert("Sohbet başlatılamadı.");return}
 await openExistingChat(conversationId,friendId);
 }
 
+/* SOHBET EKRANI */
 async function openExistingChat(conversationId,friendId){
 stopChatPolling();
 
@@ -1285,12 +1290,16 @@ $("content").innerHTML=`
    <strong>${safe(name)}</strong>
    <div class="muted">TANIŞALIM · Özel sohbet</div>
   </div>
-  ${canSendGift?'<button class="gift-button" onclick="openGiftMenu()">🎁 Hediye</button>':""}
  </div>
 
  <div class="chat-area" id="chatArea">
   <div class="empty">Mesajlar yükleniyor...</div>
  </div>
+
+ ${canSendGift?`
+ <div class="chat-gift-row">
+  <button class="gift-button" onclick="openGiftMenu()">🎁 Hediye Gönder</button>
+ </div>`:""}
 
  <div class="chat-compose">
   <input type="file" id="chatImageInput" accept="image/jpeg,image/png,image/webp,image/gif" hidden onchange="sendChatImage(event)">
