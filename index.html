@@ -9,7 +9,7 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#fff7fb;color:#30232b;font-family:Arial,sans-serif}
-button,input,textarea{font:inherit}
+button,input,textarea,select{font:inherit}
 button{cursor:pointer;border:0}
 .hidden{display:none!important}
 #auth{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
@@ -68,6 +68,12 @@ nav button.active{color:#df4386;font-weight:bold}
 <input class="field" id="regName" maxlength="40" placeholder="Görünen adın">
 <input class="field" id="regEmail" type="email" placeholder="E-posta adresin">
 <input class="field" id="regPassword" type="password" placeholder="Şifre (en az 8 karakter)">
+<label class="muted" for="regGender">Cinsiyetini seç (zorunlu)</label>
+<select class="field" id="regGender" required>
+<option value="">Cinsiyet seç</option>
+<option value="Kadın">Kadın</option>
+<option value="Erkek">Erkek</option>
+</select>
 <button class="primary" id="registerButton" onclick="register()">Hesap Oluştur</button>
 <div class="switch">Hesabın var mı? <button onclick="showLogin()">Giriş Yap</button></div>
 </div>
@@ -126,9 +132,15 @@ async function register(){
 const name=$("regName").value.trim();
 const email=$("regEmail").value.trim();
 const password=$("regPassword").value;
+const gender=$("regGender").value;
 
-if(!name||!email||password.length<8){
-say("Tüm alanları doldur. Şifre en az 8 karakter olmalı.");
+if(!name||!email||password.length<8||!gender){
+say("Tüm alanları doldur. Şifre en az 8 karakter olmalı ve cinsiyet seçilmelidir.");
+return;
+}
+
+if(!["Kadın","Erkek"].includes(gender)){
+say("Geçerli bir cinsiyet seç.");
 return;
 }
 
@@ -136,7 +148,9 @@ $("registerButton").disabled=true;
 say("Hesap oluşturuluyor...");
 
 const {data,error}=await db.auth.signUp({
-email,password,options:{data:{display_name:name}}
+email,
+password,
+options:{data:{display_name:name,gender:gender}}
 });
 
 $("registerButton").disabled=false;
@@ -270,7 +284,6 @@ await updateNotificationBadge();
 
 function startWarningChecks(){
 if(warningTimer)clearInterval(warningTimer);
-
 checkAdminWarnings();
 warningTimer=setInterval(checkAdminWarnings,5000);
 }
@@ -574,7 +587,7 @@ ${ledger?.length?ledger.map(x=>`
 <strong>${safe(x.description||"Jeton hareketi")}</strong>
 <p class="muted">${safe(x.amount)} jeton · ${new Date(x.created_at).toLocaleDateString("tr-TR")}</p>
 </div>`).join(""):"<div class='card muted'>Henüz hareket yok.</div>"}
-<p class="muted">Bu bölüm mevcut bakiyeni gösterir. </p>`;
+<p class="muted">Bu bölüm mevcut bakiyeni gösterir.</p>`;
 }
 
 /* MESAJLAR */
