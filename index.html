@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -186,7 +187,7 @@ const {data,error}=await db.auth.signUp({
 email,password,
 options:{data:{display_name:name,gender:gender,age:age}}
 });
-if(error){say(error.message);return}
+if(error){say("Hesap oluşturulamadı. Bilgilerini kontrol edip tekrar dene.");return}
 if(data.session){
 await startApp(data.session.user);
 }else{
@@ -194,7 +195,7 @@ showLogin();
 say("Hesap oluşturuldu. E-postanı doğrulayıp giriş yap.");
 }
 }catch(e){
-say("Kayıt sırasında bir hata oluştu: "+e.message);
+say("Kayıt sırasında bir hata oluştu.");
 }finally{
 $("registerButton").disabled=false;
 }
@@ -326,7 +327,7 @@ $("content").innerHTML=`
 <input class="field" id="search" placeholder="İsim veya kullanıcı ara..." oninput="filterProfiles()">
 <div id="results" class="card">Profiller yükleniyor...</div>`;
 const {data,error}=await db.from("profiles")
-.select("id,username,display_name,bio,avatar_url,hobbies,created_at,age")
+.select("id,username,display_name,bio,avatar_url,hobbies,created_at,age,city")
 .neq("id",currentUser.id).order("created_at",{ascending:false});
 if(error){$("results").textContent="Profiller yüklenemedi.";return}
 profiles=data||[];
@@ -363,6 +364,7 @@ return `<div class="card">
 <div class="userinfo">
 <strong>${safe(p.display_name||p.username||"Kullanıcı")}</strong>
 <div class="muted">${p.age?safe(p.age)+" yaşında · ":""}${safe(p.bio||"Henüz biyografi yok.")}</div>
+${p.city?`<div class="muted">📍 ${safe(p.city)}</div>`:""}
 </div>
 </div>
 ${(p.hobbies||[]).map(h=>`<span class="tag">${safe(h)}</span>`).join("")}
@@ -383,7 +385,7 @@ await showDiscover();
 
 async function viewProfile(id){
 const {data,error}=await db.from("profiles")
-.select("id,username,display_name,bio,avatar_url,hobbies,age").eq("id",id).maybeSingle();
+.select("id,username,display_name,bio,avatar_url,hobbies,age,city").eq("id",id).maybeSingle();
 if(error||!data){$("content").innerHTML="Profil açılamadı.";return}
 $("content").innerHTML=`
 <button class="secondary" onclick="showDiscover()">← Geri</button>
@@ -391,6 +393,7 @@ $("content").innerHTML=`
 <img class="avatar" style="width:100px;height:100px" src="${safe(avatar(data.avatar_url))}">
 <h2>${safe(data.display_name||data.username||"Kullanıcı")}</h2>
 ${data.age?`<span class="tag">${safe(data.age)} yaşında</span>`:""}
+${data.city?`<p class="muted">📍 ${safe(data.city)}</p>`:""}
 <p class="muted">${safe(data.bio||"Henüz biyografi yok.")}</p>
 <h3>Hobiler</h3>
 ${(data.hobbies||[]).map(h=>`<span class="tag">${safe(h)}</span>`).join("")}
@@ -464,6 +467,7 @@ $("content").innerHTML=`
 <img class="avatar" style="width:95px;height:95px" src="${safe(avatar(p.avatar_url))}">
 <h2>${safe(p.display_name||"")}</h2>
 ${p.age?`<span class="tag">${safe(p.age)} yaşında</span>`:""}
+${p.city?`<p class="muted">📍 ${safe(p.city)}</p>`:""}
 <p class="muted">${safe(p.bio||"Henüz biyografi yok.")}</p>
 </div>
 <div class="card">
@@ -474,6 +478,9 @@ ${p.age?`<span class="tag">${safe(p.age)} yaşında</span>`:""}
 <input class="field" id="editName" maxlength="40" value="${safe(p.display_name||"")}">
 <label class="muted">Yaş</label>
 <input class="field" id="editAge" type="number" min="13" max="99" value="${safe(p.age||"")}">
+<label class="muted">Yaşadığın şehir</label>
+<input class="field" id="editCity" maxlength="60" placeholder="Örn. Mardin, İstanbul, Ankara" value="${safe(p.city||"")}">
+<div class="muted">Şehrin profilinde ve Keşfet bölümünde herkese açık görünür.</div>
 <label class="muted">Biyografi</label>
 <textarea class="field" id="editBio" maxlength="250">${safe(p.bio||"")}</textarea>
 <label class="muted">Hobiler (virgülle ayır)</label>
@@ -488,8 +495,12 @@ async function saveProfile(){
 const msg=$("profileMessage");
 const name=$("editName").value.trim();
 const age=Number($("editAge").value);
+const city=$("editCity").value.trim();
+
 if(!name){msg.textContent="Görünen ad boş olamaz.";return}
 if(!Number.isInteger(age)||age<13||age>99){msg.textContent="13-99 arasında geçerli bir yaş gir.";return}
+if(city.length>60){msg.textContent="Şehir adı en fazla 60 karakter olabilir.";return}
+
 let avatarUrl=myProfile.avatar_url||null;
 const file=$("photo").files[0];
 if(file){
@@ -503,11 +514,15 @@ if(error){msg.textContent="Fotoğraf yüklenemedi.";return}
 avatarUrl=db.storage.from("profile-photos").getPublicUrl(path).data.publicUrl;
 }
 const {data,error}=await db.from("profiles").update({
-display_name:name,age:age,bio:$("editBio").value.trim(),
+display_name:name,
+age:age,
+city:city||null,
+bio:$("editBio").value.trim(),
 hobbies:$("editHobbies").value.split(",").map(x=>x.trim()).filter(Boolean).slice(0,20),
 avatar_url:avatarUrl
 }).eq("id",currentUser.id).select().single();
-if(error){msg.textContent="Profil kaydedilemedi: "+error.message;return}
+
+if(error){msg.textContent="Profil kaydedilemedi. Lütfen tekrar dene.";return}
 myProfile=data;
 $("headerName").textContent=name;
 showProfile();
@@ -569,7 +584,6 @@ const {data:messages}=await db.from("messages")
 .eq("conversation_id",cid).order("created_at",{ascending:false}).limit(1);
 const last=messages?.[0];
 
-/* KARŞI TARAFTAN GELEN OKUNMAMIŞ MESAJLARI SAY */
 const {count:unreadCount,error:unreadError}=await db.from("messages")
 .select("id",{count:"exact",head:true})
 .eq("conversation_id",cid)
@@ -597,7 +611,7 @@ const {data:friendship,error:friendError}=await db.from("friend_requests")
 .limit(1);
 if(friendError||!friendship?.length){alert("Yalnızca kabul edilmiş arkadaşlarınla mesajlaşabilirsin.");return}
 const {data:conversationId,error}=await db.rpc("start_friend_conversation",{p_friend_id:friendId});
-if(error||!conversationId){alert("Sohbet başlatılamadı: "+(error?.message||"Bilinmeyen hata"));return}
+if(error||!conversationId){alert("Sohbet başlatılamadı.");return}
 await openExistingChat(conversationId,friendId);
 }
 
@@ -677,7 +691,7 @@ console.error("Hediye gönderme hatası:",error);
 if(error.message?.includes("Yetersiz jeton")){
 alert("Bu hediyeyi göndermek için yeterli jetonun yok.");
 }else{
-alert("Hediye gönderilemedi: "+error.message);
+alert("Hediye gönderilemedi. Lütfen tekrar dene.");
 }
 return;
 }
@@ -759,7 +773,7 @@ console.error("Mesaj gönderme hatası:",error);
 if(error.message?.includes("Yetersiz jeton")){
 alert("Yetersiz jeton! Kadın kullanıcıya mesaj göndermek için 1 jeton gerekiyor.");
 }else{
-alert("Mesaj gönderilemedi: "+error.message);
+alert("Mesaj gönderilemedi. Lütfen tekrar dene.");
 }
 return;
 }
