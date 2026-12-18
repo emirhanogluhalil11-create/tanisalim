@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -39,7 +40,7 @@ main{padding:18px}
 .notice{background:#fff0f6;padding:12px;border-radius:12px;color:#9b4770;font-size:13px;margin-bottom:15px}
 .empty{text-align:center;padding:22px;color:#917f89}
 nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #f0dfe8;display:flex;justify-content:center;z-index:5}
-nav button{flex:1;max-width:150px;background:white;color:#907d88;padding:10px 2px;font-size:11px;position:relative}
+nav button{flex:1;max-width:150px;background:white;color:#907d88;padding:10px 2px;font-size:11px}
 nav button span{display:block;font-size:19px;margin-bottom:4px}
 nav button.active{color:#df4386;font-weight:bold}
 #warningPopup{position:fixed;inset:0;background:#0009;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px}
@@ -48,36 +49,21 @@ nav button.active{color:#df4386;font-weight:bold}
 .warningBox p{line-height:1.6;color:#44333b;overflow-wrap:anywhere}
 .chat-item{display:flex;gap:12px;align-items:center;padding:13px;background:white;border:1px solid #f3e3eb;border-radius:14px;margin-bottom:10px;cursor:pointer}
 .chat-item:hover{background:#fff5f9}
-.chat-meta{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.unread-pill{background:#e94b91;color:white;font-size:11px;font-weight:bold;padding:2px 7px;border-radius:999px;flex-shrink:0}
 .chat-header{display:flex;align-items:center;gap:12px;background:white;padding:13px;border:1px solid #f3e3eb;border-radius:15px;margin:12px 0}
 .chat-header .avatar{width:52px;height:52px}
 .chat-header-info{min-width:0;flex:1}
 .chat-header-info strong{display:block;font-size:16px;margin-bottom:4px}
-.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#22c55e;margin-right:5px}
 .chat-area{height:65vh;min-height:400px;max-height:650px;overflow-y:auto;background:#fffafd;border:1px solid #f3e3eb;border-radius:15px;padding:16px;margin-bottom:12px}
 .bubble{max-width:82%;padding:9px 11px;border-radius:15px;margin:8px 0;overflow-wrap:anywhere;white-space:pre-wrap;font-size:12px;line-height:1.45}
 .bubble.mine{background:#e94b91;color:white;margin-left:auto;border-bottom-right-radius:4px}
 .bubble.theirs{background:#f1e7ed;color:#30232b;margin-right:auto;border-bottom-left-radius:4px}
 .bubble-time{font-size:10px;opacity:.7;margin-top:5px;text-align:right}
-.message-status{
-display:block;
-font-size:10px;
-font-weight:bold;
-letter-spacing:0;
-margin-top:3px;
-text-align:right;
-color:#ffe0ed;
-}
-.message-status.read{
-color:#d5f5ff;
-}
+.message-status{font-size:12px;font-weight:bold;margin-left:5px;letter-spacing:-2px;color:#f8dce9}
+.message-status.read{color:#65d5ff}
 .chat-compose{display:flex;gap:8px;align-items:center}
 .chat-compose input{flex:1;min-width:0;margin:0}
 .chat-compose button{padding:13px 17px;background:#e94b91;color:white;border-radius:11px}
-.chat-compose button:disabled{opacity:.6;cursor:not-allowed}
 .gift-button{padding:10px 13px;border-radius:10px;background:#fff0f6;color:#c3437d;font-weight:bold;white-space:nowrap}
-.toast{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);background:#30232b;color:white;padding:10px 16px;border-radius:12px;font-size:13px;z-index:100000;box-shadow:0 8px 24px #0004;max-width:90vw;text-align:center}
 @media(max-width:480px){
 main{padding:12px}
 .chat-area{height:62vh;min-height:380px;padding:12px}
@@ -150,30 +136,15 @@ let warningTimer=null;
 let warningCheckRunning=false;
 let activeTab="discover";
 let chatTimer=null;
-let chatChannel=null;
 let activeConversationId=null;
 let activeChatFriend=null;
 let chatLoading=false;
-let sendingMessage=false;
-let toastTimer=null;
-const profileCache=new Map();
 
 const $=id=>document.getElementById(id);
 const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const avatar=url=>url||"https://placehold.co/120x120/f8dce9/c3437d?text=♥";
 
 function say(t){$("message").textContent=t}
-
-function toast(msg){
-const existing=document.querySelector(".toast");
-if(existing)existing.remove();
-if(toastTimer)clearTimeout(toastTimer);
-const el=document.createElement("div");
-el.className="toast";
-el.textContent=msg;
-document.body.appendChild(el);
-toastTimer=setTimeout(()=>el.remove(),2800);
-}
 
 function showRegister(){
 $("loginBox").classList.add("hidden");
@@ -243,7 +214,6 @@ await startApp(data.user);
 
 async function startApp(user){
 currentUser=user;
-profileCache.clear();
 $("app").classList.add("hidden");
 $("auth").classList.remove("hidden");
 say("Hesap kontrol ediliyor...");
@@ -275,12 +245,11 @@ say("Profil yüklenemedi. Tekrar giriş yapmayı dene.");
 return;
 }
 myProfile=data;
-profileCache.set(data.id,data);
 
 const metadataAge=Number(user.user_metadata?.age);
 if(!myProfile.age&&Number.isInteger(metadataAge)&&metadataAge>=13&&metadataAge<=99){
 const {data:updated}=await db.from("profiles").update({age:metadataAge}).eq("id",user.id).select().maybeSingle();
-if(updated){myProfile=updated;profileCache.set(updated.id,updated)}
+if(updated)myProfile=updated;
 }
 
 $("auth").classList.add("hidden");
@@ -361,7 +330,6 @@ const {data,error}=await db.from("profiles")
 .neq("id",currentUser.id).order("created_at",{ascending:false});
 if(error){$("results").textContent="Profiller yüklenemedi.";return}
 profiles=data||[];
-profiles.forEach(p=>profileCache.set(p.id,{...profileCache.get(p.id),...p}));
 const r=await db.from("friend_requests")
 .select("id,requester,addressee,status")
 .or(`requester.eq.${currentUser.id},addressee.eq.${currentUser.id}`);
@@ -406,10 +374,10 @@ ${button}
 
 async function sendRequest(id){
 if(id===currentUser.id)return;
-if(relationFor(id)){toast("Bu kullanıcıyla zaten bir isteğin var.");return}
+if(relationFor(id)){alert("Bu kullanıcıyla zaten bir isteğin var.");return}
 const {error}=await db.from("friend_requests").insert({requester:currentUser.id,addressee:id,status:"pending"});
-if(error){toast("İstek gönderilemedi.");return}
-toast("Arkadaşlık isteği gönderildi.");
+if(error){alert("İstek gönderilemedi.");return}
+alert("Arkadaşlık isteği gönderildi.");
 await showDiscover();
 }
 
@@ -431,20 +399,8 @@ ${(data.hobbies||[]).map(h=>`<span class="tag">${safe(h)}</span>`).join("")}
 
 /* ARKADAŞLAR */
 async function getProfile(id){
-if(profileCache.has(id))return profileCache.get(id);
 const {data}=await db.from("profiles").select("id,display_name,avatar_url,age,gender").eq("id",id).maybeSingle();
-if(data)profileCache.set(id,data);
 return data;
-}
-
-async function getProfilesMap(ids){
-const unique=[...new Set(ids)].filter(Boolean);
-const missing=unique.filter(id=>!profileCache.has(id));
-if(missing.length){
-const {data}=await db.from("profiles").select("id,display_name,avatar_url,age,gender").in("id",missing);
-(data||[]).forEach(p=>profileCache.set(p.id,p));
-}
-return new Map(unique.map(id=>[id,profileCache.get(id)]));
 }
 
 async function showFriends(){
@@ -458,17 +414,10 @@ requests=data||[];
 const incoming=requests.filter(r=>r.addressee===currentUser.id&&r.status==="pending");
 const outgoing=requests.filter(r=>r.requester===currentUser.id&&r.status==="pending");
 const accepted=requests.filter(r=>r.status==="accepted");
-const allIds=[
-...incoming.map(r=>r.requester),
-...outgoing.map(r=>r.addressee),
-...accepted.map(r=>r.requester===currentUser.id?r.addressee:r.requester)
-];
-const pMap=await getProfilesMap(allIds);
-
 let html="<h2>Arkadaşlar</h2><h3>Gelen istekler</h3>";
 if(!incoming.length)html+="<div class='card muted'>Gelen istek yok.</div>";
 for(const r of incoming){
-const p=pMap.get(r.requester);
+const p=await getProfile(r.requester);
 html+=`<div class="card usercard"><img class="avatar" src="${safe(avatar(p?.avatar_url))}">
 <div class="userinfo"><strong>${safe(p?.display_name||"Kullanıcı")}</strong>
 <button class="secondary" onclick="acceptRequest('${safe(r.id)}')">Kabul Et</button>
@@ -477,7 +426,7 @@ html+=`<div class="card usercard"><img class="avatar" src="${safe(avatar(p?.avat
 html+="<h3>Gönderilen istekler</h3>";
 if(!outgoing.length)html+="<div class='card muted'>Gönderilmiş istek yok.</div>";
 for(const r of outgoing){
-const p=pMap.get(r.addressee);
+const p=await getProfile(r.addressee);
 html+=`<div class="card usercard"><img class="avatar" src="${safe(avatar(p?.avatar_url))}">
 <div class="userinfo"><strong>${safe(p?.display_name||"Kullanıcı")}</strong><span class="muted">İstek bekliyor</span></div></div>`;
 }
@@ -485,7 +434,7 @@ html+="<h3>Arkadaş listem</h3>";
 if(!accepted.length)html+="<div class='card muted'>Henüz arkadaşın yok.</div>";
 for(const r of accepted){
 const id=r.requester===currentUser.id?r.addressee:r.requester;
-const p=pMap.get(id);
+const p=await getProfile(id);
 html+=`<div class="card usercard"><img class="avatar" src="${safe(avatar(p?.avatar_url))}">
 <div class="userinfo"><strong>${safe(p?.display_name||"Kullanıcı")}</strong>
 <span class="tag">Arkadaş</span>
@@ -496,15 +445,13 @@ $("content").innerHTML=html;
 
 async function acceptRequest(id){
 const {error}=await db.rpc("accept_friend_request",{request_id:id});
-if(error){toast("İstek kabul edilemedi.");return}
-toast("Arkadaşlık isteği kabul edildi.");
+if(error){alert("İstek kabul edilemedi.");return}
 await showFriends();
 }
 async function rejectRequest(id){
 if(!confirm("İsteği reddetmek istiyor musun?"))return;
 const {error}=await db.rpc("reject_friend_request",{request_id:id});
-if(error){toast("İstek reddedilemedi.");return}
-toast("İstek reddedildi.");
+if(error){alert("İstek reddedilemedi.");return}
 await showFriends();
 }
 
@@ -562,9 +509,7 @@ avatar_url:avatarUrl
 }).eq("id",currentUser.id).select().single();
 if(error){msg.textContent="Profil kaydedilemedi: "+error.message;return}
 myProfile=data;
-profileCache.set(data.id,data);
 $("headerName").textContent=name;
-toast("Profil güncellendi.");
 showProfile();
 }
 
@@ -581,7 +526,7 @@ $("content").innerHTML=`
 <div class="card" style="text-align:center">
 <div style="font-size:40px">🪙</div><p class="muted">Mevcut bakiyen</p>
 <h1>${safe(data?.balance??0)}</h1></div>
-<button class="primary" type="button" onclick="toast('Jeton satın alma henüz aktif değil.')">🪙 Jeton Satın Al</button>
+<button class="primary" type="button">🪙 Jeton Satın Al</button>
 <h3>Hareketler</h3>
 ${ledger?.length?ledger.map(x=>`<div class="card">
 <strong>${safe(x.description||"Jeton hareketi")}</strong>
@@ -594,10 +539,6 @@ ${ledger?.length?ledger.map(x=>`<div class="card">
 function stopChatPolling(){
 if(chatTimer)clearInterval(chatTimer);
 chatTimer=null;
-if(chatChannel){
-db.removeChannel(chatChannel);
-chatChannel=null;
-}
 activeConversationId=null;
 activeChatFriend=null;
 }
@@ -615,51 +556,22 @@ if(!members?.length){
 $("chatList").innerHTML="<div class='card empty'>Henüz konuşman yok. Arkadaşlar bölümünden bir arkadaşına mesaj gönderebilirsin.</div>";
 return;
 }
-
-const cids=members.map(m=>m.conversation_id);
-const {data:allMembers,error:memberError}=await db.from("conversation_members")
-.select("conversation_id,user_id").in("conversation_id",cids);
-if(memberError){$("chatList").innerHTML="Konuşmalar yüklenemedi.";return}
-
-const friendByConv=new Map();
-(allMembers||[]).forEach(m=>{
-if(m.user_id!==currentUser.id&&!friendByConv.has(m.conversation_id)){
-friendByConv.set(m.conversation_id,m.user_id);
-}
-});
-
-const pMap=await getProfilesMap([...friendByConv.values()]);
-const {data:recentMsgs}=await db.from("messages")
-.select("conversation_id,content,created_at,sender_id,read_at")
-.in("conversation_id",cids)
-.order("created_at",{ascending:false})
-.limit(cids.length*25);
-
-const lastMsgByConv=new Map();
-const unreadByConv=new Map();
-(recentMsgs||[]).forEach(m=>{
-if(!lastMsgByConv.has(m.conversation_id))lastMsgByConv.set(m.conversation_id,m);
-if(m.sender_id!==currentUser.id&&!m.read_at){
-unreadByConv.set(m.conversation_id,(unreadByConv.get(m.conversation_id)||0)+1);
-}
-});
-
 let html="";
-for(const cid of cids){
-const friendId=friendByConv.get(cid);
-if(!friendId)continue;
-const p=pMap.get(friendId);
-const last=lastMsgByConv.get(cid);
-const unread=unreadByConv.get(cid)||0;
+for(const item of members){
+const cid=item.conversation_id;
+const {data:otherMembers,error:memberError}=await db.from("conversation_members")
+.select("user_id").eq("conversation_id",cid).neq("user_id",currentUser.id);
+if(memberError||!otherMembers?.length)continue;
+const friendId=otherMembers[0].user_id;
+const p=await getProfile(friendId);
+const {data:messages}=await db.from("messages")
+.select("content,created_at,sender_id")
+.eq("conversation_id",cid).order("created_at",{ascending:false}).limit(1);
+const last=messages?.[0];
 html+=`<div class="chat-item" onclick="openExistingChat('${safe(cid)}','${safe(friendId)}')">
 <img class="avatar" src="${safe(avatar(p?.avatar_url))}">
-<div class="userinfo">
-<div class="chat-meta">
-<strong>${safe(p?.display_name||"Arkadaş")}</strong>
-${unread?`<span class="unread-pill">${unread}</span>`:""}
-</div>
-<div class="muted">${safe(last?.content||"Henüz mesaj yok")}</div>
-</div></div>`;
+<div class="userinfo"><strong>${safe(p?.display_name||"Arkadaş")}</strong>
+<div class="muted">${safe(last?.content||"Henüz mesaj yok")}</div></div></div>`;
 }
 $("chatList").innerHTML=html||"<div class='card empty'>Henüz konuşman yok. Arkadaşlar bölümünden mesaj başlatabilirsin.</div>";
 }
@@ -670,28 +582,10 @@ const {data:friendship,error:friendError}=await db.from("friend_requests")
 .select("id").eq("status","accepted")
 .or(`and(requester.eq.${currentUser.id},addressee.eq.${friendId}),and(requester.eq.${friendId},addressee.eq.${currentUser.id})`)
 .limit(1);
-if(friendError||!friendship?.length){toast("Yalnızca kabul edilmiş arkadaşlarınla mesajlaşabilirsin.");return}
+if(friendError||!friendship?.length){alert("Yalnızca kabul edilmiş arkadaşlarınla mesajlaşabilirsin.");return}
 const {data:conversationId,error}=await db.rpc("start_friend_conversation",{p_friend_id:friendId});
-if(error||!conversationId){toast("Sohbet başlatılamadı: "+(error?.message||"Bilinmeyen hata"));return}
+if(error||!conversationId){alert("Sohbet başlatılamadı: "+(error?.message||"Bilinmeyen hata"));return}
 await openExistingChat(conversationId,friendId);
-}
-
-function subscribeToConversation(conversationId){
-if(chatChannel){db.removeChannel(chatChannel);chatChannel=null}
-chatChannel=db.channel("chat-"+conversationId)
-.on("postgres_changes",{
-event:"*",
-schema:"public",
-table:"messages",
-filter:`conversation_id=eq.${conversationId}`
-},async()=>{
-if(activeConversationId===conversationId)await loadChatMessages();
-})
-.subscribe(status=>{
-if(status==="CHANNEL_ERROR"||status==="TIMED_OUT"){
-if(!chatTimer)chatTimer=setInterval(loadChatMessages,3000);
-}
-});
 }
 
 async function openExistingChat(conversationId,friendId){
@@ -699,7 +593,6 @@ stopChatPolling();
 activeConversationId=conversationId;
 activeChatFriend=friendId;
 const p=await getProfile(friendId);
-if(activeConversationId!==conversationId)return;
 const name=p?.display_name||"Arkadaş";
 const canSendGift=myProfile?.gender==="Erkek"&&p?.gender==="Kadın";
 
@@ -708,31 +601,30 @@ $("content").innerHTML=`
 <div class="chat-header">
 <img class="avatar" src="${safe(avatar(p?.avatar_url))}" alt="">
 <div class="chat-header-info"><strong>${safe(name)}</strong>
-<div class="muted"><span class="live-dot"></span>TANIŞALIM sohbeti</div></div>
+<div class="muted">TANIŞALIM sohbeti</div></div>
 ${canSendGift?'<button class="gift-button" onclick="openGiftMenu()">🎁 Hediye</button>':""}
 </div>
 <div class="chat-area" id="chatArea">Mesajlar yükleniyor...</div>
 <div class="chat-compose">
 <input class="field" id="chatInput" maxlength="2000" placeholder="Mesajını yaz..." onkeydown="if(event.key==='Enter')sendChatMessage()">
-<button id="sendBtn" onclick="sendChatMessage()">Gönder</button>
+<button onclick="sendChatMessage()">Gönder</button>
 </div>
 <div class="muted" style="margin-top:8px">Erkek kullanıcı kadın kullanıcıya mesaj gönderdiğinde 1 jeton aktarılır. Kadın kullanıcıdan jeton kesilmez.</div>`;
 await loadChatMessages();
-subscribeToConversation(conversationId);
-chatTimer=setInterval(loadChatMessages,12000);
+chatTimer=setInterval(loadChatMessages,3000);
 }
 
 /* HEDİYE GÖNDERME */
 async function openGiftMenu(){
 if(!activeChatFriend||!currentUser)return;
 if(myProfile?.gender!=="Erkek"){
-toast("Hediye gönderme seçeneği yalnızca erkek kullanıcılar içindir.");
+alert("Hediye gönderme seçeneği yalnızca erkek kullanıcılar içindir.");
 return;
 }
 
 const friend=await getProfile(activeChatFriend);
 if(friend?.gender!=="Kadın"){
-toast("Hediye yalnızca kadın arkadaşlara gönderilebilir.");
+alert("Hediye yalnızca kadın arkadaşlara gönderilebilir.");
 return;
 }
 
@@ -756,13 +648,13 @@ const gifts={
 
 const gift=gifts[choice.trim()];
 if(!gift){
-toast("Geçersiz hediye seçimi.");
+alert("Geçersiz hediye seçimi.");
 return;
 }
 
 if(!confirm(gift.name+" hediyesini "+gift.price+" jeton karşılığında göndermek istiyor musun?"))return;
 
-const {error}=await db.rpc("send_gift_with_tokens",{
+const {data,error}=await db.rpc("send_gift_with_tokens",{
 p_receiver_id:activeChatFriend,
 p_gift_code:gift.code
 });
@@ -770,14 +662,14 @@ p_gift_code:gift.code
 if(error){
 console.error("Hediye gönderme hatası:",error);
 if(error.message?.includes("Yetersiz jeton")){
-toast("Bu hediyeyi göndermek için yeterli jetonun yok.");
+alert("Bu hediyeyi göndermek için yeterli jetonun yok.");
 }else{
-toast("Hediye gönderilemedi: "+error.message);
+alert("Hediye gönderilemedi: "+error.message);
 }
 return;
 }
 
-toast(gift.name+" hediyesi başarıyla gönderildi!");
+alert(gift.name+" hediyesi başarıyla gönderildi!");
 await updateNotificationBadge();
 }
 
@@ -801,4 +693,123 @@ if(activeConversationId!==conversationId)return;
 const {data,error}=await db.from("messages")
 .select("id,conversation_id,sender_id,content,created_at,read_at")
 .eq("conversation_id",conversationId)
-.order("created_at",{ascending:true}).limit(200
+.order("created_at",{ascending:true}).limit(200);
+
+if(error){console.error("Mesajlar yüklenemedi:",error);return}
+const area=$("chatArea");
+if(!area)return;
+
+const wasAtBottom=area.scrollHeight-area.scrollTop-area.clientHeight<80;
+
+if(!data?.length){
+area.innerHTML="<div class='empty'>Henüz mesaj yok. İlk mesajı sen gönder!</div>";
+}else{
+area.innerHTML=data.map(m=>{
+const mine=m.sender_id===currentUser.id;
+const status=mine
+?`<span class="message-status ${m.read_at?"read":""}" title="${m.read_at?"Okundu":"Henüz okunmadı"}">✓✓</span>`
+:"";
+
+return `<div class="bubble ${mine?"mine":"theirs"}">
+${safe(m.content)}
+<div class="bubble-time">
+${new Date(m.created_at).toLocaleString("tr-TR",{hour:"2-digit",minute:"2-digit"})}
+${status}
+</div>
+</div>`;
+}).join("");
+}
+if(wasAtBottom)area.scrollTop=area.scrollHeight;
+}catch(e){console.error(e)}
+finally{chatLoading=false}
+}
+
+async function sendChatMessage(){
+const input=$("chatInput");
+if(!input||!activeConversationId)return;
+const content=input.value.trim();
+if(!content)return;
+if(content.length>2000){alert("Mesaj en fazla 2000 karakter olabilir.");return}
+
+const conversationId=activeConversationId;
+input.disabled=true;
+
+const {data,error}=await db.rpc("send_message_with_tokens",{
+p_conversation_id:conversationId,
+p_content:content
+});
+
+input.disabled=false;
+
+if(error){
+console.error("Mesaj gönderme hatası:",error);
+if(error.message?.includes("Yetersiz jeton")){
+alert("Yetersiz jeton! Kadın kullanıcıya mesaj göndermek için 1 jeton gerekiyor.");
+}else{
+alert("Mesaj gönderilemedi: "+error.message);
+}
+return;
+}
+
+input.value="";
+await loadChatMessages();
+input.focus();
+}
+
+/* BİLDİRİMLER */
+async function updateNotificationBadge(){
+if(!currentUser)return;
+const {count,error}=await db.from("notifications")
+.select("*",{count:"exact",head:true})
+.eq("user_id",currentUser.id).eq("is_read",false);
+$("notificationBadge").textContent=!error&&count>0?count:"";
+}
+
+async function showNotifications(){
+stopChatPolling();
+$("content").innerHTML="<h2>Bildirimler</h2><div class='card'>Yükleniyor...</div>";
+const {data,error}=await db.from("notifications")
+.select("id,actor_id,message,is_read,created_at")
+.eq("user_id",currentUser.id)
+.order("created_at",{ascending:false}).limit(50);
+if(error){$("content").innerHTML="Bildirimler yüklenemedi.";return}
+if(!data?.length){
+$("content").innerHTML="<h2>Bildirimler</h2><div class='card empty'>Henüz bildirimin yok.</div>";
+return;
+}
+let html="<h2>Bildirimler</h2>";
+for(const n of data){
+const p=n.actor_id?await getProfile(n.actor_id):null;
+html+=`<div class="card">
+<strong>${safe(p?.display_name||"Bildirim")}</strong>
+<p class="muted">${safe(n.message)}</p>
+<p class="muted">${new Date(n.created_at).toLocaleString("tr-TR")}</p>
+${n.is_read?"<span class='tag'>Okundu</span>":""}
+</div>`;
+}
+$("content").innerHTML=html;
+}
+
+/* ÇIKIŞ */
+async function logout(){
+stopChatPolling();
+if(warningTimer)clearInterval(warningTimer);
+warningTimer=null;
+warningCheckRunning=false;
+await db.auth.signOut();
+currentUser=null;
+myProfile=null;
+profiles=[];
+requests=[];
+$("app").classList.add("hidden");
+$("auth").classList.remove("hidden");
+showLogin();
+}
+
+(async()=>{
+const {data}=await db.auth.getSession();
+if(data.session)await startApp(data.session.user);
+})();
+</script>
+</body>
+</html>
