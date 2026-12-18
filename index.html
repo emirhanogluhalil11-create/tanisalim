@@ -48,6 +48,7 @@ nav button.active{color:#df4386;font-weight:bold}
 .warningBox p{line-height:1.6;color:#44333b;overflow-wrap:anywhere}
 .chat-item{display:flex;gap:12px;align-items:center;padding:13px;background:white;border:1px solid #f3e3eb;border-radius:14px;margin-bottom:10px;cursor:pointer}
 .chat-item:hover{background:#fff5f9}
+.unread-message{color:#df4386;font-weight:bold;font-size:13px;margin-top:5px}
 .chat-header{display:flex;align-items:center;gap:12px;background:white;padding:13px;border:1px solid #f3e3eb;border-radius:15px;margin:12px 0}
 .chat-header .avatar{width:52px;height:52px}
 .chat-header-info{min-width:0;flex:1}
@@ -567,10 +568,23 @@ const {data:messages}=await db.from("messages")
 .select("content,created_at,sender_id")
 .eq("conversation_id",cid).order("created_at",{ascending:false}).limit(1);
 const last=messages?.[0];
+
+/* KARŞI TARAFTAN GELEN OKUNMAMIŞ MESAJLARI SAY */
+const {count:unreadCount,error:unreadError}=await db.from("messages")
+.select("id",{count:"exact",head:true})
+.eq("conversation_id",cid)
+.neq("sender_id",currentUser.id)
+.is("read_at",null);
+
+const hasUnread=!unreadError&&(unreadCount||0)>0;
+
 html+=`<div class="chat-item" onclick="openExistingChat('${safe(cid)}','${safe(friendId)}')">
 <img class="avatar" src="${safe(avatar(p?.avatar_url))}">
 <div class="userinfo"><strong>${safe(p?.display_name||"Arkadaş")}</strong>
-<div class="muted">${safe(last?.content||"Henüz mesaj yok")}</div></div></div>`;
+${hasUnread
+?`<div class="unread-message">Açılmamış mesaj${unreadCount>1?` (${unreadCount})`:""}</div>`
+:`<div class="muted">${safe(last?.content||"Henüz mesaj yok")}</div>`}
+</div></div>`;
 }
 $("chatList").innerHTML=html||"<div class='card empty'>Henüz konuşman yok. Arkadaşlar bölümünden mesaj başlatabilirsin.</div>";
 }
