@@ -46,35 +46,13 @@ nav button.active{color:#df4386;font-weight:bold}
 .warningBox{background:white;border-radius:20px;padding:25px;width:100%;max-width:360px;text-align:center;box-shadow:0 10px 40px #0003}
 .warningBox h2{color:#d97706}
 .warningBox p{line-height:1.6;color:#44333b;overflow-wrap:anywhere}
-
 .chat-item{display:flex;gap:12px;align-items:center;padding:13px;background:white;border:1px solid #f3e3eb;border-radius:14px;margin-bottom:10px;cursor:pointer}
 .chat-item:hover{background:#fff5f9}
-
-/* BÜYÜK SOHBET ALANI */
-.chat-header{
-display:flex;
-align-items:center;
-gap:12px;
-background:white;
-padding:13px;
-border:1px solid #f3e3eb;
-border-radius:15px;
-margin:12px 0;
-}
+.chat-header{display:flex;align-items:center;gap:12px;background:white;padding:13px;border:1px solid #f3e3eb;border-radius:15px;margin:12px 0}
 .chat-header .avatar{width:52px;height:52px}
 .chat-header-info{min-width:0;flex:1}
 .chat-header-info strong{display:block;font-size:16px;margin-bottom:4px}
-.chat-area{
-height:65vh;
-min-height:400px;
-max-height:650px;
-overflow-y:auto;
-background:#fffafd;
-border:1px solid #f3e3eb;
-border-radius:15px;
-padding:16px;
-margin-bottom:12px;
-}
+.chat-area{height:65vh;min-height:400px;max-height:650px;overflow-y:auto;background:#fffafd;border:1px solid #f3e3eb;border-radius:15px;padding:16px;margin-bottom:12px}
 .bubble{max-width:82%;padding:11px 13px;border-radius:15px;margin:8px 0;overflow-wrap:anywhere;white-space:pre-wrap}
 .bubble.mine{background:#e94b91;color:white;margin-left:auto;border-bottom-right-radius:4px}
 .bubble.theirs{background:#f1e7ed;color:#30232b;margin-right:auto;border-bottom-left-radius:4px}
@@ -260,7 +238,6 @@ return;
 
 myProfile=data;
 
-/* İlk girişte kayıt sırasında verilen yaşı profile aktar */
 const metadataAge=Number(user.user_metadata?.age);
 if(!myProfile.age&&Number.isInteger(metadataAge)&&metadataAge>=13&&metadataAge<=99){
 const {data:updated}=await db.from("profiles")
@@ -569,13 +546,14 @@ $("content").innerHTML=`
 <p class="muted">Mevcut bakiyen</p>
 <h1>${safe(data?.balance??0)}</h1>
 </div>
+<button class="primary" type="button">🪙 Jeton Satın Al</button>
 <h3>Hareketler</h3>
 ${ledger?.length?ledger.map(x=>`
 <div class="card">
 <strong>${safe(x.description||"Jeton hareketi")}</strong>
 <p class="muted">${safe(x.amount)} jeton · ${new Date(x.created_at).toLocaleDateString("tr-TR")}</p>
 </div>`).join(""):"<div class='card muted'>Henüz hareket yok.</div>"}
-<p class="muted">Bu bölüm mevcut bakiyeni gösterir.</p>`;
+<p class="muted">Jeton satın alma henüz aktif değil.</p>`;
 }
 
 /* MESAJLAŞMA */
@@ -654,7 +632,7 @@ $("content").innerHTML=`
 <input class="field" id="chatInput" maxlength="2000" placeholder="Mesajını yaz..." onkeydown="if(event.key==='Enter')sendChatMessage()">
 <button onclick="sendChatMessage()">Gönder</button>
 </div>
-<div class="muted" style="margin-top:8px">Mesajların yalnızca bu konuşmanın üyeleri tarafından görülebilir.</div>`;
+<div class="muted" style="margin-top:8px">Erkek kullanıcı kadın kullanıcıya mesaj gönderdiğinde 1 jeton aktarılır. Kadın kullanıcıdan jeton kesilmez.</div>`;
 await loadChatMessages();
 chatTimer=setInterval(loadChatMessages,3000);
 }
@@ -693,15 +671,27 @@ if(!input||!activeConversationId)return;
 const content=input.value.trim();
 if(!content)return;
 if(content.length>2000){alert("Mesaj en fazla 2000 karakter olabilir.");return}
+
 const conversationId=activeConversationId;
 input.disabled=true;
-const {error}=await db.from("messages").insert({
-conversation_id:conversationId,
-sender_id:currentUser.id,
-content:content
+
+const {data,error}=await db.rpc("send_message_with_tokens",{
+p_conversation_id:conversationId,
+p_content:content
 });
+
 input.disabled=false;
-if(error){alert("Mesaj gönderilemedi: "+error.message);return}
+
+if(error){
+console.error("Mesaj gönderme hatası:",error);
+if(error.message?.includes("Yetersiz jeton")){
+alert("Yetersiz jeton! Kadın kullanıcıya mesaj göndermek için 1 jeton gerekiyor.");
+}else{
+alert("Mesaj gönderilemedi: "+error.message);
+}
+return;
+}
+
 input.value="";
 await loadChatMessages();
 input.focus();
