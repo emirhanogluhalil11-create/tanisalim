@@ -119,6 +119,19 @@ nav button.active{color:#df4386;font-weight:bold}
 .chat-back{width:100%;padding:11px 13px;border-radius:12px;background:#fff;color:#a34d78;border:1px solid #f0dce7;text-align:left;font-size:12px;font-weight:700}
 .chat-info-note{font-size:10px;line-height:1.5;color:#a18d98;text-align:center;margin:9px 5px}
 
+/* FOTOĞRAF MESAJLARI */
+.chat-attach-button{width:43px;height:43px;flex-shrink:0;padding:0!important;border-radius:13px;background:#fff0f6!important;color:#c3437d!important;font-size:21px!important;display:flex;align-items:center;justify-content:center}
+.chat-send-button{flex-shrink:0}
+.chat-image-bubble{padding:7px!important;max-width:min(78%,280px)!important}
+.chat-image{display:block;width:100%;max-width:265px;max-height:300px;object-fit:cover;border-radius:12px;cursor:zoom-in;background:#f5e7ee}
+.chat-image-caption{font-size:12px;padding:5px 4px 2px;overflow-wrap:anywhere}
+.chat-image-loading{padding:18px;text-align:center;color:#a18d98;font-size:12px}
+.chat-upload-status{font-size:11px;text-align:center;color:#a17b91;min-height:16px;margin:6px 3px}
+.chat-lightbox{position:fixed;inset:0;z-index:100000;background:#100912ed;display:flex;align-items:center;justify-content:center;padding:18px}
+.chat-lightbox img{max-width:100%;max-height:85vh;object-fit:contain;border-radius:12px}
+.chat-lightbox-close{position:absolute;top:18px;right:18px;width:42px;height:42px;border-radius:50%;background:#ffffff20;color:white;font-size:25px}
+.chat-lightbox-download{position:absolute;bottom:18px;right:18px;padding:12px 15px;border-radius:12px;background:#fff;color:#6e3150;font-size:12px;font-weight:bold}
+
 /* PROFİLİM */
 .profile-summary{text-align:center;padding:26px 20px 24px;margin-bottom:18px}
 .profile-summary .profile-avatar{width:112px;height:112px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 16px;border:4px solid #fff0f6;box-shadow:0 4px 18px #df438630}
@@ -144,7 +157,7 @@ nav button.active{color:#df4386;font-weight:bold}
 
 /* JETON MERKEZİ - PREMIUM SİYAH / ALTIN */
 .wallet-page{color:#f8f1df}
-.wallet-hero{position:relative;overflow:hidden;padding:25px 22px 23px;margin-bottom:17px;border:1px solid #b88b3d66;border-radius:23px;background:radial-gradient(circle at 85% 10%,#d6a84b24,transparent 35%),radial-gradient(circle at 0% 100%,#8c64251c,transparent 40%),linear-gradient(145deg,#171511,#090909 75%);box-shadow:0 15px 35px #0002,inset 0 1px 0 #ffffff13}
+.wallet-hero{position:relative;overflow:hidden;padding:25px 22px 23px;margin-bottom:17px;border:1px solid #b88b3d66;border-radius:23px;background:radial-gradient(circle at 85% 10%,#d6a84b24,transparent 35%),radial-gradient(circle at 0 100%,#8c64251c,transparent 40%),linear-gradient(145deg,#171511,#090909 75%);box-shadow:0 15px 35px #0002,inset 0 1px 0 #ffffff13}
 .wallet-hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #d8aa4b20;border-radius:50%;right:-80px;top:-85px;box-shadow:0 0 0 18px #d8aa4b08,0 0 0 38px #d8aa4b06;pointer-events:none}
 .wallet-topline{display:flex;justify-content:space-between;align-items:center;gap:10px;position:relative;z-index:1}
 .wallet-kicker{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#c6a45f;font-weight:bold}
@@ -322,6 +335,8 @@ main{padding:12px}
 .profile-summary{padding:22px 15px}
 .profile-summary .profile-avatar{width:104px;height:104px}
 .profile-edit-card{padding:16px}
+.chat-attach-button{width:39px;height:39px}
+.chat-send-button{padding:12px 11px!important}
 }
 </style>
 </head>
@@ -409,6 +424,9 @@ let chatLoading=false;
 let activityTimer=null;
 let activityRequestRunning=false;
 let myReferralCode="";
+let chatImageUploading=false;
+
+const CHAT_IMAGE_MARKER="[[TANISALIM_IMAGE]]";
 
 const $=id=>document.getElementById(id);
 const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1153,6 +1171,7 @@ if(chatTimer)clearInterval(chatTimer);
 chatTimer=null;
 activeConversationId=null;
 activeChatFriend=null;
+chatLoading=false;
 }
 
 async function showMessages(){
@@ -1215,7 +1234,7 @@ const date=last?.created_at
 :"";
 
 const preview=last
-?(last.sender_id===currentUser.id?"Sen: ":"")+last.content
+?(last.sender_id===currentUser.id?"Sen: ":"")+(isChatImage(last.content)?"📷 Fotoğraf":last.content)
 :"Henüz mesaj yok";
 
 html+=`
@@ -1274,11 +1293,14 @@ $("content").innerHTML=`
  </div>
 
  <div class="chat-compose">
+  <input type="file" id="chatImageInput" accept="image/jpeg,image/png,image/webp,image/gif" hidden onchange="sendChatImage(event)">
+  <button class="chat-attach-button" type="button" title="Fotoğraf veya ekran görüntüsü gönder" onclick="document.getElementById('chatImageInput').click()">＋</button>
   <input class="field" id="chatInput" maxlength="2000"
    placeholder="Mesajını yaz..."
    onkeydown="if(event.key==='Enter')sendChatMessage()">
-  <button onclick="sendChatMessage()">Gönder ↑</button>
+  <button class="chat-send-button" onclick="sendChatMessage()">Gönder ↑</button>
  </div>
+ <div class="chat-upload-status" id="chatUploadStatus"></div>
 
  <div class="chat-info-note">
   Erkek kullanıcı kadın kullanıcıya mesaj gönderdiğinde 1 jeton aktarılır. Kadın kullanıcıdan jeton kesilmez.
@@ -1287,6 +1309,149 @@ $("content").innerHTML=`
 
 await loadChatMessages();
 chatTimer=setInterval(loadChatMessages,3000);
+}
+
+/* FOTOĞRAF MESAJI YARDIMCILARI */
+function isChatImage(content){
+return typeof content==="string"&&content.startsWith(CHAT_IMAGE_MARKER);
+}
+
+function getChatImageUrl(content){
+if(!isChatImage(content))return null;
+return content.slice(CHAT_IMAGE_MARKER.length).trim();
+}
+
+function openChatImage(url){
+if(!url)return;
+const overlay=document.createElement("div");
+overlay.className="chat-lightbox";
+overlay.id="chatLightbox";
+
+const close=document.createElement("button");
+close.className="chat-lightbox-close";
+close.type="button";
+close.textContent="×";
+close.setAttribute("aria-label","Kapat");
+close.onclick=()=>overlay.remove();
+
+const img=document.createElement("img");
+img.src=url;
+img.alt="Sohbette gönderilen fotoğraf";
+
+const download=document.createElement("button");
+download.className="chat-lightbox-download";
+download.type="button";
+download.textContent="Fotoğrafı aç";
+download.onclick=()=>window.open(url,"_blank","noopener");
+
+overlay.addEventListener("click",e=>{
+if(e.target===overlay)overlay.remove();
+});
+overlay.append(img,close,download);
+document.body.appendChild(overlay);
+}
+
+async function sendChatImage(event){
+const input=event.target;
+const file=input.files?.[0];
+if(!file)return;
+
+if(!activeConversationId||!currentUser){
+alert("Önce bir sohbet açmalısın.");
+input.value="";
+return;
+}
+
+const allowedTypes=["image/jpeg","image/png","image/webp","image/gif"];
+if(!allowedTypes.includes(file.type)){
+alert("Lütfen JPG, PNG, WEBP veya GIF formatında bir fotoğraf seç.");
+input.value="";
+return;
+}
+
+if(file.size>5*1024*1024){
+alert("Fotoğraf en fazla 5 MB olabilir.");
+input.value="";
+return;
+}
+
+if(chatImageUploading){
+alert("Bir fotoğraf zaten yükleniyor. Lütfen bekle.");
+input.value="";
+return;
+}
+
+const conversationId=activeConversationId;
+chatImageUploading=true;
+
+const status=$("chatUploadStatus");
+const attachButton=document.querySelector(".chat-attach-button");
+if(status)status.textContent="Fotoğraf yükleniyor...";
+if(attachButton)attachButton.disabled=true;
+
+try{
+const ext={
+"image/jpeg":"jpg",
+"image/png":"png",
+"image/webp":"webp",
+"image/gif":"gif"
+}[file.type];
+
+const path=`${currentUser.id}/${conversationId}/${crypto.randomUUID()}.${ext}`;
+
+const {data:uploaded,error:uploadError}=await db.storage
+.from("chat-photos")
+.upload(path,file,{
+contentType:file.type,
+upsert:false
+});
+
+if(uploadError){
+console.error("Sohbet fotoğrafı yükleme hatası:",uploadError);
+alert("Fotoğraf yüklenemedi. Supabase Storage içinde chat-photos bucket ve yükleme izinlerini kontrol et.");
+return;
+}
+
+const publicUrl=db.storage.from("chat-photos").getPublicUrl(uploaded.path).data.publicUrl;
+
+if(!publicUrl){
+alert("Fotoğraf bağlantısı oluşturulamadı.");
+return;
+}
+
+if(activeConversationId!==conversationId){
+alert("Sohbet değiştiği için fotoğraf gönderilmedi.");
+return;
+}
+
+const imageContent=CHAT_IMAGE_MARKER+publicUrl;
+
+const {error:messageError}=await db.rpc("send_message_with_tokens",{
+p_conversation_id:conversationId,
+p_content:imageContent
+});
+
+if(messageError){
+console.error("Fotoğraf mesajı gönderme hatası:",messageError);
+if(messageError.message?.includes("Yetersiz jeton")){
+alert("Yetersiz jeton! Mesaj göndermek için 1 jeton gerekiyor.");
+}else{
+alert("Fotoğraf yüklendi ancak mesaj gönderilemedi. Lütfen tekrar dene.");
+}
+return;
+}
+
+if(status)status.textContent="Fotoğraf gönderildi ✓";
+await loadChatMessages();
+
+}catch(error){
+console.error("Fotoğraf gönderme hatası:",error);
+alert("Fotoğraf gönderilirken bir hata oluştu.");
+}finally{
+chatImageUploading=false;
+input.value="";
+if(attachButton)attachButton.disabled=false;
+}
 }
 
 /* HEDİYE GÖNDERME */
@@ -1339,7 +1504,17 @@ area.innerHTML="<div class='empty'>Henüz mesaj yok. İlk mesajı sen gönder!</
 area.innerHTML=data.map(m=>{
 const mine=m.sender_id===currentUser.id;
 const status=mine?`<span class="message-status ${m.read_at?"read":""}">${m.read_at?"Okundu":"Gönderildi"}</span>`:"";
-return `<div class="bubble ${mine?"mine":"theirs"}">${safe(m.content)}<div class="bubble-time">${new Date(m.created_at).toLocaleString("tr-TR",{hour:"2-digit",minute:"2-digit"})}${status}</div></div>`;
+const time=new Date(m.created_at).toLocaleString("tr-TR",{hour:"2-digit",minute:"2-digit"});
+
+if(isChatImage(m.content)){
+const imageUrl=getChatImageUrl(m.content);
+return `<div class="bubble ${mine?"mine":"theirs"} chat-image-bubble">
+<img class="chat-image" src="${safe(imageUrl)}" alt="Gönderilen fotoğraf" loading="lazy" onclick="openChatImage('${safe(imageUrl)}')">
+<div class="bubble-time">${time}${status}</div>
+</div>`;
+}
+
+return `<div class="bubble ${mine?"mine":"theirs"}">${safe(m.content)}<div class="bubble-time">${time}${status}</div></div>`;
 }).join("");
 }
 if(wasAtBottom)area.scrollTop=area.scrollHeight;
