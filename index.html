@@ -12,7 +12,7 @@ button,input,textarea,select{font:inherit}
 button{cursor:pointer;border:0}
 .hidden{display:none!important}
 
-/* YENİ NEON GİRİŞ EKRANI */
+/* PROFESYONEL NEON GİRİŞ EKRANI */
 #auth{
 min-height:100vh;
 display:flex;
@@ -20,57 +20,186 @@ align-items:center;
 justify-content:center;
 padding:25px 16px;
 background:
-radial-gradient(ellipse at 15% 85%,#8c00d866,transparent 35%),
-radial-gradient(ellipse at 85% 15%,#a000b866,transparent 35%),
-linear-gradient(145deg,#080010,#190027 55%,#090014);
+radial-gradient(ellipse at 12% 20%,#a900ff45,transparent 32%),
+radial-gradient(ellipse at 90% 75%,#ff00a845,transparent 35%),
+radial-gradient(ellipse at 50% 100%,#6b00ff35,transparent 40%),
+linear-gradient(135deg,#07000e 0%,#160020 45%,#090014 100%);
 position:relative;
-overflow:hidden
+overflow:hidden;
+isolation:isolate
 }
 #auth:before,#auth:after{
-content:"♥";
+content:"";
 position:absolute;
-color:#d000ff33;
-font-size:180px;
+border-radius:50%;
 pointer-events:none;
-filter:blur(2px)
+filter:blur(2px);
+z-index:-1
 }
-#auth:before{top:4%;left:5%;transform:rotate(-20deg)}
-#auth:after{bottom:3%;right:5%;transform:rotate(20deg)}
+#auth:before{
+width:340px;height:340px;
+top:-130px;left:-100px;
+background:radial-gradient(circle,#b500ff35,transparent 70%);
+animation:authFloat 8s ease-in-out infinite alternate
+}
+#auth:after{
+width:420px;height:420px;
+bottom:-190px;right:-140px;
+background:radial-gradient(circle,#ff00a52c,transparent 70%);
+animation:authFloat 10s ease-in-out infinite alternate-reverse
+}
+#auth .auth-orb{
+position:absolute;
+border-radius:50%;
+pointer-events:none;
+filter:blur(1px);
+z-index:-1
+}
+#auth .orb-one{
+width:7px;height:7px;top:18%;left:17%;
+background:#ff75f7;
+box-shadow:0 0 20px 7px #d000ff80
+}
+#auth .orb-two{
+width:5px;height:5px;right:15%;top:30%;
+background:#b7a0ff;
+box-shadow:0 0 18px 6px #8c45ff80
+}
+#auth .orb-three{
+width:6px;height:6px;left:25%;bottom:17%;
+background:#ff8bdb;
+box-shadow:0 0 20px 7px #ff00aa70
+}
+@keyframes authFloat{
+from{transform:translate3d(0,0,0) scale(1)}
+to{transform:translate3d(35px,-25px,0) scale(1.15)}
+}
 #auth .panel{
 position:relative;
 z-index:1;
 width:100%;
-max-width:470px;
-padding:35px 30px;
-border-radius:28px;
-background:linear-gradient(145deg,#ffffff18,#ffffff08);
-border:1px solid #ed9aff66;
-box-shadow:0 0 45px #b000ff35,inset 0 0 30px #ffffff08;
-backdrop-filter:blur(22px);
--webkit-backdrop-filter:blur(22px);
-color:white
+max-width:465px;
+padding:35px 32px 30px;
+border-radius:30px;
+background:linear-gradient(145deg,#ffffff19 0%,#ffffff09 45%,#c000ff0b 100%);
+border:1px solid #f0b5ff55;
+box-shadow:
+0 25px 90px #0009,
+0 0 55px #a000ff30,
+inset 0 1px 1px #ffffff35,
+inset 0 -1px 1px #ffffff10;
+backdrop-filter:blur(28px);
+-webkit-backdrop-filter:blur(28px);
+color:white;
+overflow:hidden
+}
+#auth .panel:before{
+content:"";
+position:absolute;
+top:0;left:12%;right:12%;
+height:1px;
+background:linear-gradient(90deg,transparent,#fff,#e28aff,transparent);
+opacity:.8
+}
+#auth .logo-area{
+display:flex;
+flex-direction:column;
+align-items:center;
+text-align:center;
+margin-bottom:24px
+}
+#auth .logo-heart{
+width:104px;
+height:100px;
+position:relative;
+display:flex;
+align-items:center;
+justify-content:center;
+margin-bottom:8px;
+perspective:300px
+}
+#auth .logo-heart:before{
+content:"";
+position:absolute;
+width:86px;height:86px;
+border-radius:50%;
+background:#bd16ff;
+filter:blur(35px);
+opacity:.55
+}
+#auth .heart-3d{
+position:relative;
+font-size:76px;
+line-height:1;
+display:block;
+transform:rotate(-8deg) rotateY(-12deg);
+color:#ff6adf;
+background:linear-gradient(145deg,#fff 2%,#ffb5f1 18%,#ff43cf 45%,#b000ff 75%,#6800b9 100%);
+-webkit-background-clip:text;
+background-clip:text;
+-webkit-text-fill-color:transparent;
+filter:
+drop-shadow(0 3px 0 #9b00bb)
+drop-shadow(0 7px 0 #650080)
+drop-shadow(0 12px 9px #0009)
+drop-shadow(0 0 22px #ed38ffb0);
+animation:heartPulse 3s ease-in-out infinite
+}
+@keyframes heartPulse{
+0%,100%{transform:rotate(-8deg) rotateY(-12deg) scale(1)}
+50%{transform:rotate(-5deg) rotateY(12deg) scale(1.07)}
 }
 #auth .brand{
 text-align:center;
 font-size:39px;
 font-weight:900;
 font-style:italic;
-letter-spacing:2px;
-margin:12px 0;
+letter-spacing:3px;
+margin:0;
 color:#fff;
-text-shadow:0 0 12px #ff35f5,0 0 30px #a000ff
+text-shadow:
+0 0 8px #fff,
+0 0 17px #ff35f5,
+0 0 35px #a000ff,
+0 0 55px #7c00ff;
+}
+#auth .brand-line{
+width:105px;
+height:3px;
+margin:13px auto 0;
+border-radius:10px;
+background:linear-gradient(90deg,transparent,#e85aff,#ff8ee7,transparent);
+box-shadow:0 0 15px #d000ff
 }
 #auth .subtitle{
 text-align:center;
-color:#e6c8f5;
-margin:10px 0 28px;
-font-size:14px
+color:#f2dafa;
+margin:13px 0 5px;
+font-size:14px;
+letter-spacing:.3px
+}
+#auth .privacy-note{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:7px;
+color:#c9b4d9;
+font-size:12px;
+letter-spacing:.4px;
+margin-top:9px
+}
+#auth .privacy-note span{
+color:#e78bff;
+font-size:14px;
+text-shadow:0 0 12px #cf48ff
 }
 #auth h2{
 text-align:center;
 color:white;
 font-size:23px;
-margin:20px 0
+font-weight:700;
+margin:22px 0;
+text-shadow:0 0 15px #bd43ff50
 }
 #auth .field{
 width:100%;
@@ -78,15 +207,17 @@ padding:16px 15px;
 border:1px solid #d99bea55;
 border-radius:14px;
 margin:8px 0 13px;
-background:#160c24cc;
+background:linear-gradient(110deg,#160c24e8,#21102fe8);
 color:white;
 outline:none;
-transition:.25s
+transition:.25s;
+box-shadow:inset 0 2px 8px #0002
 }
 #auth .field::placeholder{color:#bba9c8}
 #auth .field:focus{
 border-color:#e84cff;
-box-shadow:0 0 15px #c000ff45
+background:#21102fee;
+box-shadow:0 0 0 3px #c000ff18,0 0 20px #c000ff45
 }
 #auth select option{background:#160c24;color:white}
 #auth label{color:#d9c4e8}
@@ -94,42 +225,49 @@ box-shadow:0 0 15px #c000ff45
 width:100%;
 padding:16px;
 border-radius:15px;
-background:linear-gradient(100deg,#8d20ff,#e52bdc);
+background:linear-gradient(105deg,#7920e8 0%,#b526ed 48%,#ed36b7 100%);
 color:white;
 font-weight:bold;
 font-size:16px;
 margin:12px 0;
-box-shadow:0 5px 25px #c000ff55;
-transition:.25s
+box-shadow:0 7px 25px #c000ff50,inset 0 1px 1px #ffffff55;
+transition:.25s;
+border:1px solid #ffffff25
 }
 #auth .primary:hover{
 transform:translateY(-2px);
-box-shadow:0 8px 30px #e000ff88
+box-shadow:0 10px 32px #e000ff80,inset 0 1px 1px #ffffff55
 }
-#auth .primary:disabled{opacity:.6}
+#auth .primary:active{transform:scale(.985)}
+#auth .primary:disabled{opacity:.6;cursor:not-allowed}
 #auth .switch{
 text-align:center;
 margin-top:20px;
 color:#d2bfdc;
-font-size:14px
+font-size:13px
 }
 #auth .switch button{
 background:none;
-color:#ff6af4;
-font-weight:bold
+color:#ff83ef;
+font-weight:bold;
+padding:3px;
+text-shadow:0 0 12px #ff35e8
 }
 #auth .status{
 color:#ffc3f8;
 text-align:center;
-line-height:1.5
+line-height:1.5;
+font-size:13px;
+margin-top:13px
 }
 #auth .auth-tabs{
 display:flex;
 padding:5px;
 border:1px solid #d99bea44;
 border-radius:16px;
-background:#12091d;
-margin:25px 0
+background:#12091dba;
+margin:25px 0 20px;
+box-shadow:inset 0 2px 8px #0005
 }
 #auth .auth-tab{
 flex:1;
@@ -137,17 +275,32 @@ padding:13px;
 border-radius:12px;
 background:transparent;
 color:#c8b6d2;
-font-weight:bold
+font-weight:bold;
+transition:.25s
 }
 #auth .auth-tab.active{
 background:linear-gradient(100deg,#8d20ff,#e52bdc);
 color:white;
-box-shadow:0 0 18px #c000ff66
+box-shadow:0 0 18px #c000ff66,inset 0 1px 1px #ffffff55
+}
+#auth .auth-tab:not(.active):hover{
+color:white;
+background:#ffffff0b
+}
+#auth .secure-footer{
+text-align:center;
+color:#8e7a9b;
+font-size:10px;
+margin-top:22px;
+letter-spacing:.5px
 }
 @media(max-width:480px){
-#auth{padding:16px}
-#auth .panel{padding:27px 20px;border-radius:23px}
-#auth .brand{font-size:33px}
+#auth{padding:16px;min-height:100svh}
+#auth .panel{padding:27px 20px 24px;border-radius:25px}
+#auth .brand{font-size:33px;letter-spacing:2px}
+#auth .logo-heart{width:88px;height:82px}
+#auth .heart-3d{font-size:65px}
+#auth .subtitle{font-size:13px}
 }
 
 /* SİTENİN DİĞER TASARIMI */
@@ -205,9 +358,20 @@ main{padding:12px}
 <body>
 
 <section id="auth">
+<div class="auth-orb orb-one"></div>
+<div class="auth-orb orb-two"></div>
+<div class="auth-orb orb-three"></div>
+
 <div class="panel">
-<div class="brand">♥ TANIŞALIM</div>
-<div class="subtitle">Yeni insanlar, yeni hikâyeler... 💜</div>
+<div class="logo-area">
+<div class="logo-heart">
+<span class="heart-3d">♥</span>
+</div>
+<div class="brand">TANIŞALIM</div>
+<div class="brand-line"></div>
+<div class="subtitle">Yeni insanlar, yeni hikâyeler...</div>
+<div class="privacy-note"><span>♢</span> Buradaki her şey gizlidir.</div>
+</div>
 
 <div class="auth-tabs">
 <button class="auth-tab active" id="loginTab" onclick="showLogin()">Giriş Yap</button>
@@ -237,7 +401,9 @@ main{padding:12px}
 <button class="primary" id="registerButton" onclick="register()">Hesabımı Oluştur →</button>
 <div class="switch">Zaten hesabın var mı? <button onclick="showLogin()">Giriş Yap</button></div>
 </div>
+
 <div id="message" class="status" role="status"></div>
+<div class="secure-footer">TANIŞALIM · GÜVENLİ SOSYAL PLATFORM</div>
 </div>
 </section>
 
