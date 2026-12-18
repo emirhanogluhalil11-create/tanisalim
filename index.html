@@ -57,8 +57,8 @@ nav button.active{color:#df4386;font-weight:bold}
 .bubble.mine{background:#e94b91;color:white;margin-left:auto;border-bottom-right-radius:4px}
 .bubble.theirs{background:#f1e7ed;color:#30232b;margin-right:auto;border-bottom-left-radius:4px}
 .bubble-time{font-size:10px;opacity:.7;margin-top:5px;text-align:right}
-.message-status{font-size:11px;font-weight:bold;margin-left:7px;letter-spacing:0;color:#ffe1ed}
-.message-status.read{color:#8ee7ff}
+.message-status{font-size:12px;font-weight:bold;margin-left:5px;letter-spacing:-2px;color:#f8dce9}
+.message-status.read{color:#65d5ff}
 .chat-compose{display:flex;gap:8px;align-items:center}
 .chat-compose input{flex:1;min-width:0;margin:0}
 .chat-compose button{padding:13px 17px;background:#e94b91;color:white;border-radius:11px}
@@ -694,4 +694,121 @@ const {data,error}=await db.from("messages")
 .eq("conversation_id",conversationId)
 .order("created_at",{ascending:true}).limit(200);
 
-if(
+if(error){console.error("Mesajlar yüklenemedi:",error);return}
+const area=$("chatArea");
+if(!area)return;
+
+const wasAtBottom=area.scrollHeight-area.scrollTop-area.clientHeight<80;
+
+if(!data?.length){
+area.innerHTML="<div class='empty'>Henüz mesaj yok. İlk mesajı sen gönder!</div>";
+}else{
+area.innerHTML=data.map(m=>{
+const mine=m.sender_id===currentUser.id;
+const status=mine
+?`<span class="message-status ${m.read_at?"read":""}" title="${m.read_at?"Okundu":"Henüz okunmadı"}">✓✓</span>`
+:"";
+
+return `<div class="bubble ${mine?"mine":"theirs"}">
+${safe(m.content)}
+<div class="bubble-time">
+${new Date(m.created_at).toLocaleString("tr-TR",{hour:"2-digit",minute:"2-digit"})}
+${status}
+</div>
+</div>`;
+}).join("");
+}
+if(wasAtBottom)area.scrollTop=area.scrollHeight;
+}catch(e){console.error(e)}
+finally{chatLoading=false}
+}
+
+async function sendChatMessage(){
+const input=$("chatInput");
+if(!input||!activeConversationId)return;
+const content=input.value.trim();
+if(!content)return;
+if(content.length>2000){alert("Mesaj en fazla 2000 karakter olabilir.");return}
+
+const conversationId=activeConversationId;
+input.disabled=true;
+
+const {data,error}=await db.rpc("send_message_with_tokens",{
+p_conversation_id:conversationId,
+p_content:content
+});
+
+input.disabled=false;
+
+if(error){
+console.error("Mesaj gönderme hatası:",error);
+if(error.message?.includes("Yetersiz jeton")){
+alert("Yetersiz jeton! Kadın kullanıcıya mesaj göndermek için 1 jeton gerekiyor.");
+}else{
+alert("Mesaj gönderilemedi: "+error.message);
+}
+return;
+}
+
+input.value="";
+await loadChatMessages();
+input.focus();
+}
+
+/* BİLDİRİMLER */
+async function updateNotificationBadge(){
+if(!currentUser)return;
+const {count,error}=await db.from("notifications")
+.select("*",{count:"exact",head:true})
+.eq("user_id",currentUser.id).eq("is_read",false);
+$("notificationBadge").textContent=!error&&count>0?count:"";
+}
+
+async function showNotifications(){
+stopChatPolling();
+$("content").innerHTML="<h2>Bildirimler</h2><div class='card'>Yükleniyor...</div>";
+const {data,error}=await db.from("notifications")
+.select("id,actor_id,message,is_read,created_at")
+.eq("user_id",currentUser.id)
+.order("created_at",{ascending:false}).limit(50);
+if(error){$("content").innerHTML="Bildirimler yüklenemedi.";return}
+if(!data?.length){
+$("content").innerHTML="<h2>Bildirimler</h2><div class='card empty'>Henüz bildirimin yok.</div>";
+return;
+}
+let html="<h2>Bildirimler</h2>";
+for(const n of data){
+const p=n.actor_id?await getProfile(n.actor_id):null;
+html+=`<div class="card">
+<strong>${safe(p?.display_name||"Bildirim")}</strong>
+<p class="muted">${safe(n.message)}</p>
+<p class="muted">${new Date(n.created_at).toLocaleString("tr-TR")}</p>
+${n.is_read?"<span class='tag'>Okundu</span>":""}
+</div>`;
+}
+$("content").innerHTML=html;
+}
+
+/* ÇIKIŞ */
+async function logout(){
+stopChatPolling();
+if(warningTimer)clearInterval(warningTimer);
+warningTimer=null;
+warningCheckRunning=false;
+await db.auth.signOut();
+currentUser=null;
+myProfile=null;
+profiles=[];
+requests=[];
+$("app").classList.add("hidden");
+$("auth").classList.remove("hidden");
+showLogin();
+}
+
+(async()=>{
+const {data}=await db.auth.getSession();
+if(data.session)await startApp(data.session.user);
+})();
+</script>
+</body>
+</html>
