@@ -13,16 +13,7 @@ button{cursor:pointer;border:0}
 .hidden{display:none!important}
 
 /* GİRİŞ EKRANI */
-#auth{
-min-height:100vh;display:flex;align-items:center;justify-content:center;
-padding:25px 16px;
-background:
-radial-gradient(ellipse at 12% 20%,#a900ff45,transparent 32%),
-radial-gradient(ellipse at 90% 75%,#ff00a845,transparent 35%),
-radial-gradient(ellipse at 50% 100%,#6b00ff35,transparent 40%),
-linear-gradient(135deg,#07000e 0%,#160020 45%,#090014 100%);
-position:relative;overflow:hidden;isolation:isolate
-}
+#auth{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:25px 16px;background:radial-gradient(ellipse at 12% 20%,#a900ff45,transparent 32%),radial-gradient(ellipse at 90% 75%,#ff00a845,transparent 35%),radial-gradient(ellipse at 50% 100%,#6b00ff35,transparent 40%),linear-gradient(135deg,#07000e 0%,#160020 45%,#090014 100%);position:relative;overflow:hidden;isolation:isolate}
 #auth:before,#auth:after{content:"";position:absolute;border-radius:50%;pointer-events:none;filter:blur(2px);z-index:-1}
 #auth:before{width:340px;height:340px;top:-130px;left:-100px;background:radial-gradient(circle,#b500ff35,transparent 70%);animation:authFloat 8s ease-in-out infinite alternate}
 #auth:after{width:420px;height:420px;bottom:-190px;right:-140px;background:radial-gradient(circle,#ff00a52c,transparent 70%);animation:authFloat 10s ease-in-out infinite alternate-reverse}
@@ -134,27 +125,14 @@ nav button.active{color:#df4386;font-weight:bold}
 
 /* JETON MERKEZİ - PREMIUM SİYAH / ALTIN */
 .wallet-page{color:#f8f1df}
-.wallet-hero{
-position:relative;overflow:hidden;padding:25px 22px 23px;margin-bottom:17px;
-border:1px solid #b88b3d66;border-radius:23px;
-background:
-radial-gradient(circle at 85% 10%,#d6a84b24,transparent 35%),
-radial-gradient(circle at 0% 100%,#8c64251c,transparent 40%),
-linear-gradient(145deg,#171511,#090909 75%);
-box-shadow:0 15px 35px #0002,inset 0 1px 0 #ffffff13
-}
+.wallet-hero{position:relative;overflow:hidden;padding:25px 22px 23px;margin-bottom:17px;border:1px solid #b88b3d66;border-radius:23px;background:radial-gradient(circle at 85% 10%,#d6a84b24,transparent 35%),radial-gradient(circle at 0% 100%,#8c64251c,transparent 40%),linear-gradient(145deg,#171511,#090909 75%);box-shadow:0 15px 35px #0002,inset 0 1px 0 #ffffff13}
 .wallet-hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #d8aa4b20;border-radius:50%;right:-80px;top:-85px;box-shadow:0 0 0 18px #d8aa4b08,0 0 0 38px #d8aa4b06;pointer-events:none}
 .wallet-topline{display:flex;justify-content:space-between;align-items:center;gap:10px;position:relative;z-index:1}
 .wallet-kicker{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#c6a45f;font-weight:bold}
 .wallet-status{font-size:10px;color:#bda36b;border:1px solid #b88b3d55;border-radius:30px;padding:6px 9px;background:#d7a84b0c}
 .wallet-balance-label{font-size:13px;color:#b8ad99;margin:24px 0 7px}
 .wallet-balance{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
-.wallet-big-coin{
-width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;
-background:radial-gradient(circle at 35% 25%,#fff2a8 0%,#f4d36b 18%,#c38a25 58%,#704611 100%);
-border:3px solid #f5d989;box-shadow:0 0 0 4px #d6a84b1b,0 8px 18px #0009,inset 0 2px 5px #fff8;
-color:#69430b;font-size:30px;font-weight:900;text-shadow:0 1px #fff8
-}
+.wallet-big-coin{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:radial-gradient(circle at 35% 25%,#fff2a8 0%,#f4d36b 18%,#c38a25 58%,#704611 100%);border:3px solid #f5d989;box-shadow:0 0 0 4px #d6a84b1b,0 8px 18px #0009,inset 0 2px 5px #fff8;color:#69430b;font-size:30px;font-weight:900;text-shadow:0 1px #fff8}
 .wallet-balance-number{font-size:43px;line-height:1;font-weight:900;letter-spacing:-1.5px;color:#ffe5a0;text-shadow:0 2px 18px #d6a84b33}
 .wallet-balance-unit{font-size:13px;color:#c9aa65;margin-top:6px}
 .wallet-hero-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:24px;padding-top:15px;border-top:1px solid #d8b15a24;color:#b7aa91;font-size:11px}
@@ -163,12 +141,7 @@ color:#69430b;font-size:30px;font-weight:900;text-shadow:0 1px #fff8
 .wallet-section-title h3{font-size:16px;margin:0;color:#29231a}
 .wallet-section-title span{font-size:10px;color:#a58a55;letter-spacing:1px;text-transform:uppercase}
 .wallet-rewards{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.reward-card{
-position:relative;overflow:hidden;min-width:0;padding:15px 13px 14px;
-border:1px solid #d7c49b;border-radius:17px;
-background:linear-gradient(145deg,#fffdf7,#f6f0e3);
-box-shadow:0 5px 16px #5b45200b
-}
+.reward-card{position:relative;overflow:hidden;min-width:0;padding:15px 13px 14px;border:1px solid #d7c49b;border-radius:17px;background:linear-gradient(145deg,#fffdf7,#f6f0e3);box-shadow:0 5px 16px #5b45200b}
 .reward-card:after{content:"";position:absolute;width:85px;height:85px;right:-35px;top:-42px;border-radius:50%;background:#d8ad5b16}
 .reward-icon{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#fff1c3,#e4c16d);color:#765015;font-size:19px;margin-bottom:12px;box-shadow:inset 0 1px #fff}
 .reward-card h4{font-size:13px;color:#332a1d;margin:0 0 5px}
@@ -183,11 +156,7 @@ box-shadow:0 5px 16px #5b45200b
 .reward-card.wide p{min-height:0;margin:4px 0 0}
 .reward-card.wide .reward-amount{margin:0 0 7px;text-align:right}
 .reward-card.wide .reward-action{min-width:105px}
-.wallet-invite{
-padding:18px;border-radius:18px;border:1px solid #b88b3d55;
-background:linear-gradient(145deg,#1b1914,#0d0c0a);color:#f7e8c4;
-box-shadow:0 10px 25px #0000000c
-}
+.wallet-invite{padding:18px;border-radius:18px;border:1px solid #b88b3d55;background:linear-gradient(145deg,#1b1914,#0d0c0a);color:#f7e8c4;box-shadow:0 10px 25px #0000000c}
 .wallet-invite h3{font-size:15px;margin:0 0 7px;color:#f3d58a}
 .wallet-invite>p{font-size:11px;line-height:1.6;color:#b9ad95;margin:0 0 14px}
 .referral-code-row{display:flex;gap:8px;align-items:center}
@@ -211,6 +180,38 @@ box-shadow:0 10px 25px #0000000c
 .wallet-empty{padding:22px;text-align:center;color:#9d907b;font-size:12px}
 .wallet-message{font-size:11px;line-height:1.5;text-align:center;margin:10px 0;color:#927b4d;min-height:16px}
 .wallet-buy-note{margin:12px 0 0;padding:12px;border-radius:12px;background:#f5f0e5;color:#8b7958;font-size:11px;line-height:1.5}
+
+/* KEŞFET - SADE VE MODERN */
+.discover-head{margin:4px 0 20px}
+.discover-title-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.discover-title{font-size:25px;font-weight:800;color:#30232b;margin:0}
+.discover-privacy{display:flex;align-items:center;gap:6px;color:#a17b91;font-size:11px;background:#fff0f6;border:1px solid #f4dce8;border-radius:30px;padding:8px 11px}
+.discover-privacy span{color:#d94b91;font-size:14px}
+.discover-description{font-size:13px;color:#998692;margin:9px 0 17px}
+.discover-search{position:relative;margin-bottom:17px}
+.discover-search input{width:100%;padding:15px 16px 15px 43px;border:1px solid #f0dce7;border-radius:15px;background:#fff;color:#493541;outline:none;font-size:14px;box-shadow:0 4px 14px #8e42600a}
+.discover-search input:focus{border-color:#e7a2c2;box-shadow:0 0 0 3px #e94b9112}
+.discover-search-icon{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:#c27b9d;font-size:18px;pointer-events:none}
+.discover-count{font-size:11px;color:#a18d98;margin:0 2px 11px}
+.discover-results{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.discover-card{min-width:0;background:#fff;border:1px solid #f1e2e9;border-radius:18px;padding:15px;box-shadow:0 5px 18px #69364d08;transition:transform .2s,box-shadow .2s}
+.discover-card:hover{transform:translateY(-2px);box-shadow:0 9px 22px #69364d12}
+.discover-card-top{display:flex;align-items:center;gap:11px;min-width:0}
+.discover-avatar{width:59px;height:59px;border-radius:16px;object-fit:cover;background:#fff0f6;flex-shrink:0}
+.discover-user{min-width:0;flex:1}
+.discover-user strong{display:block;color:#382b34;font-size:14px;overflow-wrap:anywhere;margin-bottom:5px}
+.discover-user small{display:block;color:#a18d98;font-size:11px}
+.discover-bio{font-size:12px;line-height:1.55;color:#887783;margin:13px 0 10px;min-height:36px;overflow-wrap:anywhere}
+.discover-city{font-size:11px;color:#a17c91;margin:8px 0}
+.discover-tags{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
+.discover-tags .tag{margin:0;padding:5px 8px;font-size:10px}
+.discover-actions{display:flex;flex-direction:column;gap:7px;margin-top:12px}
+.discover-actions button{width:100%;margin:0;padding:10px 8px;border-radius:10px;font-size:11px;font-weight:700}
+.discover-view{background:#fff0f6;color:#c3437d;border:1px solid #f6dce9}
+.discover-add{background:linear-gradient(105deg,#e94b91,#c3437d);color:white}
+.discover-add:disabled{background:#f2e9ee;color:#9c8994}
+.discover-empty{grid-column:1/-1;text-align:center;padding:30px 15px;background:#fff;border:1px dashed #ecd6e1;border-radius:16px;color:#9a8792;font-size:13px}
+
 @media(max-width:420px){
 .wallet-hero{padding:21px 17px}
 .wallet-balance-number{font-size:37px}
@@ -222,6 +223,11 @@ box-shadow:0 10px 25px #0000000c
 .reward-card.wide .reward-amount{position:absolute;right:12px;top:17px}
 .referral-form{flex-direction:column}
 .referral-form button{width:100%}
+}
+@media(max-width:390px){
+.discover-results{grid-template-columns:1fr}
+.discover-card{padding:14px}
+.discover-title{font-size:23px}
 }
 @media(max-width:480px){main{padding:12px}.chat-area{height:62vh;min-height:380px;padding:12px}.chat-header .avatar{width:48px;height:48px}.profile-summary{padding:22px 15px}.profile-summary .profile-avatar{width:104px;height:104px}.profile-edit-card{padding:16px}}
 </style>
@@ -528,57 +534,109 @@ if(tab==="wallet")await showWallet();
 if(tab==="messages")await showMessages();
 }
 
-/* KEŞFET */
+/* KEŞFET - YENİ TASARIM */
 async function showDiscover(){
 $("content").innerHTML=`
-<h2>Keşfet</h2>
-<div class="notice">Yalnızca tanıdığın ve güvendiğin kişilerle iletişim kur. Rahatsız olduğun kullanıcıları engelle ve bildir.</div>
-<input class="field" id="search" placeholder="İsim veya kullanıcı ara..." oninput="filterProfiles()">
-<div id="results" class="card">Profiller yükleniyor...</div>`;
+<div class="discover-head">
+  <div class="discover-title-row">
+    <h2 class="discover-title">Keşfet</h2>
+    <div class="discover-privacy"><span>♢</span> Burada Yaptığınız her işlem gizlidir.</div>
+  </div>
+  <p class="discover-description">Yeni insanları keşfet, profilleri incele ve yeni arkadaşlıklar kur.</p>
+</div>
+<div class="discover-search">
+  <span class="discover-search-icon">⌕</span>
+  <input class="field" id="search" placeholder="İsim veya kullanıcı ara..." oninput="filterProfiles()">
+</div>
+<div class="discover-count" id="discoverCount">Profiller yükleniyor...</div>
+<div id="results" class="discover-results">
+  <div class="discover-empty">Profiller yükleniyor...</div>
+</div>`;
+
 const {data,error}=await db.from("profiles")
 .select("id,username,display_name,bio,avatar_url,hobbies,created_at,age,city")
-.neq("id",currentUser.id).order("created_at",{ascending:false});
-if(error){$("results").textContent="Profiller yüklenemedi.";return}
+.neq("id",currentUser.id)
+.order("created_at",{ascending:false});
+
+if(error){
+$("results").innerHTML="<div class='discover-empty'>Profiller yüklenemedi. Lütfen tekrar dene.</div>";
+$("discoverCount").textContent="";
+return;
+}
+
 profiles=(data||[]).filter(p=>Number(p.age)>=18);
+
 const r=await db.from("friend_requests")
 .select("id,requester,addressee,status")
 .or(`requester.eq.${currentUser.id},addressee.eq.${currentUser.id}`);
+
 requests=r.data||[];
 filterProfiles();
 }
 
 function filterProfiles(){
-const search=($("search")?.value||"").toLocaleLowerCase("tr");
-const filtered=profiles.filter(p=>(p.display_name||p.username||"").toLocaleLowerCase("tr").includes(search));
+const search=($("search")?.value||"").toLocaleLowerCase("tr").trim();
+const filtered=profiles.filter(p=>{
+const name=(p.display_name||p.username||"").toLocaleLowerCase("tr");
+const city=(p.city||"").toLocaleLowerCase("tr");
+const bio=(p.bio||"").toLocaleLowerCase("tr");
+return name.includes(search)||city.includes(search)||bio.includes(search);
+});
 renderProfiles(filtered);
 }
 
 function relationFor(id){
-return requests.find(r=>(r.requester===currentUser.id&&r.addressee===id)||(r.requester===id&&r.addressee===currentUser.id));
+return requests.find(r=>
+(r.requester===currentUser.id&&r.addressee===id)||
+(r.requester===id&&r.addressee===currentUser.id)
+);
 }
 
 function renderProfiles(list){
 const target=$("results");
 if(!target)return;
-if(!list.length){target.innerHTML="Uygun kullanıcı bulunamadı.";return}
+
+const count=$("discoverCount");
+if(count)count.textContent=`${list.length} profil görüntüleniyor`;
+
+if(!list.length){
+target.innerHTML="<div class='discover-empty'>♡<br><br>Aramana uygun kullanıcı bulunamadı.</div>";
+return;
+}
+
 target.innerHTML=list.map(p=>{
 const r=relationFor(p.id);
 let button="";
-if(r?.status==="accepted")button="<button class='friend-btn' disabled>✓ Arkadaşsınız</button>";
-else if(r?.status==="pending")button="<button class='friend-btn' disabled>İstek bekliyor</button>";
-else button=`<button class="friend-btn" onclick="sendRequest('${safe(p.id)}')">♡ Arkadaş Ekle</button>`;
-return `<div class="card">
-<div class="usercard">
-<img class="avatar" src="${safe(avatar(p.avatar_url))}" alt="">
-<div class="userinfo">
-<strong>${safe(p.display_name||p.username||"Kullanıcı")}</strong>
-<div class="muted">${p.age?safe(p.age)+" yaşında · ":""}${safe(p.bio||"Henüz biyografi yok.")}</div>
-${p.city?`<div class="muted">📍 ${safe(p.city)}</div>`:""}
-</div>
-</div>
-${(p.hobbies||[]).map(h=>`<span class="tag">${safe(h)}</span>`).join("")}
-<button class="secondary" onclick="viewProfile('${safe(p.id)}')">Profili Gör</button>
-${button}
+
+if(r?.status==="accepted"){
+button="<button class='discover-add' disabled>✓ Arkadaşsınız</button>";
+}else if(r?.status==="pending"){
+button="<button class='discover-add' disabled>İstek bekliyor</button>";
+}else{
+button=`<button class="discover-add" onclick="sendRequest('${safe(p.id)}')">♡ Arkadaş Ekle</button>`;
+}
+
+const hobbies=(p.hobbies||[]).slice(0,3);
+
+return `
+<div class="discover-card">
+  <div class="discover-card-top">
+    <img class="discover-avatar" src="${safe(avatar(p.avatar_url))}" alt="Profil fotoğrafı">
+    <div class="discover-user">
+      <strong>${safe(p.display_name||p.username||"Kullanıcı")}</strong>
+      <small>${p.age?safe(p.age)+" yaşında":" "}</small>
+    </div>
+  </div>
+  ${p.city?`<div class="discover-city">📍 ${safe(p.city)}</div>`:""}
+  <div class="discover-bio">${safe(p.bio||"Henüz biyografi eklenmemiş.")}</div>
+  ${hobbies.length?`
+  <div class="discover-tags">
+    ${hobbies.map(h=>`<span class="tag">${safe(h)}</span>`).join("")}
+  </div>`:""}
+  <div class="discover-actions">
+    <button class="discover-view" onclick="viewProfile('${safe(p.id)}')">Profili Gör</button>
+    ${button}
+  </div>
 </div>`;
 }).join("");
 }
