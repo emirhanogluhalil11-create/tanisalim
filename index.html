@@ -18,6 +18,7 @@ button{cursor:pointer;border:0}
 .subtitle{text-align:center;color:#887580;margin:10px 0 25px;font-size:14px}
 .field{width:100%;padding:13px;border:1px solid #f0dce7;border-radius:11px;margin:7px 0 12px;background:#fffafd}
 .primary{width:100%;padding:13px;border-radius:11px;background:linear-gradient(100deg,#e94b91,#f58ab8);color:white;font-weight:bold;margin:7px 0}
+.primary:disabled{opacity:.6;cursor:not-allowed}
 .secondary,.danger{padding:10px 13px;border-radius:10px;margin:3px;font-weight:bold}
 .secondary{background:#fff0f6;color:#c3437d}
 .danger{background:#fff0f0;color:#b33b55}
@@ -84,13 +85,13 @@ main{padding:12px}
 
 <div id="registerBox" class="hidden">
 <h2>Hesap Oluştur</h2>
-<input class="field" id="regName" maxlength="40" placeholder="Görünen adın">
-<input class="field" id="regAge" type="number" min="13" max="99" placeholder="Yaşın">
-<input class="field" id="regEmail" type="email" placeholder="E-posta adresin">
-<input class="field" id="regPassword" type="password" placeholder="Şifre (en az 8 karakter)">
-<label class="muted" for="regGender">Cinsiyetini seç</label>
+<input class="field" id="regName" maxlength="40" placeholder="Görünen adın" required>
+<input class="field" id="regAge" type="number" min="13" max="99" placeholder="Yaşın" required>
+<input class="field" id="regEmail" type="email" placeholder="E-posta adresin" required>
+<input class="field" id="regPassword" type="password" minlength="8" placeholder="Şifre (en az 8 karakter)" required>
+<label class="muted" for="regGender">Cinsiyetini seç (zorunlu)</label>
 <select class="field" id="regGender" required>
-<option value="">Cinsiyet seç</option>
+<option value="">Cinsiyet seçmeden devam edemezsin</option>
 <option value="Kadın">Kadın</option>
 <option value="Erkek">Erkek</option>
 </select>
@@ -160,34 +161,47 @@ const email=$("regEmail").value.trim();
 const password=$("regPassword").value;
 const gender=$("regGender").value;
 
-if(!name||!email||password.length<8||!gender||!$("regAge").value){
+/* CİNSİYET ZORUNLU KONTROLÜ */
+if(!["Kadın","Erkek"].includes(gender)){
+say("Hesap oluşturmak için Kadın veya Erkek seçmelisin.");
+$("regGender").focus();
+return;
+}
+
+if(!name||!email||password.length<8||!$("regAge").value){
 say("Tüm alanları doldur. Şifre en az 8 karakter olmalı.");
 return;
 }
+
 if(!Number.isInteger(age)||age<13||age>99){
 say("Geçerli bir yaş gir (13-99).");
-return;
-}
-if(!["Kadın","Erkek"].includes(gender)){
-say("Geçerli bir cinsiyet seç.");
 return;
 }
 
 $("registerButton").disabled=true;
 say("Hesap oluşturuluyor...");
 
+try{
 const {data,error}=await db.auth.signUp({
 email,password,
 options:{data:{display_name:name,gender:gender,age:age}}
 });
 
-$("registerButton").disabled=false;
+if(error){
+say(error.message);
+return;
+}
 
-if(error){say(error.message);return}
-if(data.session)await startApp(data.session.user);
-else{
+if(data.session){
+await startApp(data.session.user);
+}else{
 showLogin();
 say("Hesap oluşturuldu. E-postanı doğrulayıp giriş yap.");
+}
+}catch(e){
+say("Kayıt sırasında bir hata oluştu: "+e.message);
+}finally{
+$("registerButton").disabled=false;
 }
 }
 
