@@ -109,6 +109,7 @@ let myProfile=null;
 let profiles=[];
 let requests=[];
 let warningTimer=null;
+let warningCheckRunning=false;
 let activeTab="discover";
 
 const $=id=>document.getElementById(id);
@@ -229,11 +230,10 @@ await updateNotificationBadge();
 await openTab("discover",document.querySelector('[data-tab="discover"]'));
 }
 
-/* YÖNETİCİ UYARILARI */
+/* YÖNETİCİ UYARILARI - TEK SEFERLİK */
 
 function showWarningPopup(message){
-const old=$("warningPopup");
-if(old)old.remove();
+if($("warningPopup"))return;
 
 const popup=document.createElement("div");
 popup.id="warningPopup";
@@ -258,27 +258,48 @@ document.body.appendChild(popup);
 }
 
 async function checkAdminWarnings(){
-if(!currentUser)return;
+if(!currentUser||warningCheckRunning||$("warningPopup"))return;
+
+warningCheckRunning=true;
+
+try{
+const userId=currentUser.id;
 
 const {data,error}=await db.from("notifications")
-.select("id,message,created_at")
-.eq("user_id",currentUser.id)
+.select("id,message")
+.eq("user_id",userId)
 .eq("is_read",false)
-.ilike("message","%Yönetici tarafından uyarıldınız%")
+.eq("type","admin_warning")
 .order("created_at",{ascending:true})
-.limit(10);
+.limit(1);
 
-if(error)return;
+if(error){
+console.error("Uyarılar alınamadı:",error);
+return;
+}
 
-for(const warning of (data||[])){
-showWarningPopup(warning.message);
+if(!data||data.length===0)return;
 
-await db.from("notifications")
+const warning=data[0];
+
+const {error:updateError}=await db.from("notifications")
 .update({is_read:true})
 .eq("id",warning.id)
-.eq("user_id",currentUser.id);
+.eq("user_id",userId)
+.eq("is_read",false);
 
+if(updateError){
+console.error("Uyarı okundu olarak işaretlenemedi:",updateError);
+return;
+}
+
+if(currentUser&&currentUser.id===userId){
+showWarningPopup(warning.message);
 await updateNotificationBadge();
+}
+
+}finally{
+warningCheckRunning=false;
 }
 }
 
@@ -647,6 +668,8 @@ $("content").innerHTML=html;
 
 async function logout(){
 if(warningTimer)clearInterval(warningTimer);
+warningTimer=null;
+warningCheckRunning=false;
 
 await db.auth.signOut();
 currentUser=null;
