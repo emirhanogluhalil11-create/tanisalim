@@ -25,12 +25,13 @@ button{cursor:pointer;border:0}
 .vip-boost-tag{display:inline-block;font-size:10px;font-weight:800;color:#8a5a00;background:#fff0c2;border:1px solid #e7c26b;border-radius:999px;padding:2px 7px;margin-bottom:6px}
 
 /* ÖZEL HEDİYE KARTI */
-.gift-bubble-card{min-width:205px;max-width:270px;border-radius:16px;padding:12px 14px;background:linear-gradient(145deg,#221b0f,#120f09);border:1.5px solid #e5b852;color:#ffe7a6;box-shadow:0 6px 18px rgba(180,125,20,.22)}
+.gift-bubble-card{min-width:215px;max-width:285px;border-radius:16px;padding:12px 14px;background:linear-gradient(145deg,#221b0f,#120f09);border:1.5px solid #e5b852;color:#ffe7a6;box-shadow:0 6px 18px rgba(180,125,20,.22);animation:giftPop .25s ease-out}
+@keyframes giftPop{from{transform:scale(.94);opacity:.6}to{transform:scale(1);opacity:1}}
 .gift-bubble-top{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:#d6ad52;font-weight:800;margin-bottom:6px}
 .gift-bubble-main{display:flex;align-items:center;gap:10px}
 .gift-bubble-emoji{font-size:30px;line-height:1}
 .gift-bubble-title{font-size:14px;font-weight:900;color:#fff1c2}
-.gift-bubble-sub{font-size:11px;color:#cbb88a;margin-top:2px}
+.gift-bubble-sub{font-size:11px;color:#cbb88a;margin-top:3px;line-height:1.35}
 
 /* PROFİLİME BAKANLAR & ENGELLENENLER */
 .viewers-list,.blocked-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
@@ -127,6 +128,8 @@ nav button.active{color:#df4386;font-weight:bold}
 .chat-search-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#667781;font-size:15px;pointer-events:none}
 .chat-section-label{font-size:12px;font-weight:700;color:#54656f;margin:4px 2px 10px;letter-spacing:.2px}
 .chat-matches-strip{display:flex;gap:14px;overflow-x:auto;padding:2px 2px 14px;scrollbar-width:thin}
+.chat-matches-strip::-webkit-scrollbar{height:4px}
+.chat-matches-strip::-webkit-scrollbar-thumb{background:#d9e0e5;border-radius:999px}
 .chat-match-item{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:64px;cursor:pointer;text-align:center}
 .chat-match-avatar-wrap{position:relative;width:56px;height:56px}
 .chat-match-avatar{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #00a884;background:#f0f2f5;display:block}
@@ -1630,8 +1633,9 @@ return;
 
 const threads=rows.map(row=>{
 const lastContent=row.last_content;
+const giftInfo=isChatGift(lastContent)?parseChatGift(lastContent):null;
 const previewText=lastContent
-?(isChatImage(lastContent)?"📷 Fotoğraf":isChatAudio(lastContent)?"🎙 Sesli mesaj":isChatGift(lastContent)?`🎁 Hediye: ${parseChatGift(lastContent)?.name||"Hediye"}`:lastContent)
+?(isChatImage(lastContent)?"📷 Fotoğraf":isChatAudio(lastContent)?"🎙 Sesli mesaj":giftInfo?`🎁 ${giftInfo.emoji||""} ${giftInfo.name||"Hediye"} gönderdi`:lastContent)
 :"Henüz mesaj yok";
 const preview=lastContent?(row.last_sender_id===currentUser.id?"Sen: ":"")+previewText:"Henüz mesaj yok";
 const baseName=row.display_name||"Arkadaş";
@@ -2094,6 +2098,10 @@ const peerImg=mine?"":`<img class="msg-avatar" src="${peerAvatar}" alt="">`;
 
 if(isChatGift(m.content)){
 const g=parseChatGift(m.content)||{emoji:"🎁",name:"Hediye",price:0};
+const peerLabel=safe(activeChatFriendProfile?.display_name||"Arkadaşın");
+const giftNote=mine
+?`Sen ${peerLabel}'e ${safe(g.emoji)} ${safe(g.name)} gönderdin`
+:`${peerLabel} sana ${safe(g.emoji)} ${safe(g.name)} gönderdi`;
 return `<div class="msg-row ${mine?"mine":"theirs"}">${peerImg}<div class="bubble gift-wrap">
 <div class="gift-bubble-card">
   <div class="gift-bubble-top">✦ ÖZEL HEDİYE KARTI</div>
@@ -2101,7 +2109,7 @@ return `<div class="msg-row ${mine?"mine":"theirs"}">${peerImg}<div class="bubbl
     <span class="gift-bubble-emoji">${safe(g.emoji)}</span>
     <div>
       <div class="gift-bubble-title">${safe(g.name)}</div>
-      <div class="gift-bubble-sub">${safe(g.price)} Jeton</div>
+      <div class="gift-bubble-sub">${giftNote} · ${safe(g.price)} Jeton</div>
     </div>
   </div>
   <div class="bubble-time" style="color:#d6ad52">${time}${status}</div>
