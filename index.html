@@ -12,15 +12,32 @@ button,input,textarea,select{font:inherit}
 button{cursor:pointer;border:0}
 .hidden{display:none!important}
 
-/* VIP ROZET & PAKETLER */
+/* VIP ROZET, AYRIÇALIK & GÖRÜNÜRLÜK */
 .vip-badge{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:800;background:linear-gradient(135deg,#ffe29a,#d4961d);color:#231807;vertical-align:middle;margin-left:5px;box-shadow:0 1px 6px rgba(212,150,29,.35)}
 .vip-banner{padding:14px 16px;border-radius:16px;border:1px solid #d4a64a77;background:linear-gradient(145deg,#1d1911,#0c0b09);color:#ffe29a;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
 .vip-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:14px}
 .vip-pkg{border:1px solid #d7c49b;border-radius:17px;padding:15px 13px;background:linear-gradient(145deg,#fffdf7,#f6f0e3);color:#332a1d}
 .vip-pkg h4{margin:0 0 5px;font-size:14px}
-.vip-pkg p{margin:0 0 10px;font-size:11.5px;color:#7a6a50}
+.vip-pkg p{margin:0 0 10px;font-size:11.5px;color:#7a6a50;line-height:1.45}
 .vip-pkg .price{font-size:18px;font-weight:900;color:#a47727;margin-bottom:10px}
 .vip-pkg button{width:100%;padding:10px;border-radius:10px;background:linear-gradient(105deg,#252018,#090909);color:#f5d98c;font-weight:800;font-size:12px;border:1px solid #b88b3d66}
+.discover-card.is-vip{border:1.5px solid #e0ad3b;background:linear-gradient(160deg,#fffdf6 0%,#ffffff 52%,#fff7e2 100%);box-shadow:0 8px 24px rgba(212,150,29,.16)}
+.vip-boost-tag{display:inline-block;font-size:10px;font-weight:800;color:#8a5a00;background:#fff0c2;border:1px solid #e7c26b;border-radius:999px;padding:2px 7px;margin-bottom:6px}
+
+/* ÖZEL HEDİYE KARTI */
+.gift-bubble-card{min-width:205px;max-width:270px;border-radius:16px;padding:12px 14px;background:linear-gradient(145deg,#221b0f,#120f09);border:1.5px solid #e5b852;color:#ffe7a6;box-shadow:0 6px 18px rgba(180,125,20,.22)}
+.gift-bubble-top{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:#d6ad52;font-weight:800;margin-bottom:6px}
+.gift-bubble-main{display:flex;align-items:center;gap:10px}
+.gift-bubble-emoji{font-size:30px;line-height:1}
+.gift-bubble-title{font-size:14px;font-weight:900;color:#fff1c2}
+.gift-bubble-sub{font-size:11px;color:#cbb88a;margin-top:2px}
+
+/* PROFİLİME BAKANLAR & ENGELLENENLER */
+.viewers-list,.blocked-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.viewer-row,.blocked-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:#fff7fb;border:1px solid #f2dce8}
+.viewer-row .avatar,.blocked-row .avatar{width:44px;height:44px}
+.avatar-blur{filter:blur(7px);transform:scale(1.06)}
+.unlock-btn{padding:8px 11px;border-radius:10px;background:linear-gradient(105deg,#252018,#090909);color:#f5d98c;font-size:11px;font-weight:800;border:1px solid #b88b3d66;white-space:nowrap}
 
 /* KEŞFET FİLTRE & MODERASYON */
 .filter-bar{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 14px}
@@ -80,13 +97,11 @@ header{position:sticky;top:0;background:white;padding:15px;display:flex;justify-
 header strong{color:#df4386;font-size:20px}
 main{padding:18px}
 .card{background:white;border:1px solid #f3e3eb;border-radius:17px;padding:16px;margin-bottom:13px}
-.usercard{display:flex;gap:12px;align-items:center}
 .avatar{width:62px;height:62px;border-radius:50%;object-fit:cover;background:#f8dce9;flex-shrink:0}
 .userinfo{flex:1;min-width:0}
 .userinfo strong{display:block;margin-bottom:5px}
 .muted{color:#917f89;font-size:13px;line-height:1.5}
 .tag{display:inline-block;background:#fff0f6;color:#c3437d;border-radius:20px;padding:5px 9px;font-size:12px;margin:4px}
-.friend-btn{width:100%;padding:11px;background:#e94b91;color:white;border-radius:10px;margin-top:10px}
 .notice{background:#fff0f6;padding:12px;border-radius:12px;color:#9b4770;font-size:13px;margin-bottom:15px}
 .empty{text-align:center;padding:22px;color:#917f89}
 nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #f0dfe8;display:flex;justify-content:center;z-index:5}
@@ -112,8 +127,6 @@ nav button.active{color:#df4386;font-weight:bold}
 .chat-search-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#667781;font-size:15px;pointer-events:none}
 .chat-section-label{font-size:12px;font-weight:700;color:#54656f;margin:4px 2px 10px;letter-spacing:.2px}
 .chat-matches-strip{display:flex;gap:14px;overflow-x:auto;padding:2px 2px 14px;scrollbar-width:thin}
-.chat-matches-strip::-webkit-scrollbar{height:4px}
-.chat-matches-strip::-webkit-scrollbar-thumb{background:#d9e0e5;border-radius:999px}
 .chat-match-item{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:64px;cursor:pointer;text-align:center}
 .chat-match-avatar-wrap{position:relative;width:56px;height:56px}
 .chat-match-avatar{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #00a884;background:#f0f2f5;display:block}
@@ -159,6 +172,7 @@ nav button.active{color:#df4386;font-weight:bold}
 .bubble{width:fit-content;max-width:76%;padding:9px 13px;border-radius:14px;overflow-wrap:anywhere;white-space:pre-wrap;font-size:13.5px;line-height:1.45;box-shadow:0 1px 2px rgba(11,20,26,.12)}
 .bubble.mine{background:#d9fdd3;color:#111b21;border-bottom-right-radius:4px}
 .bubble.theirs{background:#ffffff;color:#111b21;border-bottom-left-radius:4px}
+.bubble.gift-wrap{background:transparent;box-shadow:none;padding:0}
 .bubble-time{font-size:10.5px;color:#667781;margin-top:4px;text-align:right;display:flex;justify-content:flex-end;align-items:center;gap:4px}
 .message-status{font-size:10.5px;font-weight:700;color:#667781}
 .message-status.read{color:#53bdeb}
@@ -492,6 +506,7 @@ let chatImageUploading=false;
 let chatThreadsCache=[];
 let vipMap={};
 let blockedUserIds=new Set();
+const profileCache=new Map();
 
 /* SESLİ MESAJ DURUMU */
 let audioRecorder=null;
@@ -504,6 +519,14 @@ let audioDiscardRequested=false;
 
 const CHAT_IMAGE_MARKER="[[TANISALIM_IMAGE]]";
 const CHAT_AUDIO_MARKER="[[TANISALIM_AUDIO]]";
+const CHAT_GIFT_MARKER="[[TANISALIM_GIFT]]";
+
+const GIFT_CATALOG={
+  rose:{code:"rose",name:"Gül",emoji:"🌹",price:5},
+  heart:{code:"heart",name:"Kalp",emoji:"❤️",price:10},
+  star:{code:"star",name:"Yıldız",emoji:"⭐",price:20},
+  diamond:{code:"diamond",name:"Elmas",emoji:"💎",price:50}
+};
 
 const $=id=>document.getElementById(id);
 const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -511,7 +534,7 @@ const avatar=url=>url||"https://placehold.co/120x120/f8dce9/c3437d?text=♥";
 
 function say(t){if($("message"))$("message").textContent=t}
 
-/* VIP YARDIMCILARI */
+/* VIP & GÖRÜNÜRLÜK YARDIMCILARI */
 function isVipActive(expiresAt){
 return Boolean(expiresAt&&new Date(expiresAt).getTime()>Date.now());
 }
@@ -649,11 +672,12 @@ say("Profil yüklenemedi. Tekrar giriş yapmayı dene.");
 return;
 }
 myProfile=data;
+profileCache.set(user.id,data);
 
 const metadataAge=Number(user.user_metadata?.age);
 if(!myProfile.age&&Number.isInteger(metadataAge)&&metadataAge>=18&&metadataAge<=99){
 const {data:updated}=await db.from("profiles").update({age:metadataAge}).eq("id",user.id).select().maybeSingle();
-if(updated)myProfile=updated;
+if(updated){myProfile=updated;profileCache.set(user.id,updated)}
 }
 
 if(!Number.isInteger(Number(myProfile.age))||Number(myProfile.age)<18){
@@ -768,12 +792,12 @@ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"))
 if(button)button.classList.add("active");
 if(tab==="discover")await showDiscover();
 if(tab==="friends")await showFriends();
-if(tab==="profile")showProfile();
+if(tab==="profile")await showProfile();
 if(tab==="wallet")await showWallet();
 if(tab==="messages")await showMessages();
 }
 
-/* KEŞFET */
+/* KEŞFET (VIP ÜST SIRADA) */
 async function showDiscover(){
 $("content").innerHTML=`
 <div class="discover-head">
@@ -802,10 +826,15 @@ $("content").innerHTML=`
   <div class="discover-empty">Profiller yükleniyor...</div>
 </div>`;
 
-const {data,error}=await db.from("profiles")
+const [{data,error},r]=await Promise.all([
+db.from("profiles")
 .select("id,username,display_name,bio,avatar_url,hobbies,created_at,age,city,gender")
 .neq("id",currentUser.id)
-.order("created_at",{ascending:false});
+.order("created_at",{ascending:false}),
+db.from("friend_requests")
+.select("id,requester,addressee,status")
+.or(`requester.eq.${currentUser.id},addressee.eq.${currentUser.id}`)
+]);
 
 if(error){
 $("results").innerHTML="<div class='discover-empty'>Profiller yüklenemedi. Lütfen tekrar dene.</div>";
@@ -813,13 +842,16 @@ $("discoverCount").textContent="";
 return;
 }
 
-await loadBlockedIds();
 profiles=(data||[]).filter(p=>Number(p.age)>=18&&!blockedUserIds.has(p.id));
+profiles.forEach(p=>profileCache.set(p.id,p));
 await loadVipMap(profiles.map(p=>p.id));
 
-const r=await db.from("friend_requests")
-.select("id,requester,addressee,status")
-.or(`requester.eq.${currentUser.id},addressee.eq.${currentUser.id}`);
+profiles.sort((a,b)=>{
+const va=isVipActive(vipMap[a.id])?1:0;
+const vb=isVipActive(vipMap[b.id])?1:0;
+if(va!==vb)return vb-va;
+return new Date(b.created_at||0)-new Date(a.created_at||0);
+});
 
 requests=r.data||[];
 filterProfiles();
@@ -859,7 +891,7 @@ const target=$("results");
 if(!target)return;
 
 const count=$("discoverCount");
-if(count)count.textContent=`${list.length} profil görüntüleniyor`;
+if(count)count.textContent=`${list.length} profil görüntüleniyor (VIP üst sırada)`;
 
 if(!list.length){
 target.innerHTML="<div class='discover-empty'>♡<br><br>Aramana uygun kullanıcı bulunamadı.</div>";
@@ -868,6 +900,7 @@ return;
 
 target.innerHTML=list.map(p=>{
 const r=relationFor(p.id);
+const vip=isVipActive(vipMap[p.id]);
 let button="";
 
 if(r?.status==="accepted"){
@@ -881,9 +914,10 @@ button=`<button class="discover-add" onclick="sendRequest('${safe(p.id)}')">♡ 
 const hobbies=(p.hobbies||[]).slice(0,3);
 
 return `
-<div class="discover-card">
+<div class="discover-card ${vip?"is-vip":""}">
+  ${vip?`<div class="vip-boost-tag">✦ ÖNE ÇIKAN VIP</div>`:""}
   <div class="discover-card-top">
-    <img class="discover-avatar" src="${safe(avatar(p.avatar_url))}" alt="Profil fotoğrafı">
+    <img class="discover-avatar" src="${safe(avatar(p.avatar_url))}" alt="Profil fotoğrafı" loading="lazy">
     <div class="discover-user">
       <strong>${safe(p.display_name||p.username||"Kullanıcı")}${vipBadge(p.id)}</strong>
       <small>${p.age?safe(p.age)+" yaşında":" "}</small>
@@ -916,6 +950,7 @@ async function viewProfile(id){
 const {data,error}=await db.from("profiles")
 .select("id,username,display_name,bio,avatar_url,hobbies,age,city").eq("id",id).maybeSingle();
 if(error||!data||Number(data.age)<18){$("content").innerHTML="Profil açılamadı.";return}
+profileCache.set(id,data);
 await loadVipMap([id]);
 if(currentUser&&id!==currentUser.id){
 db.from("profile_views").insert({viewer_id:currentUser.id,profile_id:id,unlocked:false}).then(()=>{});
@@ -947,6 +982,14 @@ alert("Kullanıcı engellendi.");
 await showDiscover();
 }
 
+async function unblockUserAction(targetId){
+const {error}=await db.from("user_blocks")
+.delete().eq("blocker_id",currentUser.id).eq("blocked_id",targetId);
+if(error){alert("Engel kaldırılamadı.");return}
+blockedUserIds.delete(targetId);
+await showProfile();
+}
+
 async function reportUserAction(targetId){
 const reason=prompt("Şikayet sebebini yaz (ör. spam, hakaret, sahte profil):");
 if(!reason||!reason.trim())return;
@@ -959,12 +1002,24 @@ if(error){alert("Şikayet gönderilemedi.");return}
 alert("Şikayetiniz alındı.");
 }
 
-/* ARKADAŞLAR */
+/* HIZLI PROFİL GETİRİCİ (CACHE) */
 async function getProfile(id){
+if(profileCache.has(id))return profileCache.get(id);
 const {data}=await db.from("profiles").select("id,display_name,avatar_url,age,gender,hobbies").eq("id",id).maybeSingle();
+if(data)profileCache.set(id,data);
 return data;
 }
 
+async function getProfilesBatch(ids){
+const missing=ids.filter(id=>id&&!profileCache.has(id));
+if(missing.length){
+const {data}=await db.from("profiles").select("id,display_name,avatar_url,age,gender,hobbies").in("id",missing);
+(data||[]).forEach(p=>profileCache.set(p.id,p));
+}
+return ids.map(id=>profileCache.get(id)).filter(Boolean);
+}
+
+/* ARKADAŞLAR */
 async function showFriends(){
 friendsView="all";
 $("content").innerHTML=`
@@ -1019,11 +1074,9 @@ const ids=[...new Set([
 ])];
 
 await loadVipMap(ids);
+const batch=await getProfilesBatch(ids);
 const profileMap={};
-await Promise.all(ids.map(async id=>{
-const p=await getProfile(id);
-if(p)profileMap[id]=p;
-}));
+batch.forEach(p=>{profileMap[p.id]=p});
 
 friendsData=[
 ...accepted.map(r=>{
@@ -1102,7 +1155,7 @@ const status=item.view==="all"
 :'<span class="friend-status">Yanıt bekleniyor</span>';
 
 return `<div class="friend-row">
-<img class="avatar" src="${safe(avatar(p.avatar_url))}" alt="Profil fotoğrafı">
+<img class="avatar" src="${safe(avatar(p.avatar_url))}" alt="Profil fotoğrafı" loading="lazy">
 <div class="friend-row-info">
 <strong>${safe(name)}${vipBadge(item.friendId)}</strong>
 <small>${age}</small>
@@ -1125,9 +1178,59 @@ if(error){alert("İstek reddedilemedi.");return}
 await showFriends();
 }
 
-/* PROFİLİM */
-function showProfile(){
+/* PROFİLİM, PROFİLİME BAKANLAR & ENGELLENENLER */
+async function showProfile(){
 const p=myProfile;
+await loadBlockedIds();
+const blockedIds=[...blockedUserIds];
+
+const [blockedProfiles,viewsRes]=await Promise.all([
+getProfilesBatch(blockedIds),
+db.from("profile_views")
+.select("id,viewer_id,viewed_at,unlocked")
+.eq("profile_id",currentUser.id)
+.order("viewed_at",{ascending:false})
+.limit(25)
+]);
+
+const viewRows=viewsRes.data||[];
+const viewerIds=[...new Set(viewRows.map(v=>v.viewer_id))];
+const viewerProfiles=await getProfilesBatch(viewerIds);
+const viewerMap={};
+viewerProfiles.forEach(vp=>{viewerMap[vp.id]=vp});
+
+const viewersHtml=viewRows.length?`
+<div class="viewers-list">
+  ${viewRows.map(v=>{
+    const vp=viewerMap[v.viewer_id];
+    const unlocked=Boolean(v.unlocked);
+    const label=unlocked?(vp?.display_name||"Kullanıcı"):"Gizli Ziyaretçi";
+    const timeStr=new Date(v.viewed_at).toLocaleString("tr-TR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+    return `<div class="viewer-row">
+      <img class="avatar ${unlocked?"":"avatar-blur"}" src="${safe(avatar(vp?.avatar_url))}" alt="">
+      <div class="userinfo">
+        <strong>${safe(label)}</strong>
+        <span class="muted">${safe(timeStr)}</span>
+      </div>
+      ${unlocked
+        ?`<button class="secondary" onclick="viewProfile('${safe(v.viewer_id)}')">Gör</button>`
+        :`<button class="unlock-btn" onclick="unlockProfileViewAction(${Number(v.id)})">20 🪙 Aç</button>`}
+    </div>`;
+  }).join("")}
+</div>`:`<div class="muted">Henüz profiline bakan yok.</div>`;
+
+const blockedHtml=blockedIds.length?`
+<div class="blocked-list">
+  ${blockedIds.map((id,idx)=>{
+    const bp=blockedProfiles[idx];
+    return `<div class="blocked-row">
+      <img class="avatar" src="${safe(avatar(bp?.avatar_url))}" alt="">
+      <div class="userinfo"><strong>${safe(bp?.display_name||"Kullanıcı")}</strong><span class="muted">${safe(id.slice(0,8))}</span></div>
+      <button class="secondary" onclick="unblockUserAction('${safe(id)}')">Engeli Kaldır</button>
+    </div>`;
+  }).join("")}
+</div>`:`<div class="muted">Engellediğin kullanıcı yok.</div>`;
+
 $("content").innerHTML=`
 <h2>Profilim</h2>
 <div class="card profile-summary">
@@ -1138,6 +1241,15 @@ $("content").innerHTML=`
 <div class="profile-row"><div class="profile-icon">📍</div><div><span class="profile-label">Yaşadığı şehir</span><span class="profile-value">${safe(p.city||"Belirtilmemiş")}</span></div></div>
 </div>
 <div class="profile-bio"><div class="profile-bio-title">Hakkımda</div><div class="profile-bio-text">${safe(p.bio||"Henüz biyografi eklenmemiş.")}</div></div>
+</div>
+<div class="card">
+<h3>👁 Profilime Bakanlar (${viewRows.length})</h3>
+<div class="muted">Ziyaretçileri görmek için 20 jetonla kilidi aç.</div>
+${viewersHtml}
+</div>
+<div class="card">
+<h3>Engellenenler (${blockedIds.length})</h3>
+${blockedHtml}
 </div>
 <div class="card profile-edit-card">
 <h3>Profili düzenle</h3>
@@ -1151,6 +1263,17 @@ $("content").innerHTML=`
 <div id="profileMessage" class="muted"></div>
 </div>
 <button class="secondary" onclick="logout()">Çıkış Yap</button>`;
+}
+
+async function unlockProfileViewAction(viewId){
+if(!confirm("Bu ziyaretçiyi görmek için 20 jeton harcamak istiyor musun?"))return;
+const {error}=await db.rpc("unlock_profile_view",{p_view_id:viewId,p_cost:20});
+if(error){
+alert(error.message||"Kilit açılamadı. Jeton bakiyeni kontrol et.");
+return;
+}
+alert("Ziyaretçi kilidi açıldı!");
+await showProfile();
 }
 
 async function saveProfile(){
@@ -1181,8 +1304,9 @@ avatar_url:avatarUrl
 
 if(error){msg.textContent="Profil kaydedilemedi. Lütfen tekrar dene.";return}
 myProfile=data;
+profileCache.set(currentUser.id,data);
 $("headerName").textContent=name;
-showProfile();
+await showProfile();
 }
 
 /* JETON MERKEZİ & VIP */
@@ -1201,7 +1325,7 @@ $("content").innerHTML=`
 <div class="wallet-hero-bottom"><span>Hesabına özel jeton bakiyesi</span><strong>✦ TANIŞALIM</strong></div>
 </div>
 
-<div class="wallet-section-title"><h3>VIP Üyelik</h3><span>Jetonla Aktif Et</span></div>
+<div class="wallet-section-title"><h3>VIP Üyelik &amp; Ayrıcalıklar</h3><span>Jetonla Aktif Et</span></div>
 <div class="vip-banner">
   <div><strong>✦ VIP Durumu:</strong> ${vipActive?"Aktif":"Aktif değil"}</div>
   <div style="font-size:12px">${vipActive?formatVipRemaining(myExp):"Rozetini aç"}</div>
@@ -1209,13 +1333,13 @@ $("content").innerHTML=`
 <div class="vip-grid">
   <div class="vip-pkg">
     <h4>7 Günlük VIP</h4>
-    <p>Tüm ekranlarda ✦ VIP rozeti.</p>
+    <p>Keşfet'te üst sıra, altın çerçeve ve ✦ VIP rozeti.</p>
     <div class="price">100 Jeton</div>
     <button onclick="buyVip(7,100)">Satın Al</button>
   </div>
   <div class="vip-pkg">
     <h4>30 Günlük VIP</h4>
-    <p>1 ay boyunca ✦ VIP rozeti.</p>
+    <p>1 ay boyunca öncelikli görünürlük ve ✦ VIP rozeti.</p>
     <div class="price">300 Jeton</div>
     <button onclick="buyVip(30,300)">Satın Al</button>
   </div>
@@ -1391,7 +1515,7 @@ message.textContent="Bu davet kodu daha önce kullanılmış veya geçersiz.";
 }
 }
 
-/* MESAJLAŞMA */
+/* MESAJLAŞMA (TEK RPC HIZLANDIRMA) */
 function stopChatPolling(){
 cancelVoiceRecording(true);
 if(chatTimer)clearInterval(chatTimer);
@@ -1412,11 +1536,11 @@ return;
 target.innerHTML=list.map(t=>`
 <div class="chat-item" onclick="openExistingChat('${safe(t.cid)}','${safe(t.friendId)}')">
  <div class="avatar-wrap">
-  <img class="avatar" src="${safe(avatar(t.profile?.avatar_url))}" alt="">
+  <img class="avatar" src="${safe(avatar(t.avatar_url))}" alt="" loading="lazy">
   <span class="chat-online-dot"></span>
  </div>
  <div class="userinfo">
-  <strong>${safe(t.name)}${vipBadge(t.friendId)}</strong>
+  <strong>${safe(t.name)}${t.isVip?'<span class="vip-badge">✦ VIP</span>':""}</strong>
   <span class="chat-preview">${safe(t.preview)}</span>
  </div>
  <div class="chat-meta">
@@ -1469,22 +1593,23 @@ $("content").innerHTML=`
  </div>
 </div>`;
 
-const {data:acceptedFriends}=await db.from("friend_requests")
+const [friendsRes,threadsRes]=await Promise.all([
+db.from("friend_requests")
 .select("requester,addressee").eq("status","accepted")
-.or(`requester.eq.${currentUser.id},addressee.eq.${currentUser.id}`).limit(15);
+.or(`requester.eq.${currentUser.id},addressee.eq.${currentUser.id}`).limit(15),
+db.rpc("get_my_chat_threads")
+]);
 
-const friendIds=[...new Set((acceptedFriends||[]).map(r=>r.requester===currentUser.id?r.addressee:r.requester))];
-await loadVipMap(friendIds);
-const matchProfiles=await Promise.all(friendIds.map(id=>getProfile(id)));
-const validMatches=matchProfiles.filter(Boolean);
+const friendIds=[...new Set((friendsRes.data||[]).map(r=>r.requester===currentUser.id?r.addressee:r.requester))];
+const matchProfiles=await getProfilesBatch(friendIds);
 const strip=$("newMatchesStrip");
 if(strip){
-strip.innerHTML=validMatches.length?validMatches.map(mp=>{
+strip.innerHTML=matchProfiles.length?matchProfiles.map(mp=>{
 const label=mp.display_name||"Arkadaş";
 const shortLabel=mp.age?`${label}, ${mp.age}`:label;
 return `<div class="chat-match-item" onclick="openChatWith('${safe(mp.id)}')">
  <div class="chat-match-avatar-wrap">
-  <img class="chat-match-avatar" src="${safe(avatar(mp.avatar_url))}" alt="">
+  <img class="chat-match-avatar" src="${safe(avatar(mp.avatar_url))}" alt="" loading="lazy">
   <span class="chat-match-dot"></span>
  </div>
  <span class="chat-match-name">${safe(shortLabel)}</span>
@@ -1492,66 +1617,40 @@ return `<div class="chat-match-item" onclick="openChatWith('${safe(mp.id)}')">
 }).join(""):`<div class="muted" style="font-size:12px">Henüz yeni eşleşme yok.</div>`;
 }
 
-const {data:members,error}=await db.from("conversation_members")
-.select("conversation_id").eq("user_id",currentUser.id);
-
-if(error){
+if(threadsRes.error){
 $("chatList").innerHTML="<div class='card empty'>Konuşmalar yüklenemedi. Lütfen tekrar dene.</div>";
 return;
 }
 
-if(!members?.length){
+const rows=threadsRes.data||[];
+if(!rows.length){
 $("chatList").innerHTML="<div class='friends-empty'><div class='friends-empty-icon'>✉</div><strong>Henüz mesajın yok</strong>Arkadaşlar bölümünden bir arkadaşına mesaj gönderebilirsin.</div>";
 return;
 }
 
-const threads=[];
-
-for(const item of members){
-const cid=item.conversation_id;
-
-const {data:otherMembers,error:memberError}=await db.from("conversation_members")
-.select("user_id").eq("conversation_id",cid).neq("user_id",currentUser.id);
-
-if(memberError||!otherMembers?.length)continue;
-
-const friendId=otherMembers[0].user_id;
-const p=await getProfile(friendId);
-
-const {data:messages}=await db.from("messages")
-.select("content,created_at,sender_id")
-.eq("conversation_id",cid)
-.order("created_at",{ascending:false}).limit(1);
-
-const last=messages?.[0];
-
-const {count:unreadCount,error:unreadError}=await db.from("messages")
-.select("id",{count:"exact",head:true})
-.eq("conversation_id",cid)
-.neq("sender_id",currentUser.id)
-.is("read_at",null);
-
-const hasUnread=!unreadError&&(unreadCount||0)>0;
-
-const date=last?.created_at
-?new Date(last.created_at).toLocaleDateString("tr-TR",{day:"2-digit",month:"2-digit"})
-:"";
-
-const preview=last
-?(last.sender_id===currentUser.id?"Sen: ":"")+(isChatImage(last.content)?"📷 Fotoğraf":isChatAudio(last.content)?"🎙 Sesli mesaj":last.content)
+const threads=rows.map(row=>{
+const lastContent=row.last_content;
+const previewText=lastContent
+?(isChatImage(lastContent)?"📷 Fotoğraf":isChatAudio(lastContent)?"🎙 Sesli mesaj":isChatGift(lastContent)?`🎁 Hediye: ${parseChatGift(lastContent)?.name||"Hediye"}`:lastContent)
 :"Henüz mesaj yok";
-
-const baseName=p?.display_name||"Arkadaş";
-const displayLabel=p?.age?`${baseName}, ${p.age}`:baseName;
-
-threads.push({cid,friendId,profile:p,name:displayLabel,preview,date,hasUnread,unreadCount:unreadCount||0});
-}
+const preview=lastContent?(row.last_sender_id===currentUser.id?"Sen: ":"")+previewText:"Henüz mesaj yok";
+const baseName=row.display_name||"Arkadaş";
+const displayLabel=row.age?`${baseName}, ${row.age}`:baseName;
+const unreadCount=Number(row.unread_count||0);
+return {
+cid:row.conversation_id,
+friendId:row.friend_id,
+avatar_url:row.avatar_url,
+name:displayLabel,
+preview,
+date:row.last_created_at?new Date(row.last_created_at).toLocaleDateString("tr-TR",{day:"2-digit",month:"2-digit"}):"",
+hasUnread:unreadCount>0,
+unreadCount,
+isVip:Boolean(row.is_vip)
+};
+});
 
 chatThreadsCache=threads;
-if(!threads.length){
-$("chatList").innerHTML="<div class='friends-empty'><strong>Henüz konuşman yok</strong>Arkadaşlar bölümünden mesaj başlatabilirsin.</div>";
-return;
-}
 renderChatThreadItems(threads);
 }
 
@@ -1633,7 +1732,16 @@ $("content").innerHTML=`
 </div>`;
 
 await loadChatMessages();
-chatTimer=setInterval(loadChatMessages,3000);
+chatTimer=setInterval(loadChatMessages,3500);
+}
+
+/* HEDİYE KARTI YARDIMCILARI */
+function isChatGift(content){
+return typeof content==="string"&&content.startsWith(CHAT_GIFT_MARKER);
+}
+function parseChatGift(content){
+if(!isChatGift(content))return null;
+try{return JSON.parse(content.slice(CHAT_GIFT_MARKER.length))}catch(e){return null}
 }
 
 /* SESLİ MESAJ YARDIMCILARI */
@@ -1928,25 +2036,27 @@ if(attachButton)attachButton.disabled=false;
 }
 }
 
-/* HEDİYE GÖNDERME */
+/* HEDİYE GÖNDERME + SOHBET KARTI */
 async function openGiftMenu(){
-if(!activeChatFriend||!currentUser)return;
+if(!activeChatFriend||!currentUser||!activeConversationId)return;
 if(myProfile?.gender!=="Erkek"){alert("Hediye gönderme seçeneği yalnızca erkek kullanıcılar içindir.");return}
 const friend=await getProfile(activeChatFriend);
 if(friend?.gender!=="Kadın"){alert("Hediye yalnızca kadın arkadaşlara gönderilebilir.");return}
 const choice=prompt("🎁 HEDİYE SEÇ\n\n1 - 🌹 Gül (5 jeton)\n2 - ❤️ Kalp (10 jeton)\n3 - ⭐ Yıldız (20 jeton)\n4 - 💎 Elmas (50 jeton)\n\nGöndermek istediğin hediyenin numarasını yaz:");
 if(choice===null)return;
-const gifts={"1":{code:"rose",name:"🌹 Gül",price:5},"2":{code:"heart",name:"❤️ Kalp",price:10},"3":{code:"star",name:"⭐ Yıldız",price:20},"4":{code:"diamond",name:"💎 Elmas",price:50}};
-const gift=gifts[choice.trim()];
+const map={"1":"rose","2":"heart","3":"star","4":"diamond"};
+const gift=GIFT_CATALOG[map[choice.trim()]];
 if(!gift){alert("Geçersiz hediye seçimi.");return}
-if(!confirm(gift.name+" hediyesini "+gift.price+" jeton karşılığında göndermek istiyor musun?"))return;
+if(!confirm(`${gift.emoji} ${gift.name} hediyesini ${gift.price} jeton karşılığında göndermek istiyor musun?`))return;
 const {error}=await db.rpc("send_gift_with_tokens",{p_receiver_id:activeChatFriend,p_gift_code:gift.code});
 if(error){
 if(error.message?.includes("Yetersiz jeton"))alert("Bu hediyeyi göndermek için yeterli jetonun yok.");
 else alert("Hediye gönderilemedi.");
 return;
 }
-alert(gift.name+" hediyesi başarıyla gönderildi!");
+const payload=CHAT_GIFT_MARKER+JSON.stringify({code:gift.code,name:gift.name,emoji:gift.emoji,price:gift.price});
+await db.rpc("send_message_with_tokens",{p_conversation_id:activeConversationId,p_content:payload});
+await loadChatMessages();
 await updateNotificationBadge();
 }
 
@@ -1981,6 +2091,23 @@ const mine=m.sender_id===currentUser.id;
 const status=mine?`<span class="message-status ${m.read_at?"read":""}">${m.read_at?"✓✓":"✓"}</span>`:"";
 const time=new Date(m.created_at).toLocaleString("tr-TR",{hour:"2-digit",minute:"2-digit"});
 const peerImg=mine?"":`<img class="msg-avatar" src="${peerAvatar}" alt="">`;
+
+if(isChatGift(m.content)){
+const g=parseChatGift(m.content)||{emoji:"🎁",name:"Hediye",price:0};
+return `<div class="msg-row ${mine?"mine":"theirs"}">${peerImg}<div class="bubble gift-wrap">
+<div class="gift-bubble-card">
+  <div class="gift-bubble-top">✦ ÖZEL HEDİYE KARTI</div>
+  <div class="gift-bubble-main">
+    <span class="gift-bubble-emoji">${safe(g.emoji)}</span>
+    <div>
+      <div class="gift-bubble-title">${safe(g.name)}</div>
+      <div class="gift-bubble-sub">${safe(g.price)} Jeton</div>
+    </div>
+  </div>
+  <div class="bubble-time" style="color:#d6ad52">${time}${status}</div>
+</div>
+</div></div>`;
+}
 
 if(isChatImage(m.content)){
 const imageUrl=getChatImageUrl(m.content);
@@ -2043,11 +2170,14 @@ const {data,error}=await db.from("notifications")
 .order("created_at",{ascending:false}).limit(50);
 if(error){$("content").innerHTML="Bildirimler yüklenemedi.";return}
 if(!data?.length){$("content").innerHTML="<h2>Bildirimler</h2><div class='card empty'>Henüz bildirimin yok.</div>";return}
-let html="<h2>Bildirimler</h2>";
-for(const n of data){
-const p=n.actor_id?await getProfile(n.actor_id):null;
-html+=`<div class="card"><strong>${safe(p?.display_name||"Bildirim")}</strong><p class="muted">${safe(n.message)}</p><p class="muted">${new Date(n.created_at).toLocaleString("tr-TR")}</p>${n.is_read?"<span class='tag'>Okundu</span>":""}</div>`;
-}
+const actorIds=[...new Set(data.map(n=>n.actor_id).filter(Boolean))];
+const actorProfiles=await getProfilesBatch(actorIds);
+const actorMap={};
+actorProfiles.forEach(ap=>{actorMap[ap.id]=ap});
+const html="<h2>Bildirimler</h2>"+data.map(n=>{
+const p=n.actor_id?actorMap[n.actor_id]:null;
+return `<div class="card"><strong>${safe(p?.display_name||"Bildirim")}</strong><p class="muted">${safe(n.message)}</p><p class="muted">${new Date(n.created_at).toLocaleString("tr-TR")}</p>${n.is_read?"<span class='tag'>Okundu</span>":""}</div>`;
+}).join("");
 $("content").innerHTML=html;
 }
 
@@ -2068,6 +2198,7 @@ friendsView="all";
 myReferralCode="";
 vipMap={};
 blockedUserIds=new Set();
+profileCache.clear();
 $("app").classList.add("hidden");
 $("auth").classList.remove("hidden");
 showLogin();
