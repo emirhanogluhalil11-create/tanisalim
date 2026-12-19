@@ -21,8 +21,6 @@ button{cursor:pointer;border:0}
 .vip-pkg p{margin:0 0 10px;font-size:11.5px;color:#7a6a50;line-height:1.45}
 .vip-pkg .price{font-size:18px;font-weight:900;color:#a47727;margin-bottom:10px}
 .vip-pkg button{width:100%;padding:10px;border-radius:10px;background:linear-gradient(105deg,#252018,#090909);color:#f5d98c;font-weight:800;font-size:12px;border:1px solid #b88b3d66}
-.discover-card.is-vip{border:1.5px solid #e0ad3b;background:linear-gradient(160deg,#fffdf6 0%,#ffffff 52%,#fff7e2 100%);box-shadow:0 8px 24px rgba(212,150,29,.16)}
-.vip-boost-tag{display:inline-block;font-size:10px;font-weight:800;color:#8a5a00;background:#fff0c2;border:1px solid #e7c26b;border-radius:999px;padding:2px 7px;margin-bottom:6px}
 
 /* ÖZEL HEDİYE KARTI */
 .gift-bubble-card{min-width:215px;max-width:285px;border-radius:16px;padding:12px 14px;background:linear-gradient(145deg,#221b0f,#120f09);border:1.5px solid #e5b852;color:#ffe7a6;box-shadow:0 6px 18px rgba(180,125,20,.22);animation:giftPop .25s ease-out}
@@ -40,9 +38,7 @@ button{cursor:pointer;border:0}
 .avatar-blur{filter:blur(7px);transform:scale(1.06)}
 .unlock-btn{padding:8px 11px;border-radius:10px;background:linear-gradient(105deg,#252018,#090909);color:#f5d98c;font-size:11px;font-weight:800;border:1px solid #b88b3d66;white-space:nowrap}
 
-/* KEŞFET FİLTRE & MODERASYON */
-.filter-bar{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 14px}
-.filter-bar select,.filter-bar input{flex:1;min-width:110px;padding:10px 12px;border:1px solid #f0dce7;border-radius:12px;background:#fff;color:#493541;font-size:12.5px}
+/* MODERASYON */
 .mod-actions{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 .audio-dur{font-size:10.5px;color:#54656f;margin-left:4px;font-weight:700}
 
@@ -325,35 +321,48 @@ nav button.active{color:#df4386;font-weight:bold}
 .wallet-buy-btn:active{transform:scale(.98)}
 .wallet-buy-meta{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:11px;font-size:11px;color:#a99a7e}
 
-/* KEŞFET */
-.discover-head{margin:4px 0 20px}
+/* MODERN KEŞFET TASARIMI */
+.discover-head{margin:2px 0 14px}
 .discover-title-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.discover-title{font-size:25px;font-weight:800;color:#30232b;margin:0}
-.discover-privacy{display:flex;align-items:center;gap:6px;color:#a17b91;font-size:11px;background:#fff0f6;border:1px solid #f4dce8;border-radius:30px;padding:8px 11px}
-.discover-privacy span{color:#d94b91;font-size:14px}
-.discover-description{font-size:13px;color:#998692;margin:9px 0 17px}
-.discover-search{position:relative;margin-bottom:17px}
-.discover-search input{width:100%;padding:15px 16px 15px 43px;border:1px solid #f0dce7;border-radius:15px;background:#fff;color:#493541;outline:none;font-size:14px;box-shadow:0 4px 14px #8e42600a}
-.discover-search input:focus{border-color:#e7a2c2;box-shadow:0 0 0 3px #e94b9112}
-.discover-search-icon{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:#c27b9d;font-size:18px;pointer-events:none}
-.discover-count{font-size:11px;color:#a18d98;margin:0 2px 11px}
-.discover-results{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.discover-card{min-width:0;background:#fff;border:1px solid #f1e2e9;border-radius:18px;padding:15px;box-shadow:0 5px 18px #69364d08;transition:transform .2s,box-shadow .2s}
-.discover-card:hover{transform:translateY(-2px);box-shadow:0 9px 22px #69364d12}
-.discover-card-top{display:flex;align-items:center;gap:11px;min-width:0}
-.discover-avatar{width:59px;height:59px;border-radius:16px;object-fit:cover;background:#fff0f6;flex-shrink:0}
-.discover-user{min-width:0;flex:1}
-.discover-user strong{display:block;color:#382b34;font-size:14px;overflow-wrap:anywhere;margin-bottom:5px}
-.discover-user small{display:block;color:#a18d98;font-size:11px}
-.discover-bio{font-size:12px;line-height:1.55;color:#887783;margin:13px 0 10px;min-height:36px;overflow-wrap:anywhere}
-.discover-city{font-size:11px;color:#a17c91;margin:8px 0}
-.discover-tags{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
-.discover-tags .tag{margin:0;padding:5px 8px;font-size:10px}
-.discover-actions{display:flex;flex-direction:column;gap:7px;margin-top:12px}
-.discover-actions button{width:100%;margin:0;padding:10px 8px;border-radius:10px;font-size:11px;font-weight:700}
-.discover-view{background:#fff0f6;color:#c3437d;border:1px solid #f6dce9}
-.discover-add{background:linear-gradient(105deg,#e94b91,#c3437d);color:white}
-.discover-add:disabled{background:#f2e9ee;color:#9c8994}
+.discover-title{font-size:26px;font-weight:900;color:#2c1d26;margin:0;letter-spacing:-.4px}
+.discover-privacy{display:inline-flex;align-items:center;gap:6px;color:#8e5874;font-size:11px;font-weight:700;background:#fff0f6;border:1px solid #f2d5e3;border-radius:999px;padding:7px 12px}
+.discover-privacy span{color:#d94b91;font-size:13px}
+.discover-description{font-size:13px;color:#8f7885;margin:6px 0 0}
+
+.discover-search{position:relative;margin:14px 0 11px}
+.discover-search input{width:100%;padding:13px 16px 13px 42px;border:1px solid #eed6e2;border-radius:16px;background:#fff;color:#3d2b36;outline:none;font-size:13.5px;box-shadow:0 6px 18px rgba(87,32,62,.05)}
+.discover-search input:focus{border-color:#e48cb7;box-shadow:0 0 0 3px #e94b9114}
+.discover-search-icon{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:#b87696;font-size:16px;pointer-events:none}
+
+.discover-filters{display:grid;grid-template-columns:1.1fr 1fr 0.7fr 0.7fr;gap:8px;margin-bottom:12px}
+.discover-filters select,.discover-filters input{width:100%;min-width:0;padding:9px 11px;border:1px solid #ebd4e0;border-radius:999px;background:#fff;color:#4a3541;font-size:12px;font-weight:600;outline:none;box-shadow:0 3px 10px rgba(87,32,62,.04)}
+.discover-filters select:focus,.discover-filters input:focus{border-color:#df7fab}
+
+.discover-count{font-size:12px;color:#8e7684;margin:0 2px 14px;font-weight:600}
+.discover-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+
+.discover-card{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;background:#fff;border:1px solid #f0dbe6;border-radius:22px;padding:18px 13px 14px;box-shadow:0 8px 24px rgba(87,32,62,.06);transition:transform .2s,box-shadow .2s}
+.discover-card:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(87,32,62,.10)}
+.discover-card.is-vip{border:2px solid #dfa938;background:linear-gradient(175deg,#fffbf0 0%,#ffffff 55%,#fff6df 100%);box-shadow:0 10px 26px rgba(212,150,29,.18)}
+
+.vip-boost-tag{position:absolute;top:-11px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:10px;font-weight:900;letter-spacing:.4px;color:#231807;background:linear-gradient(135deg,#ffe29a,#d4961d);border:1.5px solid #fff;border-radius:999px;padding:3px 11px;box-shadow:0 4px 12px rgba(180,125,20,.28)}
+
+.discover-avatar-wrap{width:92px;height:92px;border-radius:22px;overflow:hidden;background:#fff0f6;box-shadow:0 6px 16px rgba(87,32,62,.10);margin-bottom:11px;flex-shrink:0}
+.discover-card.is-vip .discover-avatar-wrap{box-shadow:0 0 0 2px #f2cc6b,0 8px 18px rgba(180,125,20,.22)}
+.discover-avatar{width:100%;height:100%;object-fit:cover;display:block}
+
+.discover-name{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;font-size:16px;font-weight:900;color:#2c1d26;line-height:1.25}
+.discover-name .vip-badge{margin-left:0}
+.discover-city{font-size:11.5px;color:#8f7885;margin-top:4px;font-weight:600}
+.discover-bio{font-size:12px;line-height:1.45;color:#5c4653;margin:9px 0 10px;min-height:34px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.discover-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:0 0 13px}
+.discover-tags .tag{margin:0;padding:4px 9px;font-size:10.5px;font-weight:700;background:#fff3f8;border:1px solid #f5dce8;color:#b23b73}
+
+.discover-actions{display:grid;grid-template-columns:1fr 1.25fr;gap:7px;width:100%;margin-top:auto}
+.discover-actions button{width:100%;margin:0;padding:9px 6px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap}
+.discover-view{background:#fff;color:#b23b73;border:1px solid #ebcddb}
+.discover-add{background:linear-gradient(105deg,#e24a8f,#c33977);color:#fff;box-shadow:0 4px 12px rgba(195,57,119,.24)}
+.discover-add:disabled{background:#f2e8ee;color:#9b8692;box-shadow:none}
 .discover-empty{grid-column:1/-1;text-align:center;padding:30px 15px;background:#fff;border:1px dashed #ecd6e1;border-radius:16px;color:#9a8792;font-size:13px}
 
 /* ARKADAŞLAR */
@@ -404,6 +413,10 @@ nav button.active{color:#df4386;font-weight:bold}
 .friends-add-button:hover{transform:translateY(-1px);box-shadow:0 9px 18px #7043a033}
 .friends-count-badge{font-size:10px;color:#8a7899;background:#f3edf7;padding:4px 7px;border-radius:20px}
 
+@media(max-width:560px){
+.discover-filters{grid-template-columns:1fr 1fr}
+.discover-actions{grid-template-columns:1fr}
+}
 @media(max-width:420px){
 .friends-hero{padding:19px 17px}
 .friends-hero-count{font-size:39px}
@@ -425,10 +438,8 @@ nav button.active{color:#df4386;font-weight:bold}
 .referral-form button{width:100%}
 .profile-quick-grid{grid-template-columns:1fr}
 }
-@media(max-width:390px){
+@media(max-width:360px){
 .discover-results{grid-template-columns:1fr}
-.discover-card{padding:14px}
-.discover-title{font-size:23px}
 }
 @media(max-width:600px){
 .chat-topbar{flex-wrap:wrap;padding:11px 12px}
@@ -827,21 +838,21 @@ if(tab==="wallet")await showWallet();
 if(tab==="messages")await showMessages();
 }
 
-/* KEŞFET (VIP ÜST SIRADA) */
+/* KEŞFET (MODERN TASARIM + VIP ÜST SIRADA) */
 async function showDiscover(){
 $("content").innerHTML=`
 <div class="discover-head">
   <div class="discover-title-row">
     <h2 class="discover-title">Keşfet</h2>
-    <div class="discover-privacy"><span>♢</span> Burada Yaptığınız her işlem gizlidir.</div>
+    <div class="discover-privacy"><span>♢</span> Her şey gizlidir</div>
   </div>
   <p class="discover-description">Yeni insanları keşfet, profilleri incele ve yeni arkadaşlıklar kur.</p>
 </div>
 <div class="discover-search">
   <span class="discover-search-icon">⌕</span>
-  <input class="field" id="search" placeholder="İsim veya kullanıcı ara..." oninput="filterProfiles()">
+  <input id="search" placeholder="İsim veya kullanıcı ara..." oninput="filterProfiles()">
 </div>
-<div class="filter-bar">
+<div class="discover-filters">
   <select id="filterGender" onchange="filterProfiles()">
     <option value="">Tüm cinsiyetler</option>
     <option value="Kadın">Kadın</option>
@@ -936,29 +947,25 @@ let button="";
 if(r?.status==="accepted"){
 button="<button class='discover-add' disabled>✓ Arkadaşsınız</button>";
 }else if(r?.status==="pending"){
-button="<button class='discover-add' disabled>İstek bekliyor</button>";
+button="<button class='discover-add' disabled>Bekliyor</button>";
 }else{
 button=`<button class="discover-add" onclick="sendRequest('${safe(p.id)}')">♡ Arkadaş Ekle</button>`;
 }
 
-const hobbies=(p.hobbies||[]).slice(0,3);
+const hobbies=(p.hobbies||[]).slice(0,2);
+const displayName=p.display_name||p.username||"Kullanıcı";
+const nameWithAge=p.age?`${safe(displayName)}, ${safe(p.age)}`:safe(displayName);
 
 return `
 <div class="discover-card ${vip?"is-vip":""}">
   ${vip?`<div class="vip-boost-tag">✦ ÖNE ÇIKAN VIP</div>`:""}
-  <div class="discover-card-top">
+  <div class="discover-avatar-wrap">
     <img class="discover-avatar" src="${safe(avatar(p.avatar_url))}" alt="Profil fotoğrafı" loading="lazy">
-    <div class="discover-user">
-      <strong>${safe(p.display_name||p.username||"Kullanıcı")}${vipBadge(p.id)}</strong>
-      <small>${p.age?safe(p.age)+" yaşında":" "}</small>
-    </div>
   </div>
-  ${p.city?`<div class="discover-city">📍 ${safe(p.city)}</div>`:""}
+  <div class="discover-name">${nameWithAge}${vipBadge(p.id)}</div>
+  ${p.city?`<div class="discover-city">📍 ${safe(p.city)}</div>`:`<div class="discover-city">&nbsp;</div>`}
   <div class="discover-bio">${safe(p.bio||"Henüz biyografi eklenmemiş.")}</div>
-  ${hobbies.length?`
-  <div class="discover-tags">
-    ${hobbies.map(h=>`<span class="tag">${safe(h)}</span>`).join("")}
-  </div>`:""}
+  ${hobbies.length?`<div class="discover-tags">${hobbies.map(h=>`<span class="tag">${safe(h)}</span>`).join("")}</div>`:""}
   <div class="discover-actions">
     <button class="discover-view" onclick="viewProfile('${safe(p.id)}')">Profili Gör</button>
     ${button}
