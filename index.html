@@ -82,86 +82,88 @@ nav button.active{color:#df4386;font-weight:bold}
 .warningBox h2{color:#d97706}
 .warningBox p{line-height:1.6;color:#44333b;overflow-wrap:anywhere}
 
-/* MESAJLAR */
+/* MESAJLAR - WHATSAPP TARZI SADE & MODERN */
 .chat-page{padding-bottom:14px}
-.chat-shell{background:#ffffff;border:1px solid #ece7e5;border-radius:22px;box-shadow:0 18px 45px rgba(34,24,29,.08);overflow:hidden}
-.chat-list-shell{padding:20px 18px 18px;background:#faf8f7}
+.chat-shell{background:#ffffff;border:1px solid #e7e2dc;border-radius:22px;box-shadow:0 16px 40px rgba(24,24,27,.07);overflow:hidden}
+.chat-list-shell{padding:18px 16px 16px;background:#ffffff}
 .chat-page-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 14px}
-.chat-page-heading h2{font-size:24px;margin:0;color:#1f1b1d;letter-spacing:-.4px;display:flex;align-items:center;gap:8px}
-.chat-page-heading h2 .heading-heart{color:#ec4899;font-size:20px}
-.chat-page-heading span{font-size:11px;color:#8c7e86;background:#ffffff;border:1px solid #ece5e8;padding:7px 12px;border-radius:999px}
-.chat-search-box{position:relative;margin-bottom:16px}
-.chat-search-box input{width:100%;padding:11px 14px 11px 38px;border:1px solid #e7e2e4;border-radius:12px;background:#ffffff;color:#272124;font-size:13px;outline:none}
-.chat-search-box input:focus{border-color:#f0a7c8}
-.chat-search-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#9a8f95;font-size:15px;pointer-events:none}
-.chat-section-label{font-size:12px;font-weight:700;color:#3d3439;margin:0 2px 10px}
+.chat-page-heading h2{font-size:25px;margin:0;color:#111b21;letter-spacing:-.5px;display:flex;align-items:center;gap:8px}
+.chat-page-heading h2 .heading-heart{color:#ef4468;font-size:20px}
+.chat-page-heading span{font-size:11px;color:#54656f;background:#f0f2f5;padding:6px 12px;border-radius:999px;font-weight:600}
+.chat-search-box{position:relative;margin-bottom:14px}
+.chat-search-box input{width:100%;padding:11px 14px 11px 38px;border:0;border-radius:12px;background:#f0f2f5;color:#111b21;font-size:13.5px;outline:none}
+.chat-search-box input:focus{box-shadow:0 0 0 2px #00a88433}
+.chat-search-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#667781;font-size:15px;pointer-events:none}
+.chat-section-label{font-size:12px;font-weight:700;color:#54656f;margin:4px 2px 10px;letter-spacing:.2px}
 .chat-matches-strip{display:flex;gap:14px;overflow-x:auto;padding:2px 2px 14px;scrollbar-width:thin}
 .chat-matches-strip::-webkit-scrollbar{height:4px}
-.chat-matches-strip::-webkit-scrollbar-thumb{background:#e4d8df;border-radius:999px}
-.chat-match-item{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:62px;cursor:pointer;text-align:center}
-.chat-match-avatar-wrap{position:relative;width:54px;height:54px}
-.chat-match-avatar{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid #f472b6;background:#f8dce9;display:block}
-.chat-match-dot{position:absolute;right:1px;bottom:1px;width:12px;height:12px;border-radius:50%;background:#22c55e;border:2px solid #ffffff}
-.chat-match-name{font-size:11px;color:#4a4046;white-space:nowrap;max-width:68px;overflow:hidden;text-overflow:ellipsis}
+.chat-matches-strip::-webkit-scrollbar-thumb{background:#d9e0e5;border-radius:999px}
+.chat-match-item{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:64px;cursor:pointer;text-align:center}
+.chat-match-avatar-wrap{position:relative;width:56px;height:56px}
+.chat-match-avatar{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #00a884;background:#f0f2f5;display:block}
+.chat-match-dot{position:absolute;right:1px;bottom:1px;width:12px;height:12px;border-radius:50%;background:#25d366;border:2px solid #ffffff}
+.chat-match-name{font-size:11px;color:#3b4a54;white-space:nowrap;max-width:70px;overflow:hidden;text-overflow:ellipsis}
 
-.chat-list{display:flex;flex-direction:column;gap:8px}
-.chat-item{display:flex;align-items:center;gap:12px;padding:12px 14px;background:#ffffff;border:1px solid #efe9ec;border-radius:16px;cursor:pointer;transition:.18s}
-.chat-item:hover{border-color:#f3c4da;background:#fff8fb}
+.chat-list-shell .notice{background:#f0f2f5;color:#54656f;border-radius:12px;margin-bottom:12px}
+.chat-list{display:flex;flex-direction:column;gap:0;border-top:1px solid #f0f2f5}
+.chat-item{display:flex;align-items:center;gap:13px;padding:12px 8px;background:#ffffff;border-bottom:1px solid #f0f2f5;cursor:pointer;transition:.15s}
+.chat-item:hover{background:#f5f6f6}
 .chat-item .avatar-wrap{position:relative;flex-shrink:0}
-.chat-item .avatar{width:48px;height:48px;border-radius:50%}
-.chat-online-dot{position:absolute;right:1px;bottom:1px;width:11px;height:11px;border-radius:50%;background:#22c55e;border:2px solid #ffffff}
+.chat-item .avatar{width:50px;height:50px;border-radius:50%}
+.chat-online-dot{position:absolute;right:1px;bottom:1px;width:11px;height:11px;border-radius:50%;background:#25d366;border:2px solid #ffffff}
 .chat-item .userinfo{min-width:0;flex:1}
-.chat-item .userinfo strong{display:block;font-size:14px;color:#231d20;margin-bottom:4px}
-.chat-preview{display:block;font-size:12px;color:#7d7278;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.chat-meta{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0}
-.chat-date{font-size:11px;color:#9b9096}
-.unread-message{background:#ef4468;color:white;font-size:10px;font-weight:800;min-width:20px;height:20px;padding:0 6px;border-radius:999px;display:flex;align-items:center;justify-content:center}
+.chat-item .userinfo strong{display:block;font-size:15px;color:#111b21;margin-bottom:3px;font-weight:700}
+.chat-preview{display:block;font-size:13px;color:#667781;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.chat-meta{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0}
+.chat-date{font-size:11.5px;color:#667781}
+.unread-message{background:#25d366;color:#ffffff;font-size:11px;font-weight:700;min-width:20px;height:20px;padding:0 6px;border-radius:999px;display:flex;align-items:center;justify-content:center}
 
-/* AKTİF SOHBET */
-.chat-topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:#ffffff;border-bottom:1px solid #ece7e5}
+/* AKTİF SOHBET - WHATSAPP TARZI */
+.chat-topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 15px;background:#ffffff;border-bottom:1px solid #e9edef}
 .chat-header{display:flex;align-items:center;gap:11px;min-width:0;flex:1;margin:0;padding:0;border:0;background:transparent;box-shadow:none}
 .chat-header .avatar-wrap{position:relative;flex-shrink:0}
-.chat-header .avatar{width:44px;height:44px;border-radius:50%}
+.chat-header .avatar{width:42px;height:42px;border-radius:50%}
 .chat-header-info{min-width:0;flex:1}
-.chat-header-info strong{display:block;font-size:15px;color:#1f1b1d;margin-bottom:2px;overflow-wrap:anywhere}
-.chat-header-info .muted{font-size:11.5px;color:#7c7278;display:flex;align-items:center;gap:6px}
-.chat-header-info .muted:before{content:"";width:7px;height:7px;border-radius:50%;background:#22c55e;display:inline-block;flex-shrink:0}
+.chat-header-info strong{display:block;font-size:15px;color:#111b21;margin-bottom:2px;overflow-wrap:anywhere}
+.chat-header-info .muted{font-size:12px;color:#00a884;display:flex;align-items:center;gap:6px;font-weight:500}
+.chat-header-info .muted:before{content:"";width:7px;height:7px;border-radius:50%;background:#25d366;display:inline-block;flex-shrink:0}
 .chat-header-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
-.chat-icebreaker-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;background:#ffffff;color:#2b2428;border:1px solid #e4dee1;font-size:12px;font-weight:700;white-space:nowrap}
+.chat-icebreaker-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:#fff0f6;color:#c3437d;border:1px solid #f5d4e4;font-size:12px;font-weight:700;white-space:nowrap}
 .chat-icebreaker-btn span{color:#ef4468}
-.chat-icon-action{width:34px;height:34px;border-radius:10px;background:#f7f5f4;color:#4a4146;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
+.chat-icon-action{width:34px;height:34px;border-radius:50%;background:#f0f2f5;color:#54656f;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
 
-.chat-area{height:58vh;min-height:380px;max-height:620px;overflow-y:auto;background:#fcfbfb;padding:18px 18px 14px;scroll-behavior:smooth}
+.chat-area{height:58vh;min-height:380px;max-height:620px;overflow-y:auto;background:#efeae2;background-image:radial-gradient(#d8d0c5 0.8px,transparent 0.8px);background-size:18px 18px;padding:16px 16px 14px;scroll-behavior:smooth}
 .chat-area::-webkit-scrollbar{width:5px}
-.chat-area::-webkit-scrollbar-thumb{background:#e2d8dd;border-radius:999px}
-.chat-area .empty{margin-top:120px}
-.msg-row{display:flex;align-items:flex-end;gap:9px;margin:10px 0}
+.chat-area::-webkit-scrollbar-thumb{background:#c9c1b6;border-radius:999px}
+.chat-area .empty{margin-top:120px;background:#ffffffd9;display:inline-block;padding:10px 16px;border-radius:12px;color:#54656f}
+.chat-day-chip{display:block;width:fit-content;margin:0 auto 12px;padding:5px 12px;border-radius:9px;background:#ffffffeb;color:#54656f;font-size:11.5px;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.msg-row{display:flex;align-items:flex-end;gap:8px;margin:8px 0}
 .msg-row.mine{justify-content:flex-end}
 .msg-row.theirs{justify-content:flex-start}
-.msg-avatar{width:30px;height:30px;border-radius:50%;object-fit:cover;flex-shrink:0;background:#f8dce9}
-.bubble{width:fit-content;max-width:74%;padding:11px 15px;border-radius:18px;overflow-wrap:anywhere;white-space:pre-wrap;font-size:13.5px;line-height:1.5}
-.bubble.mine{background:#18181b;color:#ffffff;border-bottom-right-radius:5px;box-shadow:0 4px 14px rgba(24,24,27,.14)}
-.bubble.theirs{background:#efece9;color:#262124;border-bottom-left-radius:5px}
-.bubble-time{font-size:10px;opacity:.72;margin-top:5px;text-align:right;display:flex;justify-content:flex-end;align-items:center;gap:5px}
-.message-status{font-size:10px;font-weight:700;color:#f9a8d4}
-.message-status.read{color:#93c5fd}
+.msg-avatar{width:28px;height:28px;border-radius:50%;object-fit:cover;flex-shrink:0;background:#f8dce9}
+.bubble{width:fit-content;max-width:76%;padding:9px 13px;border-radius:14px;overflow-wrap:anywhere;white-space:pre-wrap;font-size:13.5px;line-height:1.45;box-shadow:0 1px 2px rgba(11,20,26,.12)}
+.bubble.mine{background:#d9fdd3;color:#111b21;border-bottom-right-radius:4px}
+.bubble.theirs{background:#ffffff;color:#111b21;border-bottom-left-radius:4px}
+.bubble-time{font-size:10.5px;color:#667781;margin-top:4px;text-align:right;display:flex;justify-content:flex-end;align-items:center;gap:4px}
+.message-status{font-size:10.5px;font-weight:700;color:#667781}
+.message-status.read{color:#53bdeb}
 
-.chat-bottom-panel{padding:10px 14px 12px;background:#ffffff;border-top:1px solid #ece7e5}
-.chat-gift-row{display:flex;justify-content:flex-end;margin:0 0 8px}
-.chat-gift-row .gift-button{padding:7px 13px;border-radius:999px;background:#fff1f5;color:#be185d;font-weight:700;font-size:11.5px;border:1px solid #fbcfe8}
-.chat-compose{display:flex;gap:8px;align-items:center;padding:6px 8px;background:#ffffff;border:1px solid #e6e1e3;border-radius:999px}
-.chat-compose input{flex:1;min-width:0;margin:0;padding:9px 10px;border:0!important;outline:none;background:transparent!important;box-shadow:none!important;font-size:13.5px;color:#231d20}
-.chat-compose button{padding:10px 16px;background:#ef4468;color:white;border-radius:999px;font-size:12px;font-weight:700}
+.chat-bottom-panel{padding:9px 12px 11px;background:#f0f2f5;border-top:1px solid #e4e6e8}
+.chat-gift-row{display:flex;justify-content:center;margin:0 0 8px}
+.chat-gift-row .gift-button{padding:6px 14px;border-radius:999px;background:#ffffff;color:#be185d;font-weight:700;font-size:11.5px;border:1px solid #e5dde1;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.chat-compose{display:flex;gap:8px;align-items:center;padding:4px 6px;background:#ffffff;border:0;border-radius:999px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.chat-compose input{flex:1;min-width:0;margin:0;padding:9px 10px;border:0!important;outline:none;background:transparent!important;box-shadow:none!important;font-size:13.5px;color:#111b21}
+.chat-compose button{width:38px;height:38px;padding:0;background:#00a884;color:#ffffff;border-radius:50%;font-size:14px;font-weight:700}
 .gift-button{padding:10px 12px;border-radius:11px;background:#fff0f6;color:#c3437d;font-weight:bold;font-size:12px;white-space:nowrap}
-.chat-back{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;margin-bottom:10px;border-radius:999px;background:#ffffff;color:#4a3d45;border:1px solid #eae2e6;font-size:12px;font-weight:700}
-.chat-info-note{font-size:10.5px;line-height:1.5;color:#988d93;text-align:center;margin:8px 4px 0}
+.chat-back{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;margin-bottom:10px;border-radius:999px;background:#ffffff;color:#3b4a54;border:1px solid #e2e6e9;font-size:12px;font-weight:700}
+.chat-info-note{font-size:10.5px;line-height:1.45;color:#667781;text-align:center;margin:7px 4px 0}
 
 /* FOTOĞRAF MESAJLARI */
-.chat-attach-button{width:34px;height:34px;flex-shrink:0;padding:0!important;border-radius:50%!important;background:#f5f2f3!important;color:#5a5055!important;font-size:19px!important;display:flex;align-items:center;justify-content:center}
-.chat-send-button{flex-shrink:0;min-width:44px;height:36px;display:inline-flex;align-items:center;justify-content:center}
-.chat-image-bubble{padding:7px!important;max-width:min(76%,275px)!important}
-.chat-image{display:block;width:100%;max-width:260px;max-height:290px;object-fit:cover;border-radius:12px;cursor:zoom-in;background:#f5e7ee}
-.chat-upload-status{font-size:11px;text-align:center;color:#a17b91;min-height:15px;margin:5px 3px 0}
+.chat-attach-button{width:36px!important;height:36px!important;flex-shrink:0;padding:0!important;border-radius:50%!important;background:#f0f2f5!important;color:#54656f!important;font-size:20px!important;display:flex;align-items:center;justify-content:center}
+.chat-send-button{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center}
+.chat-image-bubble{padding:6px!important;max-width:min(76%,275px)!important}
+.chat-image{display:block;width:100%;max-width:260px;max-height:290px;object-fit:cover;border-radius:10px;cursor:zoom-in;background:#f5e7ee}
+.chat-upload-status{font-size:11px;text-align:center;color:#54656f;min-height:15px;margin:5px 3px 0}
 .chat-lightbox{position:fixed;inset:0;z-index:100000;background:#100912ed;display:flex;align-items:center;justify-content:center;padding:18px}
 .chat-lightbox img{max-width:100%;max-height:85vh;object-fit:contain;border-radius:12px}
 .chat-lightbox-close{position:absolute;top:18px;right:18px;width:42px;height:42px;border-radius:50%;background:#ffffff20;color:white;font-size:25px}
@@ -374,16 +376,14 @@ nav button.active{color:#df4386;font-weight:bold}
 main{padding:12px}
 .chat-area{height:58vh;min-height:350px;padding:13px 10px}
 .chat-header .avatar{width:42px;height:42px}
-.chat-item{padding:11px;gap:10px}
+.chat-item{padding:11px 6px;gap:10px}
 .chat-item .avatar{width:46px;height:46px}
 .bubble{max-width:84%;font-size:13px}
-.chat-compose{gap:5px;padding:5px 7px}
-.chat-compose button{padding:9px 13px}
+.chat-compose{gap:5px;padding:4px 6px}
 .profile-summary{padding:22px 15px}
 .profile-summary .profile-avatar{width:104px;height:104px}
 .profile-edit-card{padding:16px}
-.chat-attach-button{width:34px;height:34px}
-.chat-send-button{padding:9px 12px!important}
+.chat-attach-button{width:34px!important;height:34px!important}
 }
 </style>
 </head>
@@ -1085,11 +1085,11 @@ $("content").innerHTML=`
 <div class="wallet-section-title"><h3>Jeton Satın Al</h3><span>Hızlı &amp; Güvenli</span></div>
 <div class="wallet-buy-card">
   <h3><span>₮</span> Hemen Jeton Yükle</h3>
-  <p>Jeton paketlerini öğrenmek ve hesabına hızlıca jeton yükletmek için Telegram üzerinden bize ulaşabilirsin.</p>
+  <p>Jeton paketlerini öğrenmek ve hesabına hızlıca jeton yükletmek için bize ulaşabilirsin.</p>
   <a class="wallet-buy-btn" href="https://t.me/gizemmiz" target="_blank" rel="noopener noreferrer">
-    <span>✈</span> Jeton Satın Al (@gizemmiz)
+    <span>✈</span> Jeton Satın Al
   </a>
-  <div class="wallet-buy-meta">Tıklandığında doğrudan Telegram hesabına yönlendirilir.</div>
+  <div class="wallet-buy-meta">Tıklandığında doğrudan yönlendirilir.</div>
 </div>
 
 <div class="wallet-section-title"><h3>Ödüllerini Kazan</h3><span>Ücretsiz ödüller</span></div>
@@ -1299,17 +1299,16 @@ $("content").innerHTML=`
  <div class="chat-shell chat-list-shell">
   <div class="chat-page-heading">
    <h2>Mesajlar <span class="heading-heart">♥</span></h2>
-   <span>✦ Özel sohbetlerin</span>
+   <span>Sohbetler</span>
   </div>
   <div class="chat-search-box">
    <span class="chat-search-icon">⌕</span>
-   <input id="chatSearchInput" type="search" placeholder="İsim veya kelime ara..." oninput="filterChatThreads()">
+   <input id="chatSearchInput" type="search" placeholder="Ara..." oninput="filterChatThreads()">
   </div>
   <div class="chat-section-label">Yeni Eşleşmeler</div>
   <div id="newMatchesStrip" class="chat-matches-strip">
    <div class="muted" style="font-size:12px">Yükleniyor...</div>
   </div>
-  <div class="chat-section-label">Sohbetler</div>
   <div class="notice">♡ Yalnızca arkadaşlarınla mesajlaşabilirsin.</div>
   <div id="chatList" class="chat-list">
    <div class="card empty">Konuşmalar yükleniyor...</div>
@@ -1425,7 +1424,7 @@ activeChatFriendProfile=p;
 const baseName=p?.display_name||"Arkadaş";
 const name=p?.age?`${baseName}, ${p.age}`:baseName;
 const hobbiesText=(p?.hobbies||[]).slice(0,3).join(", ");
-const subText=hobbiesText?`Çevrimiçi · Ortak İlgi: ${safe(hobbiesText)}`:"Çevrimiçi · TANIŞALIM Özel sohbet";
+const subText=hobbiesText?`çevrimiçi · ${safe(hobbiesText)}`:"çevrimiçi";
 const canSendGift=myProfile?.gender==="Erkek"&&p?.gender==="Kadın";
 
 $("content").innerHTML=`
@@ -1646,9 +1645,10 @@ const peerAvatar=safe(avatar(activeChatFriendProfile?.avatar_url));
 if(!data?.length){
 area.innerHTML="<div class='empty'>Henüz mesaj yok. İlk mesajı sen gönder!</div>";
 }else{
-area.innerHTML=data.map(m=>{
+const dayChip="<span class='chat-day-chip'>Bugün</span>";
+area.innerHTML=dayChip+data.map(m=>{
 const mine=m.sender_id===currentUser.id;
-const status=mine?`<span class="message-status ${m.read_at?"read":""}">${m.read_at?"Okundu":"Gönderildi"}</span>`:"";
+const status=mine?`<span class="message-status ${m.read_at?"read":""}">${m.read_at?"✓✓":"✓"}</span>`:"";
 const time=new Date(m.created_at).toLocaleString("tr-TR",{hour:"2-digit",minute:"2-digit"});
 const peerImg=mine?"":`<img class="msg-avatar" src="${peerAvatar}" alt="">`;
 
