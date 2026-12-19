@@ -12,7 +12,7 @@ button,input,textarea,select{font:inherit}
 button{cursor:pointer;border:0}
 .hidden{display:none!important}
 
-/* VIP ROZET, AYRIÇALIK & GÖRÜNÜRLÜK */
+/* VIP ROZET, AYRICALIK & GÖRÜNÜRLÜK */
 .vip-badge{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:800;background:linear-gradient(135deg,#ffe29a,#d4961d);color:#231807;vertical-align:middle;margin-left:5px;box-shadow:0 1px 6px rgba(212,150,29,.35)}
 .vip-banner{padding:14px 16px;border-radius:16px;border:1px solid #d4a64a77;background:linear-gradient(145deg,#1d1911,#0c0b09);color:#ffe29a;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
 .vip-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:14px}
@@ -1773,6 +1773,9 @@ label.textContent=formatRecTime(Math.round(audioEl.duration));
 }
 };
 audioEl.addEventListener("loadedmetadata",update);
+audioEl.addEventListener("error",()=>{
+if(label)label.textContent="Açılmadı";
+});
 update();
 }
 
@@ -1812,6 +1815,7 @@ if(!activeConversationId||!currentUser){alert("Önce bir sohbet açmalısın.");
 
 if(audioRecorder&&audioRecorder.state==="recording"){
 audioDiscardRequested=false;
+try{audioRecorder.requestData?.()}catch(e){}
 audioRecorder.stop();
 return;
 }
@@ -1828,7 +1832,7 @@ const status=$("chatUploadStatus");
 
 try{
 audioStream=await navigator.mediaDevices.getUserMedia({audio:true});
-const candidates=["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg"];
+const candidates=["audio/mp4","audio/webm;codecs=opus","audio/webm","audio/ogg"];
 const mimeType=candidates.find(t=>MediaRecorder.isTypeSupported?.(t))||"";
 audioRecorder=mimeType?new MediaRecorder(audioStream,{mimeType}):new MediaRecorder(audioStream);
 audioChunks=[];
@@ -1850,7 +1854,7 @@ if(discard||!chunks.length){return}
 await uploadAndSendVoiceMessage(chunks,recordedType,targetConversationId);
 };
 
-audioRecorder.start();
+audioRecorder.start(250);
 if(micBtn){micBtn.classList.add("recording");micBtn.textContent="■"}
 if(cancelBtn)cancelBtn.classList.remove("hidden");
 if(input){input.disabled=true;input.placeholder="Kayıt alınıyor... Bitirmek için ■ bas"}
@@ -1861,6 +1865,7 @@ audioRecordSeconds++;
 if(status)status.textContent=`🔴 Kaydediliyor: ${formatRecTime(audioRecordSeconds)}`;
 if(audioRecordSeconds>=120&&audioRecorder?.state==="recording"){
 audioDiscardRequested=false;
+try{audioRecorder.requestData?.()}catch(e){}
 audioRecorder.stop();
 }
 },1000);
@@ -1879,10 +1884,12 @@ if(micBtn)micBtn.disabled=true;
 if(status)status.textContent="Sesli mesaj yükleniyor...";
 
 try{
-const blob=new Blob(chunks,{type:recordedType});
+const cleanType=(recordedType.split(";")[0]||"audio/webm").toLowerCase();
+const blob=new Blob(chunks,{type:cleanType});
+if(blob.size<1000){alert("Ses kaydı boş oluştu, tekrar dene.");return}
 if(blob.size>10*1024*1024){alert("Sesli mesaj en fazla 10 MB olabilir.");return}
-const ext=recordedType.includes("mp4")?"m4a":recordedType.includes("ogg")?"ogg":"webm";
-const contentType=recordedType.includes("mp4")?"audio/mp4":recordedType.includes("ogg")?"audio/ogg":"audio/webm";
+const ext=cleanType.includes("mp4")||cleanType.includes("aac")?"m4a":cleanType.includes("ogg")?"ogg":"webm";
+const contentType=ext==="m4a"?"audio/mp4":ext==="ogg"?"audio/ogg":"audio/webm";
 const path=`${currentUser.id}/${conversationId}/${crypto.randomUUID()}.${ext}`;
 
 const {data:uploaded,error:uploadError}=await db.storage
