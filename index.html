@@ -94,7 +94,7 @@ button{cursor:pointer;border:0}
 .danger{background:#fff0f0;color:#b33b55}
 .status{font-size:13px;color:#a16b85;margin-top:10px}
 #app{max-width:980px;margin:auto;min-height:100vh;padding-bottom:80px}
-header{position:sticky;top:0;background:white;padding:15px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f4e4ec;z-index:2}
+header{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);padding:15px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f4e4ec;z-index:2}
 header strong{color:#df4386;font-size:20px}
 main{padding:18px}
 .card{background:white;border:1px solid #f3e3eb;border-radius:17px;padding:16px;margin-bottom:13px}
@@ -105,8 +105,8 @@ main{padding:18px}
 .tag{display:inline-block;background:#fff0f6;color:#c3437d;border-radius:20px;padding:5px 9px;font-size:12px;margin:4px}
 .notice{background:#fff0f6;padding:12px;border-radius:12px;color:#9b4770;font-size:13px;margin-bottom:15px}
 .empty{text-align:center;padding:22px;color:#917f89}
-nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #f0dfe8;display:flex;justify-content:center;z-index:5}
-nav button{flex:1;max-width:150px;background:white;color:#907d88;padding:10px 2px;font-size:11px}
+nav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid #f0dfe8;display:flex;justify-content:center;z-index:5}
+nav button{flex:1;max-width:150px;background:transparent;color:#907d88;padding:10px 2px;font-size:11px}
 nav button span{display:block;font-size:19px;margin-bottom:4px}
 nav button.active{color:#df4386;font-weight:bold}
 #warningPopup{position:fixed;inset:0;background:#0009;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px}
@@ -135,7 +135,6 @@ nav button.active{color:#df4386;font-weight:bold}
 .chat-match-avatar{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #00a884;background:#f0f2f5;display:block}
 .chat-match-dot{position:absolute;right:1px;bottom:1px;width:12px;height:12px;border-radius:50%;background:#25d366;border:2px solid #ffffff}
 .chat-match-name{font-size:11px;color:#3b4a54;white-space:nowrap;max-width:70px;overflow:hidden;text-overflow:ellipsis}
-
 .chat-list-shell .notice{background:#f0f2f5;color:#54656f;border-radius:12px;margin-bottom:12px}
 .chat-list{display:flex;flex-direction:column;gap:0;border-top:1px solid #f0f2f5}
 .chat-item{display:flex;align-items:center;gap:13px;padding:12px 8px;background:#ffffff;border-bottom:1px solid #f0f2f5;cursor:pointer;transition:.15s}
@@ -149,7 +148,6 @@ nav button.active{color:#df4386;font-weight:bold}
 .chat-meta{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0}
 .chat-date{font-size:11.5px;color:#667781}
 .unread-message{background:#25d366;color:#ffffff;font-size:11px;font-weight:700;min-width:20px;height:20px;padding:0 6px;border-radius:999px;display:flex;align-items:center;justify-content:center}
-
 .chat-topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 15px;background:#ffffff;border-bottom:1px solid #e9edef}
 .chat-header{display:flex;align-items:center;gap:11px;min-width:0;flex:1;margin:0;padding:0;border:0;background:transparent;box-shadow:none}
 .chat-header .avatar-wrap{position:relative;flex-shrink:0}
@@ -162,7 +160,6 @@ nav button.active{color:#df4386;font-weight:bold}
 .chat-icebreaker-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:#fff0f6;color:#c3437d;border:1px solid #f5d4e4;font-size:12px;font-weight:700;white-space:nowrap}
 .chat-icebreaker-btn span{color:#ef4468}
 .chat-icon-action{width:34px;height:34px;border-radius:50%;background:#f0f2f5;color:#54656f;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
-
 .chat-area{height:58vh;min-height:380px;max-height:620px;overflow-y:auto;background:#efeae2;background-image:radial-gradient(#d8d0c5 0.8px,transparent 0.8px);background-size:18px 18px;padding:16px 16px 14px;scroll-behavior:smooth}
 .chat-area::-webkit-scrollbar{width:5px}
 .chat-area::-webkit-scrollbar-thumb{background:#c9c1b6;border-radius:999px}
@@ -179,7 +176,6 @@ nav button.active{color:#df4386;font-weight:bold}
 .bubble-time{font-size:10.5px;color:#667781;margin-top:4px;text-align:right;display:flex;justify-content:flex-end;align-items:center;gap:4px}
 .message-status{font-size:10.5px;font-weight:700;color:#667781}
 .message-status.read{color:#53bdeb}
-
 .chat-bottom-panel{padding:9px 12px 11px;background:#f0f2f5;border-top:1px solid #e4e6e8}
 .chat-gift-row{display:flex;justify-content:center;margin:0 0 8px}
 .chat-gift-row .gift-button{padding:6px 14px;border-radius:999px;background:#ffffff;color:#be185d;font-weight:700;font-size:11.5px;border:1px solid #e5dde1;box-shadow:0 1px 2px rgba(0,0,0,.05)}
@@ -209,28 +205,61 @@ nav button.active{color:#df4386;font-weight:bold}
 .chat-lightbox-close{position:absolute;top:18px;right:18px;width:42px;height:42px;border-radius:50%;background:#ffffff20;color:white;font-size:25px}
 .chat-lightbox-download{position:absolute;bottom:18px;right:18px;padding:12px 15px;border-radius:12px;background:#fff;color:#6e3150;font-size:12px;font-weight:bold}
 
-/* PROFİLİM */
-.profile-summary{text-align:center;padding:26px 20px 24px;margin-bottom:18px}
-.profile-summary .profile-avatar{width:112px;height:112px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 16px;border:4px solid #fff0f6;box-shadow:0 4px 18px #df438630}
-.profile-summary h2{margin:0 0 20px;font-size:23px;color:#30232b;overflow-wrap:anywhere}
-.profile-details{display:flex;flex-direction:column;gap:12px;text-align:left;margin-top:8px}
-.profile-row{display:flex;align-items:center;gap:12px;padding:13px 14px;background:#fff7fb;border:1px solid #f5e4ed;border-radius:12px;min-height:48px}
-.profile-row .profile-icon{width:30px;height:30px;border-radius:9px;background:#ffe8f2;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px}
-.profile-row .profile-label{display:block;font-size:11px;color:#a18c98;margin-bottom:4px}
-.profile-row .profile-value{display:block;font-size:14px;font-weight:bold;color:#493540;overflow-wrap:anywhere}
-.profile-bio{margin-top:16px;padding:15px;background:#fff7fb;border:1px solid #f5e4ed;border-radius:12px;text-align:left}
-.profile-bio-title{font-size:12px;color:#a18c98;margin-bottom:8px;font-weight:bold}
-.profile-bio-text{font-size:14px;line-height:1.7;color:#493540;overflow-wrap:anywhere}
-.profile-edit-card{padding:20px}
-.profile-edit-card h3{margin:0 0 22px}
-.profile-edit-card .edit-group{margin-bottom:21px}
-.profile-edit-card .edit-group label{display:block;font-size:13px;font-weight:bold;color:#725866;margin-bottom:9px}
-.profile-edit-card .field{width:100%;margin:0;padding:14px;border:1px solid #ead9e2;border-radius:12px;background:#fffafd;color:#30232b;outline:none}
+/* MODERN PROFİLİM TASARIMI */
+.profile-page{display:flex;flex-direction:column;gap:14px;padding-bottom:14px}
+.profile-hero-shell{position:relative;border-radius:24px;overflow:hidden;background:#ffffff;border:1px solid #f0dbe6;box-shadow:0 12px 30px rgba(87,32,62,.08)}
+.profile-cover-band{height:122px;background:linear-gradient(135deg,#e27aa9 0%,#f5bfd6 52%,#f8e6ee 100%)}
+.profile-hero-body{padding:0 18px 18px;text-align:center;margin-top:-58px}
+.profile-avatar-ring{position:relative;display:inline-block;padding:4px;border-radius:50%;background:linear-gradient(135deg,#ffe29a,#d4961d 55%,#8f5c0d);box-shadow:0 8px 22px rgba(180,125,20,.28)}
+.profile-avatar-ring .profile-avatar{width:112px;height:112px;border-radius:50%;object-fit:cover;display:block;border:3px solid #fff;background:#f8dce9}
+.profile-vip-pill{position:absolute;bottom:2px;right:-4px;padding:3px 9px;border-radius:999px;font-size:10.5px;font-weight:900;background:linear-gradient(135deg,#ffe29a,#d4961d);color:#231807;border:2px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+.profile-hero-name{margin:12px 0 4px;font-size:24px;font-weight:900;color:#2c1d26;overflow-wrap:anywhere}
+.profile-hero-meta{font-size:13px;color:#897480;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+.profile-vip-banner-pill{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 14px;border-radius:999px;background:linear-gradient(135deg,#2a2112,#120f09);color:#ffe29a;border:1px solid #d4a64a88;font-size:11px;font-weight:800;letter-spacing:.4px}
+.profile-stats-grid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:16px;padding:12px 4px;border-radius:16px;background:#fff7fb;border:1px solid #f5e2ec}
+.profile-stat-item{padding:2px 8px;border-right:1px solid #eed6e3}
+.profile-stat-item:last-child{border-right:0}
+.profile-stat-item strong{display:block;font-size:18px;color:#2c1d26}
+.profile-stat-item span{display:block;font-size:11px;color:#8e7885;margin-top:2px}
+.profile-cta-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.profile-cta-btn{padding:12px 14px;border-radius:13px;font-size:13px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.profile-cta-edit{background:#fff0f6;color:#b83872;border:1px solid #f1cde0}
+.profile-cta-wallet{background:linear-gradient(110deg,#252018,#0c0b09);color:#ffe29a;border:1px solid #c99b3d88}
+
+.profile-section-card{background:#ffffff;border:1px solid #f0dbe6;border-radius:20px;padding:16px;box-shadow:0 6px 20px rgba(87,32,62,.05)}
+.profile-section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.profile-section-head h3{margin:0;font-size:15px;color:#2c1d26}
+.profile-section-head small{font-size:11px;color:#9b8692}
+.profile-bio-text{font-size:13.5px;line-height:1.65;color:#4a3742;overflow-wrap:anywhere;margin:0}
+.profile-tags-wrap{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+.profile-tags-wrap .tag{margin:0;padding:6px 11px;font-size:11.5px;font-weight:600}
+
+.viewers-strip{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:thin}
+.viewer-tile{flex:0 0 84px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px}
+.viewer-avatar-box{position:relative;width:62px;height:62px;border-radius:50%;padding:2px;background:linear-gradient(135deg,#f4b8d3,#e3a83b)}
+.viewer-avatar-box img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;background:#f8dce9}
+.viewer-lock-badge{position:absolute;top:-2px;right:-2px;width:20px;height:20px;border-radius:50%;background:#1e1912;color:#ffe29a;font-size:10px;display:flex;align-items:center;justify-content:center;border:1.5px solid #fff}
+.viewer-price-chip{padding:2px 7px;border-radius:999px;background:linear-gradient(135deg,#ffe29a,#d4961d);color:#231807;font-size:10px;font-weight:900;cursor:pointer}
+.viewer-name-label{font-size:11px;font-weight:700;color:#3c2a34;max-width:84px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.viewer-open-btn{padding:3px 9px;border-radius:999px;background:#fff0f6;color:#c3437d;font-size:10px;font-weight:800}
+
+.profile-quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.profile-quick-tile{background:#ffffff;border:1px solid #f0dbe6;border-radius:18px;padding:14px;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;box-shadow:0 5px 16px rgba(87,32,62,.04)}
+.profile-quick-tile strong{display:block;font-size:13px;color:#2c1d26}
+.profile-quick-tile span{display:block;font-size:11px;color:#937e8a;margin-top:2px}
+.profile-quick-icon{width:34px;height:34px;border-radius:11px;background:#fff0f6;color:#c3437d;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+
+.profile-edit-card{padding:20px;border-radius:20px}
+.profile-edit-card h3{margin:0 0 20px;color:#2c1d26}
+.profile-edit-card .edit-group{margin-bottom:18px}
+.profile-edit-card .edit-group label{display:block;font-size:13px;font-weight:bold;color:#725866;margin-bottom:8px}
+.profile-edit-card .field{width:100%;margin:0;padding:13px 14px;border:1px solid #ead9e2;border-radius:12px;background:#fffafd;color:#30232b;outline:none}
 .profile-edit-card .field:focus{border-color:#e94b91;box-shadow:0 0 0 3px #e94b9118}
-.profile-edit-card textarea.field{min-height:100px;resize:vertical}
-.profile-edit-card .edit-hint{font-size:11px;line-height:1.5;color:#a18c98;margin-top:8px}
-.profile-edit-card .primary{width:100%;padding:14px;border-radius:12px;background:linear-gradient(100deg,#e94b91,#c3437d);color:white;font-weight:bold;margin-top:8px}
-#profileMessage{margin-top:13px;text-align:center}
+.profile-edit-card textarea.field{min-height:96px;resize:vertical}
+.profile-edit-card .edit-hint{font-size:11px;line-height:1.5;color:#a18c98;margin-top:6px}
+.profile-edit-card .primary{width:100%;padding:14px;border-radius:12px;background:linear-gradient(100deg,#e94b91,#c3437d);color:white;font-weight:bold;margin-top:6px}
+#profileMessage{margin-top:12px;text-align:center}
+.profile-logout-btn{width:100%;padding:13px;border-radius:14px;background:#fff0f3;color:#b83858;font-weight:800;border:1px solid #f7d4de}
 
 /* JETON MERKEZİ */
 .wallet-page{color:#f8f1df}
@@ -288,7 +317,6 @@ nav button.active{color:#df4386;font-weight:bold}
 .ledger-amount.negative{color:#b84d4d}
 .wallet-empty{padding:22px;text-align:center;color:#9d907b;font-size:12px}
 .wallet-message{font-size:11px;line-height:1.5;text-align:center;margin:10px 0;color:#927b4d;min-height:16px}
-
 .wallet-buy-card{position:relative;overflow:hidden;padding:19px 18px;border-radius:19px;border:1px solid #d4a64a77;background:radial-gradient(circle at 90% 10%,#e4bd6726,transparent 40%),linear-gradient(145deg,#1d1911,#0c0b09 80%);box-shadow:0 12px 26px #00000018;color:#f8eed4}
 .wallet-buy-card h3{margin:0 0 6px;font-size:16px;color:#ffe29a;display:flex;align-items:center;gap:8px}
 .wallet-buy-card p{margin:0 0 15px;font-size:12px;line-height:1.55;color:#c2b59b}
@@ -395,6 +423,7 @@ nav button.active{color:#df4386;font-weight:bold}
 .reward-card.wide .reward-amount{position:absolute;right:12px;top:17px}
 .referral-form{flex-direction:column}
 .referral-form button{width:100%}
+.profile-quick-grid{grid-template-columns:1fr}
 }
 @media(max-width:390px){
 .discover-results{grid-template-columns:1fr}
@@ -413,8 +442,6 @@ main{padding:12px}
 .chat-item .avatar{width:46px;height:46px}
 .bubble{max-width:84%;font-size:13px}
 .chat-compose{gap:5px;padding:4px 6px}
-.profile-summary{padding:22px 15px}
-.profile-summary .profile-avatar{width:104px;height:104px}
 .profile-edit-card{padding:16px}
 .chat-attach-button{width:34px!important;height:34px!important}
 }
@@ -1181,19 +1208,24 @@ if(error){alert("İstek reddedilemedi.");return}
 await showFriends();
 }
 
-/* PROFİLİM, PROFİLİME BAKANLAR & ENGELLENENLER */
+/* PROFİLİM (MODERN TASARIM) */
 async function showProfile(){
 const p=myProfile;
-await loadBlockedIds();
+await Promise.all([loadBlockedIds(),loadVipMap([currentUser.id])]);
 const blockedIds=[...blockedUserIds];
+const vipActive=isVipActive(vipMap[currentUser.id]);
 
-const [blockedProfiles,viewsRes]=await Promise.all([
+const [blockedProfiles,viewsRes,walletRes,friendsRes]=await Promise.all([
 getProfilesBatch(blockedIds),
 db.from("profile_views")
 .select("id,viewer_id,viewed_at,unlocked")
 .eq("profile_id",currentUser.id)
 .order("viewed_at",{ascending:false})
-.limit(25)
+.limit(25),
+db.from("wallets").select("balance").eq("user_id",currentUser.id).maybeSingle(),
+db.from("friend_requests")
+.select("id").eq("status","accepted")
+.or(`requester.eq.${currentUser.id},addressee.eq.${currentUser.id}`)
 ]);
 
 const viewRows=viewsRes.data||[];
@@ -1202,28 +1234,32 @@ const viewerProfiles=await getProfilesBatch(viewerIds);
 const viewerMap={};
 viewerProfiles.forEach(vp=>{viewerMap[vp.id]=vp});
 
-const viewersHtml=viewRows.length?`
-<div class="viewers-list">
+const friendCount=(friendsRes.data||[]).length;
+const tokenBalance=Number(walletRes.data?.balance??0).toLocaleString("tr-TR");
+const titleName=p.age?`${safe(p.display_name||"İsimsiz Kullanıcı")}, ${safe(p.age)}`:safe(p.display_name||"İsimsiz Kullanıcı");
+
+const viewersStripHtml=viewRows.length?`
+<div class="viewers-strip">
   ${viewRows.map(v=>{
     const vp=viewerMap[v.viewer_id];
     const unlocked=Boolean(v.unlocked);
-    const label=unlocked?(vp?.display_name||"Kullanıcı"):"Gizli Ziyaretçi";
-    const timeStr=new Date(v.viewed_at).toLocaleString("tr-TR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
-    return `<div class="viewer-row">
-      <img class="avatar ${unlocked?"":"avatar-blur"}" src="${safe(avatar(vp?.avatar_url))}" alt="">
-      <div class="userinfo">
-        <strong>${safe(label)}</strong>
-        <span class="muted">${safe(timeStr)}</span>
+    const label=unlocked?(vp?.display_name||"Kullanıcı"):"Kilidi Aç";
+    const subLabel=unlocked?(vp?.age?`${vp.display_name||"Üye"}, ${vp.age}`:(vp?.display_name||"Üye")):"Gizli";
+    return `<div class="viewer-tile">
+      <div class="viewer-avatar-box">
+        <img class="${unlocked?"":"avatar-blur"}" src="${safe(avatar(vp?.avatar_url))}" alt="">
+        ${unlocked?"":`<span class="viewer-lock-badge">🔒</span>`}
       </div>
+      <div class="viewer-name-label">${safe(subLabel)}</div>
       ${unlocked
-        ?`<button class="secondary" onclick="viewProfile('${safe(v.viewer_id)}')">Gör</button>`
-        :`<button class="unlock-btn" onclick="unlockProfileViewAction(${Number(v.id)})">20 🪙 Aç</button>`}
+        ?`<button class="viewer-open-btn" onclick="viewProfile('${safe(v.viewer_id)}')">Gör</button>`
+        :`<button class="viewer-price-chip" onclick="unlockProfileViewAction(${Number(v.id)})">20 🪙 ${safe(label)}</button>`}
     </div>`;
   }).join("")}
 </div>`:`<div class="muted">Henüz profiline bakan yok.</div>`;
 
-const blockedHtml=blockedIds.length?`
-<div class="blocked-list">
+const blockedListHtml=blockedIds.length?`
+<div class="blocked-list" style="margin-top:12px">
   ${blockedIds.map((id,idx)=>{
     const bp=blockedProfiles[idx];
     return `<div class="blocked-row">
@@ -1232,40 +1268,95 @@ const blockedHtml=blockedIds.length?`
       <button class="secondary" onclick="unblockUserAction('${safe(id)}')">Engeli Kaldır</button>
     </div>`;
   }).join("")}
-</div>`:`<div class="muted">Engellediğin kullanıcı yok.</div>`;
+</div>`:"";
+
+const hobbies=p.hobbies||[];
 
 $("content").innerHTML=`
-<h2>Profilim</h2>
-<div class="card profile-summary">
-<img class="profile-avatar" src="${safe(avatar(p.avatar_url))}" alt="Profil fotoğrafı">
-<h2>${safe(p.display_name||"İsimsiz Kullanıcı")}${vipBadge(currentUser.id)}</h2>
-<div class="profile-details">
-<div class="profile-row"><div class="profile-icon">🎂</div><div><span class="profile-label">Yaş</span><span class="profile-value">${p.age?safe(p.age)+" yaşında":"Belirtilmemiş"}</span></div></div>
-<div class="profile-row"><div class="profile-icon">📍</div><div><span class="profile-label">Yaşadığı şehir</span><span class="profile-value">${safe(p.city||"Belirtilmemiş")}</span></div></div>
-</div>
-<div class="profile-bio"><div class="profile-bio-title">Hakkımda</div><div class="profile-bio-text">${safe(p.bio||"Henüz biyografi eklenmemiş.")}</div></div>
-</div>
-<div class="card">
-<h3>👁 Profilime Bakanlar (${viewRows.length})</h3>
-<div class="muted">Ziyaretçileri görmek için 20 jetonla kilidi aç.</div>
-${viewersHtml}
-</div>
-<div class="card">
-<h3>Engellenenler (${blockedIds.length})</h3>
-${blockedHtml}
-</div>
-<div class="card profile-edit-card">
-<h3>Profili düzenle</h3>
-<div class="edit-group"><label for="photo">Profil fotoğrafı</label><input class="field" id="photo" type="file" accept="image/jpeg,image/png,image/webp"><div class="edit-hint">JPG, PNG veya WEBP. En fazla 3 MB.</div></div>
-<div class="edit-group"><label for="editName">Görünen ad</label><input class="field" id="editName" maxlength="40" value="${safe(p.display_name||"")}" placeholder="Görünen adın"></div>
-<div class="edit-group"><label for="editAge">Yaş</label><input class="field" id="editAge" type="number" min="18" max="99" value="${safe(p.age||"")}" placeholder="Yaşın"></div>
-<div class="edit-group"><label for="editCity">Yaşadığın şehir</label><input class="field" id="editCity" maxlength="60" placeholder="Örn. Mardin, İstanbul, Ankara" value="${safe(p.city||"")}"><div class="edit-hint">Şehrin profilinde ve Keşfet bölümünde herkese açık görünür.</div></div>
-<div class="edit-group"><label for="editBio">Biyografi</label><textarea class="field" id="editBio" maxlength="250" placeholder="Kendinden biraz bahset...">${safe(p.bio||"")}</textarea></div>
-<div class="edit-group"><label for="editHobbies">Hobiler</label><input class="field" id="editHobbies" value="${safe((p.hobbies||[]).join(", "))}" placeholder="Örn. müzik, spor, kitap"><div class="edit-hint">Hobilerini virgülle ayırarak yaz.</div></div>
-<button class="primary" onclick="saveProfile()">Değişiklikleri Kaydet</button>
-<div id="profileMessage" class="muted"></div>
-</div>
-<button class="secondary" onclick="logout()">Çıkış Yap</button>`;
+<div class="profile-page">
+  <div class="profile-hero-shell">
+    <div class="profile-cover-band"></div>
+    <div class="profile-hero-body">
+      <div class="profile-avatar-ring">
+        <img class="profile-avatar" src="${safe(avatar(p.avatar_url))}" alt="Profil fotoğrafı">
+        ${vipActive?`<span class="profile-vip-pill">✦ VIP</span>`:""}
+      </div>
+      <h2 class="profile-hero-name">${titleName}</h2>
+      <div class="profile-hero-meta">
+        <span>📍 ${safe(p.city||"Şehir belirtilmemiş")}</span>
+        ${p.gender?`<span>· ${safe(p.gender)}</span>`:""}
+      </div>
+      ${vipActive?`<div class="profile-vip-banner-pill">✦ PREMIUM VIP ÜYE · ${safe(formatVipRemaining(vipMap[currentUser.id]))}</div>`:""}
+
+      <div class="profile-stats-grid">
+        <div class="profile-stat-item"><strong>${friendCount}</strong><span>Arkadaş</span></div>
+        <div class="profile-stat-item"><strong>${tokenBalance}</strong><span>Jeton</span></div>
+        <div class="profile-stat-item"><strong>${viewRows.length}</strong><span>Ziyaretçi</span></div>
+      </div>
+
+      <div class="profile-cta-row">
+        <button class="profile-cta-btn profile-cta-edit" onclick="document.getElementById('profileEditCard')?.scrollIntoView({behavior:'smooth'})">✎ Profili Düzenle</button>
+        <button class="profile-cta-btn profile-cta-wallet" onclick="openTab('wallet',document.querySelector('[data-tab=wallet]'))">＋ Jeton Yükle</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="profile-section-card">
+    <div class="profile-section-head">
+      <h3>Hakkımda &amp; Biyografi</h3>
+      <small>${hobbies.length} ilgi alanı</small>
+    </div>
+    <p class="profile-bio-text">${safe(p.bio||"Henüz biyografi eklenmemiş.")}</p>
+    ${hobbies.length?`<div class="profile-tags-wrap">${hobbies.map(h=>`<span class="tag">${safe(h)}</span>`).join("")}</div>`:""}
+  </div>
+
+  <div class="profile-section-card">
+    <div class="profile-section-head">
+      <h3>👁 Profilime Bakanlar</h3>
+      <small>Son ziyaretçiler</small>
+    </div>
+    ${viewersStripHtml}
+  </div>
+
+  <div class="profile-quick-grid">
+    <button class="profile-quick-tile" type="button" onclick="document.getElementById('blockedSection')?.scrollIntoView({behavior:'smooth'})">
+      <div>
+        <strong>Engellenenler</strong>
+        <span>${blockedIds.length} kullanıcı</span>
+      </div>
+      <div class="profile-quick-icon">🚫</div>
+    </button>
+    <button class="profile-quick-tile" type="button" onclick="showNotifications()">
+      <div>
+        <strong>Gizlilik &amp; Bildirim</strong>
+        <span>Uyarı ve kayıtlar</span>
+      </div>
+      <div class="profile-quick-icon">🛡</div>
+    </button>
+  </div>
+
+  <div class="card profile-edit-card" id="profileEditCard">
+    <h3>Profili düzenle</h3>
+    <div class="edit-group"><label for="photo">Profil fotoğrafı</label><input class="field" id="photo" type="file" accept="image/jpeg,image/png,image/webp"><div class="edit-hint">JPG, PNG veya WEBP. En fazla 3 MB.</div></div>
+    <div class="edit-group"><label for="editName">Görünen ad</label><input class="field" id="editName" maxlength="40" value="${safe(p.display_name||"")}" placeholder="Görünen adın"></div>
+    <div class="edit-group"><label for="editAge">Yaş</label><input class="field" id="editAge" type="number" min="18" max="99" value="${safe(p.age||"")}" placeholder="Yaşın"></div>
+    <div class="edit-group"><label for="editCity">Yaşadığın şehir</label><input class="field" id="editCity" maxlength="60" placeholder="Örn. Mardin, İstanbul, Ankara" value="${safe(p.city||"")}"><div class="edit-hint">Şehrin profilinde ve Keşfet bölümünde herkese açık görünür.</div></div>
+    <div class="edit-group"><label for="editBio">Biyografi</label><textarea class="field" id="editBio" maxlength="250" placeholder="Kendinden biraz bahset...">${safe(p.bio||"")}</textarea></div>
+    <div class="edit-group"><label for="editHobbies">Hobiler</label><input class="field" id="editHobbies" value="${safe((p.hobbies||[]).join(", "))}" placeholder="Örn. müzik, spor, kitap"><div class="edit-hint">Hobilerini virgülle ayırarak yaz.</div></div>
+    <button class="primary" onclick="saveProfile()">Değişiklikleri Kaydet</button>
+    <div id="profileMessage" class="muted"></div>
+  </div>
+
+  <div class="profile-section-card" id="blockedSection">
+    <div class="profile-section-head">
+      <h3>Engellenen Kullanıcılar</h3>
+      <small>${blockedIds.length} kişi</small>
+    </div>
+    ${blockedIds.length?blockedListHtml:`<div class="muted">Engellediğin kullanıcı yok.</div>`}
+  </div>
+
+  <button class="profile-logout-btn" onclick="logout()">Çıkış Yap</button>
+</div>`;
 }
 
 async function unlockProfileViewAction(viewId){
