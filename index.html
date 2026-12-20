@@ -746,6 +746,25 @@ function genderBadge(gender){
 
 function say(t){if($("message"))$("message").textContent=t}
 
+let cachedIpHashPromise=null;
+async function getClientIpHash(){
+  if(cachedIpHashPromise)return cachedIpHashPromise;
+  cachedIpHashPromise=(async()=>{
+    try{
+      const res=await fetch("https://api.ipify.org?format=json",{cache:"no-store"});
+      if(!res.ok)return "unknown";
+      const data=await res.json();
+      const ip=String(data?.ip||"").trim();
+      if(!ip)return "unknown";
+      const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(ip));
+      return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+    }catch{
+      return "unknown";
+    }
+  })();
+  return cachedIpHashPromise;
+}
+
 /* VIP & GÖRÜNÜRLÜK YARDIMCILARI */
 function isVipActive(expiresAt){
 return Boolean(expiresAt&&new Date(expiresAt).getTime()>Date.now());
@@ -1186,7 +1205,8 @@ async function sendActivityHeartbeat(){
 if(!currentUser||activityRequestRunning||document.visibilityState!=="visible")return;
 activityRequestRunning=true;
 try{
-const {data,error}=await db.rpc("record_activity_heartbeat");
+const ipHash=await getClientIpHash();
+const {data,error}=await db.rpc("record_activity_heartbeat",{p_ip_hash:ipHash});
 if(error){console.error("Aktif kullanım kaydedilemedi:",error);return}
 if(data===true){
 if(activeTab==="wallet")await showWallet();
@@ -2043,7 +2063,8 @@ if(!currentUser||!button)return;
 button.disabled=true;
 button.textContent="İŞLENİYOR...";
 if(message)message.textContent="Günlük ödül kontrol ediliyor...";
-const {data,error}=await db.rpc("claim_daily_reward");
+const ipHash=await getClientIpHash();
+const {data,error}=await db.rpc("claim_daily_reward",{p_ip_hash:ipHash});
 if(error){
 console.error("Günlük ödül hatası:",error);
 if(message)message.textContent="Ödül alınamadı. Biraz sonra tekrar dene.";
@@ -2088,7 +2109,8 @@ if(!code){message.textContent="Önce arkadaşının davet kodunu yaz.";return}
 button.disabled=true;
 button.textContent="KONTROL...";
 message.textContent="Davet kodu kontrol ediliyor...";
-const {data,error}=await db.rpc("claim_referral_code",{p_code:code});
+const ipHash=await getClientIpHash();
+const {data,error}=await db.rpc("claim_referral_code",{p_code:code,p_ip_hash:ipHash});
 button.disabled=false;
 button.textContent="KODU UYGULA";
 if(error){
