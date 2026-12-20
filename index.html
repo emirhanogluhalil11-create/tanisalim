@@ -71,6 +71,25 @@ input,textarea,select{font-size:16px !important}
 .avatar-blur{filter:blur(7px);transform:scale(1.06)}
 .unlock-btn{padding:8px 11px;border-radius:10px;background:linear-gradient(105deg,#252018,#090909);color:#f5d98c;font-size:11px;font-weight:800;border:1px solid #b88b3d66;white-space:nowrap}
 
+/* PROFİL GÖRÜNTÜLEME KARTI (viewProfile) */
+.peer-profile-page{display:flex;flex-direction:column;gap:12px;padding-bottom:14px}
+.peer-back-btn{display:inline-flex;align-items:center;gap:6px;width:fit-content;padding:8px 14px;border-radius:999px;background:#fff;color:#7a3b5a;border:1px solid #edd4e2;font-size:12px;font-weight:700;box-shadow:0 3px 10px rgba(87,32,62,.05)}
+.peer-profile-card{position:relative;overflow:hidden;border-radius:24px;background:#fff;border:1px solid #f0dbe6;box-shadow:0 12px 30px rgba(87,32,62,.08)}
+.peer-cover{height:126px;background:linear-gradient(135deg,#e879b0 0%,#f5bfd6 50%,#efe2ff 100%)}
+.peer-body{padding:0 18px 20px;text-align:center;margin-top:-58px}
+.peer-avatar-ring{position:relative;display:inline-block;padding:4px;border-radius:50%;background:linear-gradient(135deg,#ffe29a,#d4961d 55%,#e94b91);box-shadow:0 8px 22px rgba(180,125,20,.25)}
+.peer-avatar{width:112px;height:112px;border-radius:50%;object-fit:cover;display:block;border:3px solid #fff;background:#f8dce9}
+.peer-name{margin:12px 0 6px;font-size:23px;font-weight:900;color:#2c1d26;overflow-wrap:anywhere}
+.peer-meta{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;font-size:12.5px;color:#7e6775}
+.peer-bio{margin:14px auto 0;max-width:520px;font-size:13.5px;line-height:1.65;color:#4a3742;background:#fff7fb;border:1px solid #f4e2ec;border-radius:16px;padding:12px 14px;overflow-wrap:anywhere}
+.peer-hobbies{margin-top:14px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.peer-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.peer-action-btn{padding:10px 15px;border-radius:999px;font-size:12.5px;font-weight:800;display:inline-flex;align-items:center;gap:6px}
+.peer-action-call{background:linear-gradient(135deg,#dcfce7,#bbf7d0);color:#15803d;border:1px solid #86efac}
+.peer-action-chat{background:linear-gradient(105deg,#e24a8f,#c33977);color:#fff;box-shadow:0 4px 12px rgba(195,57,119,.24)}
+.peer-action-block{background:#fff0f6;color:#9d3b68;border:1px solid #f1cde0}
+.peer-action-report{background:#fff0f0;color:#b33b55;border:1px solid #f9d2d9}
+
 /* MODERASYON */
 .mod-actions{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 .audio-dur{font-size:10.5px;color:#54656f;margin-left:4px;font-weight:700}
@@ -230,52 +249,75 @@ nav button.active{color:#df4386;font-weight:bold;background:linear-gradient(180d
 .chat-icebreaker-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:#fff0f6;color:#c3437d;border:1px solid #f5d4e4;font-size:12px;font-weight:700;white-space:nowrap}
 .chat-icebreaker-btn span{color:#ef4468}
 .chat-icon-action{width:34px;height:34px;border-radius:50%;background:#f0f2f5;color:#54656f;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
-.chat-area{height:58vh;min-height:380px;max-height:620px;overflow-y:auto;background:radial-gradient(circle at 18% 15%,rgba(255,95,162,.16),transparent 42%),radial-gradient(circle at 85% 80%,rgba(168,85,247,.16),transparent 45%),radial-gradient(circle at 50% 50%,rgba(245,194,73,.08),transparent 55%),#efeae2;background-size:auto;padding:16px 16px 14px;scroll-behavior:smooth}
+
+/* ROMANTİK PUDRA-GÜL / ŞAMPANYA / LEYLAK + İNCE KALP & NOKTA DESENİ */
+.chat-area{
+  height:58vh;min-height:380px;max-height:620px;overflow-y:auto;
+  background-color:#fcebf3;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none'%3E%3Cpath d='M24 23c0-3.2 2.6-5.8 5.8-5.8 1.9 0 3.6.9 4.7 2.4 1.1-1.5 2.8-2.4 4.7-2.4 3.2 0 5.8 2.6 5.8 5.8 0 5.4-10.5 11.4-10.5 11.4S24 28.4 24 23z' fill='%23d94b91' fill-opacity='0.065'/%3E%3Ccircle cx='74' cy='68' r='2.1' fill='%23b565d9' fill-opacity='0.14'/%3E%3Ccircle cx='17' cy='76' r='1.5' fill='%23e5a93c' fill-opacity='0.18'/%3E%3Cpath d='M68 20l1.4 3.1 3.1 1.4-3.1 1.4L68 29l-1.4-3.1-3.1-1.4 3.1-1.4z' fill='%23e5a93c' fill-opacity='0.14'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(circle at 14% 16%,rgba(255,128,181,.34),transparent 42%),
+    radial-gradient(circle at 86% 24%,rgba(196,153,255,.30),transparent 44%),
+    radial-gradient(circle at 52% 88%,rgba(247,196,120,.26),transparent 48%),
+    linear-gradient(160deg,#fff7fa 0%,#fcebf3 48%,#f5ecff 100%);
+  background-size:96px 96px,auto,auto,auto,auto;
+  padding:16px 16px 14px;scroll-behavior:smooth;
+}
 .chat-area::-webkit-scrollbar{width:5px}
-.chat-area::-webkit-scrollbar-thumb{background:#c9c1b6;border-radius:999px}
+.chat-area::-webkit-scrollbar-thumb{background:#d9b8ca;border-radius:999px}
 .chat-area .empty{margin-top:120px;background:#ffffffd9;display:inline-block;padding:10px 16px;border-radius:12px;color:#54656f}
-.chat-day-chip{display:block;width:fit-content;margin:0 auto 12px;padding:5px 12px;border-radius:9px;background:#ffffffeb;color:#54656f;font-size:11.5px;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.chat-day-chip{display:block;width:fit-content;margin:0 auto 12px;padding:5px 12px;border-radius:9px;background:#ffffffeb;color:#6e495d;font-size:11.5px;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.06)}
 .msg-row{display:flex;align-items:flex-end;gap:8px;margin:8px 0}
 .msg-row.mine{justify-content:flex-end}
 .msg-row.theirs{justify-content:flex-start}
 .msg-avatar{width:28px;height:28px;border-radius:50%;object-fit:cover;flex-shrink:0;background:#f8dce9}
-.bubble{width:fit-content;max-width:76%;padding:9px 13px;border-radius:14px;overflow-wrap:anywhere;white-space:pre-wrap;font-size:13.5px;line-height:1.45;box-shadow:0 2px 8px rgba(11,20,26,.12)}
-.bubble.mine{background:linear-gradient(135deg,#dcfce7,#c8f7d8);color:#111b21;border-bottom-right-radius:4px;border:1px solid rgba(34,197,94,.22)}
-.bubble.theirs{background:rgba(255,255,255,.95);color:#111b21;border-bottom-left-radius:4px;border:1px solid rgba(240,180,214,.35)}
+.bubble{width:fit-content;max-width:76%;padding:9px 13px;border-radius:14px;overflow-wrap:anywhere;white-space:pre-wrap;font-size:13.5px;line-height:1.45;box-shadow:0 2px 8px rgba(110,45,82,.10)}
+.bubble.mine{background:linear-gradient(135deg,#ffe1ef,#ffd2e8);color:#2d1623;border-bottom-right-radius:4px;border:1px solid rgba(226,74,143,.28)}
+.bubble.theirs{background:rgba(255,255,255,.88);backdrop-filter:blur(8px);color:#2b1e26;border-bottom-left-radius:4px;border:1px solid rgba(235,198,218,.65)}
 .bubble.gift-wrap{background:transparent;box-shadow:none;padding:0;border:0}
-.bubble-time{font-size:10.5px;color:#667781;margin-top:4px;text-align:right;display:flex;justify-content:flex-end;align-items:center;gap:4px}
-.message-status{font-size:10.5px;font-weight:700;color:#667781}
-.message-status.read{color:#53bdeb}
-.chat-bottom-panel{padding:9px 12px 11px;background:#f0f2f5;border-top:1px solid #e4e6e8}
+.bubble-time{font-size:10.5px;color:#7a5b6c;margin-top:4px;text-align:right;display:flex;justify-content:flex-end;align-items:center;gap:4px}
+.message-status{font-size:10.5px;font-weight:700;color:#7a5b6c}
+.message-status.read{color:#c2186b}
+.chat-bottom-panel{padding:9px 12px 11px;background:#fff7fb;border-top:1px solid #efd8e4}
 .chat-gift-row{display:flex;justify-content:center;margin:0 0 8px}
 .chat-gift-row .gift-button{padding:6px 14px;border-radius:999px;background:#ffffff;color:#be185d;font-weight:700;font-size:11.5px;border:1px solid #e5dde1;box-shadow:0 1px 2px rgba(0,0,0,.05)}
-.chat-compose{display:flex;gap:7px;align-items:center;padding:4px 6px;background:#ffffff;border:0;border-radius:999px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.chat-compose{display:flex;gap:7px;align-items:center;padding:4px 6px;background:#ffffff;border:1px solid #f0dbe6;border-radius:999px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
 .chat-compose input{flex:1;min-width:0;margin:0;padding:9px 8px;border:0!important;outline:none;background:transparent!important;box-shadow:none!important;font-size:16px!important;color:#111b21}
-.chat-compose button{width:38px;height:38px;padding:0;background:#00a884;color:#ffffff;border-radius:50%;font-size:14px;font-weight:700;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center}
+.chat-compose button{width:38px;height:38px;padding:0;background:#e24a8f;color:#ffffff;border-radius:50%;font-size:14px;font-weight:700;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center}
 .gift-button{padding:10px 12px;border-radius:11px;background:#fff0f6;color:#c3437d;font-weight:bold;font-size:12px;white-space:nowrap}
 .chat-back{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;margin-bottom:10px;border-radius:999px;background:#ffffff;color:#3b4a54;border:1px solid #e2e6e9;font-size:12px;font-weight:700}
-.chat-info-note{font-size:10.5px;line-height:1.45;color:#667781;text-align:center;margin:7px 4px 0}
+.chat-info-note{font-size:10.5px;line-height:1.45;color:#7d6272;text-align:center;margin:7px 4px 0}
 
 /* SOHBET TAM EKRAN MODU (100dvh) */
-body.chat-fullscreen{overflow:hidden;background:#0d0d0f}
-body.chat-fullscreen #app{max-width:none;width:100%;height:100dvh;min-height:100dvh;padding-bottom:0;display:flex;flex-direction:column}
+body.chat-fullscreen{overflow:hidden;background:#f9edf3}
+body.chat-fullscreen #app{max-width:none;width:100%;height:100dvh;min-height:100dvh;padding-bottom:0;display:flex;flex-direction:column;background:#f9edf3}
 body.chat-fullscreen header,body.chat-fullscreen nav,body.chat-fullscreen .chat-back{display:none!important}
 body.chat-fullscreen main{flex:1;min-height:0;padding:0;display:flex}
 body.chat-fullscreen .chat-page{width:100%;height:100%;padding-bottom:0;display:flex}
-body.chat-fullscreen .chat-shell{width:100%;height:100%;border:0;border-radius:0;box-shadow:none;display:flex;flex-direction:column;background:#0d0d0f}
-body.chat-fullscreen .chat-topbar{background:#141418;border-bottom:1px solid #26262e;color:#fff;flex-shrink:0;flex-wrap:nowrap}
-body.chat-fullscreen .chat-back-icon{background:#25252d;color:#fff}
-body.chat-fullscreen .chat-header-info strong{color:#fff}
+body.chat-fullscreen .chat-shell{width:100%;height:100%;border:0;border-radius:0;box-shadow:none;display:flex;flex-direction:column;background:#fff8fb}
+body.chat-fullscreen .chat-topbar{background:rgba(255,255,255,.94);border-bottom:1px solid #f0dbe6;color:#2c1d26;flex-shrink:0;flex-wrap:nowrap}
+body.chat-fullscreen .chat-back-icon{background:#fff0f6;color:#b83872}
+body.chat-fullscreen .chat-header-info strong{color:#2c1d26}
 body.chat-fullscreen .chat-header-actions{width:auto;justify-content:flex-end}
-body.chat-fullscreen .chat-icebreaker-btn{background:#251822;color:#ff9fd0;border-color:#522843}
-body.chat-fullscreen .chat-icon-action{background:#25252d;color:#e5e7eb}
-body.chat-fullscreen .chat-area{flex:1;height:auto;min-height:0;max-height:none;background:radial-gradient(circle at 20% 18%,rgba(236,72,153,.18),transparent 45%),radial-gradient(circle at 82% 78%,rgba(147,51,234,.2),transparent 48%),#0b0b0d}
-body.chat-fullscreen .chat-bottom-panel{background:#141418;border-top:1px solid #26262e;padding-bottom:calc(10px + env(safe-area-inset-bottom));flex-shrink:0}
-body.chat-fullscreen .chat-quick-chip{background:#221c26;color:#f5c7e0;border-color:#442c3d}
-body.chat-fullscreen .chat-info-note,body.chat-fullscreen .chat-upload-status{color:#9ca3af}
+body.chat-fullscreen .chat-icebreaker-btn{background:#fff0f6;color:#c3437d;border-color:#f5d4e4}
+body.chat-fullscreen .chat-icon-action{background:#fff0f6;color:#8e5874}
+body.chat-fullscreen .chat-area{
+  flex:1;height:auto;min-height:0;max-height:none;
+  background-color:#fae6f0;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none'%3E%3Cpath d='M24 23c0-3.2 2.6-5.8 5.8-5.8 1.9 0 3.6.9 4.7 2.4 1.1-1.5 2.8-2.4 4.7-2.4 3.2 0 5.8 2.6 5.8 5.8 0 5.4-10.5 11.4-10.5 11.4S24 28.4 24 23z' fill='%23d94b91' fill-opacity='0.075'/%3E%3Ccircle cx='74' cy='68' r='2.1' fill='%23b565d9' fill-opacity='0.15'/%3E%3Ccircle cx='17' cy='76' r='1.5' fill='%23e5a93c' fill-opacity='0.19'/%3E%3Cpath d='M68 20l1.4 3.1 3.1 1.4-3.1 1.4L68 29l-1.4-3.1-3.1-1.4 3.1-1.4z' fill='%23e5a93c' fill-opacity='0.15'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(circle at 15% 18%,rgba(255,118,176,.36),transparent 44%),
+    radial-gradient(circle at 85% 26%,rgba(186,140,255,.32),transparent 45%),
+    radial-gradient(circle at 50% 90%,rgba(246,193,115,.28),transparent 50%),
+    linear-gradient(165deg,#fff6fa 0%,#fae6f0 50%,#f3e8ff 100%);
+  background-size:96px 96px,auto,auto,auto,auto;
+}
+body.chat-fullscreen .chat-bottom-panel{background:rgba(255,250,253,.96);border-top:1px solid #efd8e4;padding-bottom:calc(10px + env(safe-area-inset-bottom));flex-shrink:0}
+body.chat-fullscreen .chat-quick-chip{background:#fff0f6;color:#a8366b;border-color:#f2d2e2}
+body.chat-fullscreen .chat-info-note,body.chat-fullscreen .chat-upload-status{color:#8c6e7e}
 
 /* SESLİ MESAJ */
-.chat-mic-button{background:#f0f2f5!important;color:#3b4a54!important;font-size:16px!important}
+.chat-mic-button{background:#fff0f6!important;color:#a8366b!important;font-size:16px!important}
 .chat-mic-button.recording{background:#ef4444!important;color:#ffffff!important;animation:micPulse 1s ease-in-out infinite}
 .chat-cancel-rec-button{background:#fee2e2!important;color:#b91c1c!important;font-size:13px!important;font-weight:800!important}
 .chat-audio-bubble{min-width:210px;max-width:min(82%,300px)!important;padding:8px 10px!important}
@@ -283,13 +325,13 @@ body.chat-fullscreen .chat-info-note,body.chat-fullscreen .chat-upload-status{co
 @keyframes micPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 
 /* FOTOĞRAF MESAJLARI & BENDEN SİL */
-.chat-attach-button{width:36px!important;height:36px!important;flex-shrink:0;padding:0!important;border-radius:50%!important;background:#f0f2f5!important;color:#54656f!important;font-size:20px!important;display:flex;align-items:center;justify-content:center}
+.chat-attach-button{width:36px!important;height:36px!important;flex-shrink:0;padding:0!important;border-radius:50%!important;background:#fff0f6!important;color:#b83872!important;font-size:20px!important;display:flex;align-items:center;justify-content:center}
 .chat-send-button{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center}
 .chat-image-bubble{padding:6px!important;max-width:min(76%,275px)!important}
 .chat-image{display:block;width:100%;max-width:260px;max-height:290px;object-fit:cover;border-radius:10px;cursor:zoom-in;background:#f5e7ee}
 .msg-delete-btn{margin-top:5px;padding:4px 9px;border-radius:999px;background:rgba(184,50,75,.12);color:#b8324b;font-size:10.5px;font-weight:800;display:inline-flex;align-items:center;gap:4px}
 .msg-delete-btn:hover{background:rgba(184,50,75,.22)}
-.chat-upload-status{font-size:11px;text-align:center;color:#54656f;min-height:15px;margin:5px 3px 0}
+.chat-upload-status{font-size:11px;text-align:center;color:#7d6272;min-height:15px;margin:5px 3px 0}
 .chat-lightbox{position:fixed;inset:0;z-index:100000;background:#100912ed;display:flex;align-items:center;justify-content:center;padding:18px}
 .chat-lightbox img{max-width:100%;max-height:85vh;object-fit:contain;border-radius:12px}
 .chat-lightbox-close{position:absolute;top:18px;right:18px;width:42px;height:42px;border-radius:50%;background:#ffffff20;color:white;font-size:25px}
@@ -1407,22 +1449,37 @@ await loadVipMap([id]);
 if(currentUser&&id!==currentUser.id){
 db.from("profile_views").insert({viewer_id:currentUser.id,profile_id:id,unlocked:false}).then(()=>{});
 }
+const rel=relationFor(id);
+const isFriend=rel?.status==="accepted";
+const displayName=data.display_name||data.username||"Kullanıcı";
+const titleName=data.age?`${safe(displayName)}, ${safe(data.age)}`:safe(displayName);
+const hobbies=data.hobbies||[];
+
 $("content").innerHTML=`
-<button class="secondary" onclick="showDiscover()">← Geri</button>
-<div class="card" style="text-align:center">
-<img class="avatar" style="width:100px;height:100px" src="${safe(avatar(data.avatar_url))}">
-<h2>${safe(data.display_name||data.username||"Kullanıcı")}${vipBadge(data.id)}</h2>
-<div>${genderBadge(data.gender)} ${data.age?`<span class="tag">${safe(data.age)} yaşında</span>`:""}</div>
-${data.city?`<p class="muted">📍 ${safe(data.city)}</p>`:""}
-<p class="muted">${safe(data.bio||"Henüz biyografi yok.")}</p>
-<h3>Hobiler</h3>
-${(data.hobbies||[]).map(h=>`<span class="tag">${safe(h)}</span>`).join("")}
-${currentUser&&id!==currentUser.id?`
-<div class="mod-actions">
-  <button class="secondary" onclick="startVoiceCall('${safe(data.id)}')">📞 Sesli Ara</button>
-  <button class="secondary" onclick="blockUserAction('${safe(data.id)}')">🚫 Engelle</button>
-  <button class="danger" onclick="reportUserAction('${safe(data.id)}')">⚑ Şikayet Et</button>
-</div>`:""}
+<div class="peer-profile-page">
+  <button class="peer-back-btn" onclick="showDiscover()">← Keşfet'e dön</button>
+  <div class="peer-profile-card">
+    <div class="peer-cover"></div>
+    <div class="peer-body">
+      <div class="peer-avatar-ring">
+        <img class="peer-avatar" src="${safe(avatar(data.avatar_url))}" alt="Profil fotoğrafı">
+      </div>
+      <h2 class="peer-name">${titleName}${vipBadge(data.id)}</h2>
+      <div class="peer-meta">
+        ${genderBadge(data.gender)}
+        ${data.city?`<span>📍 ${safe(data.city)}</span>`:""}
+      </div>
+      <p class="peer-bio">${safe(data.bio||"Henüz biyografi yok.")}</p>
+      ${hobbies.length?`<div class="peer-hobbies">${hobbies.map(h=>`<span class="tag">${safe(h)}</span>`).join("")}</div>`:""}
+      ${currentUser&&id!==currentUser.id?`
+      <div class="peer-actions">
+        <button class="peer-action-btn peer-action-call" onclick="startVoiceCall('${safe(data.id)}')">📞 Sesli Ara</button>
+        ${isFriend?`<button class="peer-action-btn peer-action-chat" onclick="openChatWith('${safe(data.id)}')">✉ Mesaj Gönder</button>`:""}
+        <button class="peer-action-btn peer-action-block" onclick="blockUserAction('${safe(data.id)}')">🚫 Engelle</button>
+        <button class="peer-action-btn peer-action-report" onclick="reportUserAction('${safe(data.id)}')">⚑ Şikayet Et</button>
+      </div>`:""}
+    </div>
+  </div>
 </div>`;
 }
 
