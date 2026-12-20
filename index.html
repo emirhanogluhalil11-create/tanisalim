@@ -34,8 +34,10 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#fff7fb;color:#30232b;font-family:Arial,sans-serif}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer;border:0}
+button,input,textarea,select{font:inherit;touch-action:manipulation}
+button{cursor:pointer;border:0;transition:transform .12s ease,box-shadow .2s ease}
+button:active{transform:scale(.97)}
+input,textarea,select{font-size:16px !important}
 .hidden{display:none!important}
 
 /* CİNSİYET ROZETLERİ */
@@ -149,13 +151,37 @@ main{padding:18px}
 .notice{background:#fff0f6;padding:12px;border-radius:12px;color:#9b4770;font-size:13px;margin-bottom:15px}
 .empty{text-align:center;padding:22px;color:#917f89}
 nav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid #f0dfe8;display:flex;justify-content:center;z-index:5}
-nav button{flex:1;max-width:150px;background:transparent;color:#907d88;padding:10px 2px;font-size:11px}
+nav button{flex:1;max-width:150px;background:transparent;color:#907d88;padding:10px 2px;font-size:11px;border-radius:14px 14px 0 0}
 nav button span{display:block;font-size:19px;margin-bottom:4px}
-nav button.active{color:#df4386;font-weight:bold}
+nav button.active{color:#df4386;font-weight:bold;background:linear-gradient(180deg,rgba(255,227,241,.55),transparent);box-shadow:0 -2px 14px rgba(223,67,134,.18)}
 #warningPopup{position:fixed;inset:0;background:#0009;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px}
 .warningBox{background:white;border-radius:20px;padding:25px;width:100%;max-width:360px;text-align:center;box-shadow:0 10px 40px #0003}
 .warningBox h2{color:#d97706}
 .warningBox p{line-height:1.6;color:#44333b;overflow-wrap:anywhere}
+
+/* HİKAYE ŞERİDİ & KART AKTİFLİK DETAYI */
+.stories-strip{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 14px;margin-bottom:4px;scrollbar-width:thin}
+.stories-strip::-webkit-scrollbar{height:4px}
+.stories-strip::-webkit-scrollbar-thumb{background:#ecc9db;border-radius:999px}
+.story-item{flex:0 0 68px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;text-align:center}
+.story-ring{position:relative;width:62px;height:62px;border-radius:50%;padding:2.5px;background:linear-gradient(135deg,#ff4fa3,#b526ed,#f5c249);box-shadow:0 4px 14px rgba(223,67,134,.16)}
+.story-ring.vip{background:linear-gradient(135deg,#ffe29a,#d4961d,#ff6adf)}
+.story-ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:2px solid #fff;background:#f8dce9}
+.story-dot{position:absolute;right:1px;bottom:1px;width:12px;height:12px;border-radius:50%;background:#22c55e;border:2px solid #fff}
+.story-name{font-size:11px;font-weight:700;color:#432d3a;max-width:68px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.discover-live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#22c55e;margin-right:4px;vertical-align:middle;box-shadow:0 0 6px rgba(34,197,94,.7)}
+.discover-quick-wave{position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;background:rgba(255,240,246,.95);color:#c2186b;border:1px solid #f4cfe1;font-size:13px;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(194,24,107,.14)}
+
+/* PROFİL TAMAMLANMA ÇİZGİSİ */
+.profile-completion-wrap{margin-top:12px;padding:10px 12px;border-radius:14px;background:#fff7fb;border:1px solid #f2dce8;text-align:left}
+.profile-completion-top{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:#6c4c5d;margin-bottom:6px}
+.profile-completion-track{height:6px;border-radius:999px;background:#f1dce7;overflow:hidden}
+.profile-completion-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#e24a8f,#d4961d);transition:width .3s ease}
+
+/* SOHBET HIZLI CÜMLELER */
+.chat-quick-chips{display:flex;gap:6px;overflow-x:auto;padding:0 0 8px;scrollbar-width:none}
+.chat-quick-chips::-webkit-scrollbar{display:none}
+.chat-quick-chip{flex:0 0 auto;padding:5px 11px;border-radius:999px;background:#fff;color:#7a3b5a;border:1px solid #e7d8e0;font-size:11px;font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.04)}
 
 /* MESAJLAR */
 .chat-page{padding-bottom:14px}
@@ -204,7 +230,7 @@ nav button.active{color:#df4386;font-weight:bold}
 .chat-icebreaker-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:#fff0f6;color:#c3437d;border:1px solid #f5d4e4;font-size:12px;font-weight:700;white-space:nowrap}
 .chat-icebreaker-btn span{color:#ef4468}
 .chat-icon-action{width:34px;height:34px;border-radius:50%;background:#f0f2f5;color:#54656f;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
-.chat-area{height:58vh;min-height:380px;max-height:620px;overflow-y:auto;background:#efeae2;background-image:radial-gradient(#d8d0c5 0.8px,transparent 0.8px);background-size:18px 18px;padding:16px 16px 14px;scroll-behavior:smooth}
+.chat-area{height:58vh;min-height:380px;max-height:620px;overflow-y:auto;background:radial-gradient(circle at 18% 15%,rgba(255,95,162,.16),transparent 42%),radial-gradient(circle at 85% 80%,rgba(168,85,247,.16),transparent 45%),radial-gradient(circle at 50% 50%,rgba(245,194,73,.08),transparent 55%),#efeae2;background-size:auto;padding:16px 16px 14px;scroll-behavior:smooth}
 .chat-area::-webkit-scrollbar{width:5px}
 .chat-area::-webkit-scrollbar-thumb{background:#c9c1b6;border-radius:999px}
 .chat-area .empty{margin-top:120px;background:#ffffffd9;display:inline-block;padding:10px 16px;border-radius:12px;color:#54656f}
@@ -213,10 +239,10 @@ nav button.active{color:#df4386;font-weight:bold}
 .msg-row.mine{justify-content:flex-end}
 .msg-row.theirs{justify-content:flex-start}
 .msg-avatar{width:28px;height:28px;border-radius:50%;object-fit:cover;flex-shrink:0;background:#f8dce9}
-.bubble{width:fit-content;max-width:76%;padding:9px 13px;border-radius:14px;overflow-wrap:anywhere;white-space:pre-wrap;font-size:13.5px;line-height:1.45;box-shadow:0 1px 2px rgba(11,20,26,.12)}
-.bubble.mine{background:#d9fdd3;color:#111b21;border-bottom-right-radius:4px}
-.bubble.theirs{background:#ffffff;color:#111b21;border-bottom-left-radius:4px}
-.bubble.gift-wrap{background:transparent;box-shadow:none;padding:0}
+.bubble{width:fit-content;max-width:76%;padding:9px 13px;border-radius:14px;overflow-wrap:anywhere;white-space:pre-wrap;font-size:13.5px;line-height:1.45;box-shadow:0 2px 8px rgba(11,20,26,.12)}
+.bubble.mine{background:linear-gradient(135deg,#dcfce7,#c8f7d8);color:#111b21;border-bottom-right-radius:4px;border:1px solid rgba(34,197,94,.22)}
+.bubble.theirs{background:rgba(255,255,255,.95);color:#111b21;border-bottom-left-radius:4px;border:1px solid rgba(240,180,214,.35)}
+.bubble.gift-wrap{background:transparent;box-shadow:none;padding:0;border:0}
 .bubble-time{font-size:10.5px;color:#667781;margin-top:4px;text-align:right;display:flex;justify-content:flex-end;align-items:center;gap:4px}
 .message-status{font-size:10.5px;font-weight:700;color:#667781}
 .message-status.read{color:#53bdeb}
@@ -224,7 +250,7 @@ nav button.active{color:#df4386;font-weight:bold}
 .chat-gift-row{display:flex;justify-content:center;margin:0 0 8px}
 .chat-gift-row .gift-button{padding:6px 14px;border-radius:999px;background:#ffffff;color:#be185d;font-weight:700;font-size:11.5px;border:1px solid #e5dde1;box-shadow:0 1px 2px rgba(0,0,0,.05)}
 .chat-compose{display:flex;gap:7px;align-items:center;padding:4px 6px;background:#ffffff;border:0;border-radius:999px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
-.chat-compose input{flex:1;min-width:0;margin:0;padding:9px 8px;border:0!important;outline:none;background:transparent!important;box-shadow:none!important;font-size:13.5px;color:#111b21}
+.chat-compose input{flex:1;min-width:0;margin:0;padding:9px 8px;border:0!important;outline:none;background:transparent!important;box-shadow:none!important;font-size:16px!important;color:#111b21}
 .chat-compose button{width:38px;height:38px;padding:0;background:#00a884;color:#ffffff;border-radius:50%;font-size:14px;font-weight:700;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center}
 .gift-button{padding:10px 12px;border-radius:11px;background:#fff0f6;color:#c3437d;font-weight:bold;font-size:12px;white-space:nowrap}
 .chat-back{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;margin-bottom:10px;border-radius:999px;background:#ffffff;color:#3b4a54;border:1px solid #e2e6e9;font-size:12px;font-weight:700}
@@ -243,8 +269,9 @@ body.chat-fullscreen .chat-header-info strong{color:#fff}
 body.chat-fullscreen .chat-header-actions{width:auto;justify-content:flex-end}
 body.chat-fullscreen .chat-icebreaker-btn{background:#251822;color:#ff9fd0;border-color:#522843}
 body.chat-fullscreen .chat-icon-action{background:#25252d;color:#e5e7eb}
-body.chat-fullscreen .chat-area{flex:1;height:auto;min-height:0;max-height:none;background:#0b0b0d;background-image:none}
+body.chat-fullscreen .chat-area{flex:1;height:auto;min-height:0;max-height:none;background:radial-gradient(circle at 20% 18%,rgba(236,72,153,.18),transparent 45%),radial-gradient(circle at 82% 78%,rgba(147,51,234,.2),transparent 48%),#0b0b0d}
 body.chat-fullscreen .chat-bottom-panel{background:#141418;border-top:1px solid #26262e;padding-bottom:calc(10px + env(safe-area-inset-bottom));flex-shrink:0}
+body.chat-fullscreen .chat-quick-chip{background:#221c26;color:#f5c7e0;border-color:#442c3d}
 body.chat-fullscreen .chat-info-note,body.chat-fullscreen .chat-upload-status{color:#9ca3af}
 
 /* SESLİ MESAJ */
@@ -414,9 +441,10 @@ body.chat-fullscreen .chat-info-note,body.chat-fullscreen .chat-upload-status{co
 
 .vip-boost-tag{position:absolute;top:-11px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:10px;font-weight:900;letter-spacing:.4px;color:#231807;background:linear-gradient(135deg,#ffe29a,#d4961d);border:1.5px solid #fff;border-radius:999px;padding:3px 11px;box-shadow:0 4px 12px rgba(180,125,20,.28)}
 
-.discover-avatar-wrap{width:92px;height:92px;border-radius:22px;overflow:hidden;background:#fff0f6;box-shadow:0 6px 16px rgba(87,32,62,.10);margin-bottom:11px;flex-shrink:0}
+.discover-avatar-wrap{position:relative;width:92px;height:92px;border-radius:22px;overflow:hidden;background:#fff0f6;box-shadow:0 6px 16px rgba(87,32,62,.10);margin-bottom:11px;flex-shrink:0}
 .discover-card.is-vip .discover-avatar-wrap{box-shadow:0 0 0 2px #f2cc6b,0 8px 18px rgba(180,125,20,.22)}
 .discover-avatar{width:100%;height:100%;object-fit:cover;display:block}
+.discover-card-dot{position:absolute;right:6px;bottom:6px;width:12px;height:12px;border-radius:50%;background:#22c55e;border:2px solid #fff;box-shadow:0 0 8px rgba(34,197,94,.7)}
 
 .discover-name{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;font-size:16px;font-weight:900;color:#2c1d26;line-height:1.25}
 .discover-name .vip-badge{margin-left:0}
@@ -1213,6 +1241,7 @@ $("content").innerHTML=`
   </div>
   <p class="discover-description">Güvenli tanışma sitesi ve arkadaşlık sitesi deneyiminde yeni arkadaş edin, profilleri incele ve online sohbete başla.</p>
 </div>
+<div id="discoverStories" class="stories-strip"></div>
 <div class="discover-search">
   <span class="discover-search-icon">⌕</span>
   <input id="search" placeholder="İsim veya kullanıcı ara..." oninput="filterProfiles()">
@@ -1260,7 +1289,26 @@ return new Date(b.created_at||0)-new Date(a.created_at||0);
 });
 
 requests=r.data||[];
+renderStoriesStrip();
 filterProfiles();
+}
+
+function renderStoriesStrip(){
+const strip=$("discoverStories");
+if(!strip)return;
+const top=profiles.slice(0,12);
+if(!top.length){strip.innerHTML="";return}
+strip.innerHTML=top.map(p=>{
+const vip=isVipActive(vipMap[p.id]);
+const name=p.display_name||p.username||"Üye";
+return `<div class="story-item" onclick="viewProfile('${safe(p.id)}')">
+  <div class="story-ring ${vip?"vip":""}">
+    <img src="${safe(avatar(p.avatar_url))}" alt="" loading="lazy">
+    <span class="story-dot"></span>
+  </div>
+  <span class="story-name">${safe(name)}</span>
+</div>`;
+}).join("");
 }
 
 function filterProfiles(){
@@ -1324,11 +1372,13 @@ const nameWithAge=p.age?`${safe(displayName)}, ${safe(p.age)}`:safe(displayName)
 return `
 <div class="discover-card ${vip?"is-vip":""}">
   ${vip?`<div class="vip-boost-tag">✦ ÖNE ÇIKAN VIP</div>`:""}
+  <button class="discover-quick-wave" type="button" title="Selam gönder" onclick="sendRequest('${safe(p.id)}')">♥</button>
   <div class="discover-avatar-wrap">
     <img class="discover-avatar" src="${safe(avatar(p.avatar_url))}" alt="Profil fotoğrafı" loading="lazy">
+    <span class="discover-card-dot" title="Aktif"></span>
   </div>
   <div class="discover-name">${nameWithAge}${vipBadge(p.id)}</div>
-  <div class="discover-city">${genderBadge(p.gender)}${p.city?` · 📍 ${safe(p.city)}`:""}</div>
+  <div class="discover-city"><span class="discover-live-dot"></span>${genderBadge(p.gender)}${p.city?` · 📍 ${safe(p.city)}`:""}</div>
   <div class="discover-bio">${safe(p.bio||"Henüz biyografi eklenmemiş.")}</div>
   ${hobbies.length?`<div class="discover-tags">${hobbies.map(h=>`<span class="tag">${safe(h)}</span>`).join("")}</div>`:""}
   <div class="discover-actions">
@@ -1647,6 +1697,8 @@ const blockedListHtml=blockedIds.length?`
 </div>`:"";
 
 const hobbies=p.hobbies||[];
+const completionScore=[p.avatar_url,p.city,p.bio,hobbies.length>0].filter(Boolean).length;
+const completionPct=Math.round((completionScore/4)*100);
 
 $("content").innerHTML=`
 <div class="profile-page">
@@ -1663,6 +1715,16 @@ $("content").innerHTML=`
         ${effectiveGender?`<span>· ${genderBadge(effectiveGender)}</span>`:""}
       </div>
       ${vipActive?`<div class="profile-vip-banner-pill">✦ PREMIUM VIP ÜYE · ${safe(formatVipRemaining(vipMap[currentUser.id]))}</div>`:""}
+
+      <div class="profile-completion-wrap">
+        <div class="profile-completion-top">
+          <span>Profil doluluğu</span>
+          <span>%${completionPct}</span>
+        </div>
+        <div class="profile-completion-track">
+          <div class="profile-completion-fill" style="width:${completionPct}%"></div>
+        </div>
+      </div>
 
       <div class="profile-stats-grid">
         <div class="profile-stat-item"><strong>${friendCount}</strong><span>Arkadaş</span></div>
@@ -2027,9 +2089,14 @@ const filtered=chatThreadsCache.filter(t=>t.name.toLocaleLowerCase("tr").include
 renderChatThreadItems(filtered);
 }
 
-function insertIcebreaker(){
+function insertIcebreaker(customText){
 const input=$("chatInput");
 if(!input)return;
+if(customText){
+input.value=customText;
+input.focus();
+return;
+}
 const prompts=[
 "Selam! Profilindeki fotoğraf çok hoşuma gitti, şu an neredesin?",
 "Hafta sonu için favori kahve ya da gezi planın var mı?",
@@ -2181,6 +2248,11 @@ $("content").innerHTML=`
   </div>
 
   <div class="chat-bottom-panel">
+   <div class="chat-quick-chips">
+    <button class="chat-quick-chip" type="button" onclick="insertIcebreaker('Selam, nasılsın? 😊')">Selam 👋</button>
+    <button class="chat-quick-chip" type="button" onclick="insertIcebreaker('Bugün nasıl geçiyor?')">Bugün nasıl? ✨</button>
+    <button class="chat-quick-chip" type="button" onclick="insertIcebreaker('Bir kahveye ne dersin? ☕')">Kahve? ☕</button>
+   </div>
    ${canSendGift?`
    <div class="chat-gift-row">
     <button class="gift-button" onclick="openGiftMenu()">🎁 Hediye Gönder</button>
@@ -2204,6 +2276,13 @@ $("content").innerHTML=`
   </div>
  </div>
 </div>`;
+
+const chatInputEl=$("chatInput");
+if(chatInputEl){
+  chatInputEl.addEventListener("blur",()=>{
+    setTimeout(()=>window.scrollTo(0,0),60);
+  });
+}
 
 document.body.classList.add("chat-fullscreen");
 await loadChatMessages();
