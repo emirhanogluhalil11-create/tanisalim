@@ -192,6 +192,7 @@ nav button.active{color:#df4386;font-weight:bold}
 .chat-date{font-size:11.5px;color:#667781}
 .unread-message{background:#25d366;color:#ffffff;font-size:11px;font-weight:700;min-width:20px;height:20px;padding:0 6px;border-radius:999px;display:flex;align-items:center;justify-content:center}
 .chat-topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 15px;background:#ffffff;border-bottom:1px solid #e9edef}
+.chat-back-icon{width:34px;height:34px;border-radius:50%;background:#f0f2f5;color:#111b21;font-size:18px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
 .chat-header{display:flex;align-items:center;gap:11px;min-width:0;flex:1;margin:0;padding:0;border:0;background:transparent;box-shadow:none}
 .chat-header .avatar-wrap{position:relative;flex-shrink:0}
 .chat-header .avatar{width:42px;height:42px;border-radius:50%}
@@ -228,6 +229,23 @@ nav button.active{color:#df4386;font-weight:bold}
 .gift-button{padding:10px 12px;border-radius:11px;background:#fff0f6;color:#c3437d;font-weight:bold;font-size:12px;white-space:nowrap}
 .chat-back{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;margin-bottom:10px;border-radius:999px;background:#ffffff;color:#3b4a54;border:1px solid #e2e6e9;font-size:12px;font-weight:700}
 .chat-info-note{font-size:10.5px;line-height:1.45;color:#667781;text-align:center;margin:7px 4px 0}
+
+/* SOHBET TAM EKRAN MODU (100dvh) */
+body.chat-fullscreen{overflow:hidden;background:#0d0d0f}
+body.chat-fullscreen #app{max-width:none;width:100%;height:100dvh;min-height:100dvh;padding-bottom:0;display:flex;flex-direction:column}
+body.chat-fullscreen header,body.chat-fullscreen nav,body.chat-fullscreen .chat-back{display:none!important}
+body.chat-fullscreen main{flex:1;min-height:0;padding:0;display:flex}
+body.chat-fullscreen .chat-page{width:100%;height:100%;padding-bottom:0;display:flex}
+body.chat-fullscreen .chat-shell{width:100%;height:100%;border:0;border-radius:0;box-shadow:none;display:flex;flex-direction:column;background:#0d0d0f}
+body.chat-fullscreen .chat-topbar{background:#141418;border-bottom:1px solid #26262e;color:#fff;flex-shrink:0;flex-wrap:nowrap}
+body.chat-fullscreen .chat-back-icon{background:#25252d;color:#fff}
+body.chat-fullscreen .chat-header-info strong{color:#fff}
+body.chat-fullscreen .chat-header-actions{width:auto;justify-content:flex-end}
+body.chat-fullscreen .chat-icebreaker-btn{background:#251822;color:#ff9fd0;border-color:#522843}
+body.chat-fullscreen .chat-icon-action{background:#25252d;color:#e5e7eb}
+body.chat-fullscreen .chat-area{flex:1;height:auto;min-height:0;max-height:none;background:#0b0b0d;background-image:none}
+body.chat-fullscreen .chat-bottom-panel{background:#141418;border-top:1px solid #26262e;padding-bottom:calc(10px + env(safe-area-inset-bottom));flex-shrink:0}
+body.chat-fullscreen .chat-info-note,body.chat-fullscreen .chat-upload-status{color:#9ca3af}
 
 /* SESLİ MESAJ */
 .chat-mic-button{background:#f0f2f5!important;color:#3b4a54!important;font-size:16px!important}
@@ -491,8 +509,8 @@ nav button.active{color:#df4386;font-weight:bold}
 .discover-results{grid-template-columns:1fr}
 }
 @media(max-width:600px){
-.chat-topbar{flex-wrap:wrap;padding:11px 12px}
-.chat-header-actions{width:100%;justify-content:flex-end}
+.chat-topbar:not(body.chat-fullscreen .chat-topbar){flex-wrap:wrap;padding:11px 12px}
+.chat-topbar:not(body.chat-fullscreen .chat-topbar) .chat-header-actions{width:100%;justify-content:flex-end}
 }
 @media(max-width:480px){
 main{padding:12px}
@@ -1969,6 +1987,7 @@ message.textContent="Bu davet kodu daha önce kullanılmış veya geçersiz.";
 
 /* MESAJLAŞMA */
 function stopChatPolling(){
+document.body.classList.remove("chat-fullscreen");
 cancelVoiceRecording(true);
 if(chatTimer)clearInterval(chatTimer);
 chatTimer=null;
@@ -2139,6 +2158,7 @@ $("content").innerHTML=`
  <button class="chat-back" onclick="showMessages()">← Mesajlara dön</button>
  <div class="chat-shell">
   <div class="chat-topbar">
+   <button class="chat-back-icon" type="button" title="Mesajlara dön" onclick="showMessages()">←</button>
    <div class="chat-header">
     <div class="avatar-wrap">
      <img class="avatar" src="${safe(avatar(p?.avatar_url))}" alt="">
@@ -2185,6 +2205,7 @@ $("content").innerHTML=`
  </div>
 </div>`;
 
+document.body.classList.add("chat-fullscreen");
 await loadChatMessages();
 chatTimer=setInterval(loadChatMessages,3500);
 }
