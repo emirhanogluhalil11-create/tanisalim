@@ -237,11 +237,13 @@ nav button.active{color:#df4386;font-weight:bold}
 .chat-audio-player{display:block;width:100%;height:34px;margin-bottom:2px}
 @keyframes micPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 
-/* FOTOĞRAF MESAJLARI */
+/* FOTOĞRAF MESAJLARI & BENDEN SİL */
 .chat-attach-button{width:36px!important;height:36px!important;flex-shrink:0;padding:0!important;border-radius:50%!important;background:#f0f2f5!important;color:#54656f!important;font-size:20px!important;display:flex;align-items:center;justify-content:center}
 .chat-send-button{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center}
 .chat-image-bubble{padding:6px!important;max-width:min(76%,275px)!important}
 .chat-image{display:block;width:100%;max-width:260px;max-height:290px;object-fit:cover;border-radius:10px;cursor:zoom-in;background:#f5e7ee}
+.msg-delete-btn{margin-top:5px;padding:4px 9px;border-radius:999px;background:rgba(184,50,75,.12);color:#b8324b;font-size:10.5px;font-weight:800;display:inline-flex;align-items:center;gap:4px}
+.msg-delete-btn:hover{background:rgba(184,50,75,.22)}
 .chat-upload-status{font-size:11px;text-align:center;color:#54656f;min-height:15px;margin:5px 3px 0}
 .chat-lightbox{position:fixed;inset:0;z-index:100000;background:#100912ed;display:flex;align-items:center;justify-content:center;padding:18px}
 .chat-lightbox img{max-width:100%;max-height:85vh;object-fit:contain;border-radius:12px}
@@ -1183,7 +1185,7 @@ if(tab==="wallet")await showWallet();
 if(tab==="messages")await showMessages();
 }
 
-/* KEŞFET (MODERN TASARIM + VIP ÜST SIRADA + CİNSİYET ROZETİ) */
+/* KEŞFET */
 async function showDiscover(){
 $("content").innerHTML=`
 <div class="discover-head">
@@ -1385,7 +1387,6 @@ if(error){alert("Şikayet gönderilemedi.");return}
 alert("Şikayetiniz alındı.");
 }
 
-/* HIZLI PROFİL GETİRİCİ (CACHE) */
 async function getProfile(id){
 if(profileCache.has(id))return profileCache.get(id);
 const {data}=await db.from("profiles").select("id,display_name,avatar_url,age,gender,hobbies").eq("id",id).maybeSingle();
@@ -1564,7 +1565,7 @@ if(error){alert("İstek reddedilemedi.");return}
 await showFriends();
 }
 
-/* PROFİLİM (MODERN TASARIM) */
+/* PROFİLİM */
 async function showProfile(){
 const p=myProfile;
 const effectiveGender=p.gender||currentUser?.user_metadata?.gender||"";
@@ -1966,7 +1967,7 @@ message.textContent="Bu davet kodu daha önce kullanılmış veya geçersiz.";
 }
 }
 
-/* MESAJLAŞMA (TEK RPC HIZLANDIRMA) */
+/* MESAJLAŞMA */
 function stopChatPolling(){
 cancelVoiceRecording(true);
 if(chatTimer)clearInterval(chatTimer);
@@ -2186,6 +2187,36 @@ $("content").innerHTML=`
 
 await loadChatMessages();
 chatTimer=setInterval(loadChatMessages,3500);
+}
+
+/* BENDEN SİL (message_deletions) */
+async function loadHiddenMessageIds(){
+if(!currentUser?.id)return new Set();
+const {data,error}=await db
+.from("message_deletions")
+.select("message_id")
+.eq("user_id",currentUser.id);
+if(error){
+console.error("Gizlenen mesajlar alınamadı:",error);
+return new Set();
+}
+return new Set((data||[]).map(row=>row.message_id));
+}
+
+async function deleteMessageForMe(messageId){
+if(!messageId||!currentUser?.id)return;
+if(!confirm("Bu fotoğrafı sadece kendi sohbetinden silmek istiyor musun?"))return;
+
+const {data,error}=await db.rpc("delete_message_for_me",{p_message_id:messageId});
+if(error||!data?.ok){
+alert("Silinemedi: "+(error?.message||data?.reason||"Bilinmeyen hata"));
+return;
+}
+
+const el=document.querySelector(`[data-message-id="${messageId}"]`);
+if(el)el.remove();
+const status=$("chatUploadStatus");
+if(status)status.textContent="Fotoğraf senden silindi ✓";
 }
 
 /* HEDİYE KARTI YARDIMCILARI */
@@ -2534,15 +2565,19 @@ try{
 const conversationId=activeConversationId;
 await markChatAsRead(conversationId);
 if(activeConversationId!==conversationId)return;
-const {data,error}=await db.from("messages")
+const [msgsRes,hiddenIds]=await Promise.all([
+db.from("messages")
 .select("id,conversation_id,sender_id,content,created_at,read_at")
-.eq("conversation_id",conversationId).order("created_at",{ascending:true}).limit(200);
-if(error){console.error("Mesajlar yüklenemedi:",error);return}
+.eq("conversation_id",conversationId).order("created_at",{ascending:true}).limit(200),
+loadHiddenMessageIds()
+]);
+if(msgsRes.error){console.error("Mesajlar yüklenemedi:",msgsRes.error);return}
 const area=$("chatArea");
 if(!area)return;
 const wasAtBottom=area.scrollHeight-area.scrollTop-area.clientHeight<80;
 const peerAvatar=safe(avatar(activeChatFriendProfile?.avatar_url));
-if(!data?.length){
+const data=(msgsRes.data||[]).filter(m=>!hiddenIds.has(m.id));
+if(!data.length){
 area.innerHTML="<div class='empty'>Henüz mesaj yok. İlk mesajı sen gönder!</div>";
 }else{
 const dayChip="<span class='chat-day-chip'>Bugün</span>";
@@ -2558,7 +2593,7 @@ const peerLabel=safe(activeChatFriendProfile?.display_name||"Arkadaşın");
 const giftNote=mine
 ?`Sen ${peerLabel}'e ${safe(g.emoji)} ${safe(g.name)} gönderdin`
 :`${peerLabel} sana ${safe(g.emoji)} ${safe(g.name)} gönderdi`;
-return `<div class="msg-row ${mine?"mine":"theirs"}">${peerImg}<div class="bubble gift-wrap">
+return `<div class="msg-row ${mine?"mine":"theirs"}" data-message-id="${safe(m.id)}">${peerImg}<div class="bubble gift-wrap">
 <div class="gift-bubble-card">
   <div class="gift-bubble-top">✦ ÖZEL HEDİYE KARTI</div>
   <div class="gift-bubble-main">
@@ -2575,21 +2610,22 @@ return `<div class="msg-row ${mine?"mine":"theirs"}">${peerImg}<div class="bubbl
 
 if(isChatImage(m.content)){
 const imageUrl=getChatImageUrl(m.content);
-return `<div class="msg-row ${mine?"mine":"theirs"}">${peerImg}<div class="bubble ${mine?"mine":"theirs"} chat-image-bubble">
+return `<div class="msg-row ${mine?"mine":"theirs"}" data-message-id="${safe(m.id)}">${peerImg}<div class="bubble ${mine?"mine":"theirs"} chat-image-bubble">
 <img class="chat-image" src="${safe(imageUrl)}" alt="Gönderilen fotoğraf" loading="lazy" onclick="openChatImage('${safe(imageUrl)}')">
 <div class="bubble-time">${time}${status}</div>
+<button type="button" class="msg-delete-btn" onclick="deleteMessageForMe('${safe(m.id)}')">🗑 Benden Sil</button>
 </div></div>`;
 }
 
 if(isChatAudio(m.content)){
 const audioUrl=getChatAudioUrl(m.content);
-return `<div class="msg-row ${mine?"mine":"theirs"}">${peerImg}<div class="bubble ${mine?"mine":"theirs"} chat-audio-bubble">
+return `<div class="msg-row ${mine?"mine":"theirs"}" data-message-id="${safe(m.id)}">${peerImg}<div class="bubble ${mine?"mine":"theirs"} chat-audio-bubble">
 <audio class="chat-audio-player" controls preload="metadata" src="${safe(audioUrl)}"></audio>
 <div class="bubble-time">🎙 <span class="audio-dur"></span> ${time}${status}</div>
 </div></div>`;
 }
 
-return `<div class="msg-row ${mine?"mine":"theirs"}">${peerImg}<div class="bubble ${mine?"mine":"theirs"}">${safe(m.content)}<div class="bubble-time">${time}${status}</div></div></div>`;
+return `<div class="msg-row ${mine?"mine":"theirs"}" data-message-id="${safe(m.id)}">${peerImg}<div class="bubble ${mine?"mine":"theirs"}">${safe(m.content)}<div class="bubble-time">${time}${status}</div></div></div>`;
 }).join("");
 area.querySelectorAll(".chat-audio-player").forEach(bindAudioDuration);
 }
