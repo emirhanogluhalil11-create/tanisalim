@@ -38,6 +38,11 @@ button,input,textarea,select{font:inherit}
 button{cursor:pointer;border:0}
 .hidden{display:none!important}
 
+/* CİNSİYET ROZETLERİ */
+.gender-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;vertical-align:middle}
+.gender-badge.female{background:#ffe3f1;color:#c2186b;border:1px solid #f7b6d6}
+.gender-badge.male{background:#e0f0ff;color:#1565c0;border:1px solid #b3d8ff}
+
 /* VIP ROZET, AYRICALIK & GÖRÜNÜRLÜK */
 .vip-badge{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:800;background:linear-gradient(135deg,#ffe29a,#d4961d);color:#231807;vertical-align:middle;margin-left:5px;box-shadow:0 1px 6px rgba(212,150,29,.35)}
 .vip-banner{padding:14px 16px;border-radius:16px;border:1px solid #d4a64a77;background:linear-gradient(145deg,#1d1911,#0c0b09);color:#ffe29a;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
@@ -568,7 +573,7 @@ main{padding:12px}
     <img id="callAvatar" class="call-avatar" src="" alt="">
     <div id="callPeerName" class="call-peer-name">Kullanıcı</div>
     <div id="callStatus" class="call-status">Aranıyor...</div>
-    <div class="call-billing-note">🪙 Her 10 saniyede 10 jeton</div>
+    <div class="call-billing-note">🪙 Her 10 saniyede 10 jeton (Erkek ↔ Kadın)</div>
     <div id="callTimer" class="call-timer">00:00</div>
     <div id="callActions" class="call-actions"></div>
   </div>
@@ -642,6 +647,12 @@ const GIFT_CATALOG={
 const $=id=>document.getElementById(id);
 const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const avatar=url=>url||"https://placehold.co/120x120/f8dce9/c3437d?text=♥";
+
+function genderBadge(gender){
+  if(gender==="Kadın")return `<span class="gender-badge female">♀ Kadın</span>`;
+  if(gender==="Erkek")return `<span class="gender-badge male">♂ Erkek</span>`;
+  return "";
+}
 
 function say(t){if($("message"))$("message").textContent=t}
 
@@ -786,9 +797,17 @@ myProfile=data;
 profileCache.set(user.id,data);
 
 const metadataAge=Number(user.user_metadata?.age);
+const metadataGender=user.user_metadata?.gender;
+const profilePatch={};
 if(!myProfile.age&&Number.isInteger(metadataAge)&&metadataAge>=18&&metadataAge<=99){
-const {data:updated}=await db.from("profiles").update({age:metadataAge}).eq("id",user.id).select().maybeSingle();
-if(updated){myProfile=updated;profileCache.set(user.id,updated)}
+  profilePatch.age=metadataAge;
+}
+if(!myProfile.gender&&["Kadın","Erkek"].includes(metadataGender)){
+  profilePatch.gender=metadataGender;
+}
+if(Object.keys(profilePatch).length){
+  const {data:updated}=await db.from("profiles").update(profilePatch).eq("id",user.id).select().maybeSingle();
+  if(updated){myProfile=updated;profileCache.set(user.id,updated)}
 }
 
 if(!Number.isInteger(Number(myProfile.age))||Number(myProfile.age)<18){
@@ -863,7 +882,9 @@ actionsEl.innerHTML=`
   <button class="call-btn accept" onclick="acceptVoiceCall()">✓ Yanıtla</button>
   <button class="call-btn hangup" onclick="rejectVoiceCall()">✕ Reddet</button>`;
 }else{
-statusEl.textContent=callState.connected?`Bağlandı · Harcanan: ${callState.spentTokens} 🪙`:"Çalıyor...";
+statusEl.textContent=callState.connected
+  ?(callState.role==="caller"?`Bağlandı · Kesilen: ${callState.spentTokens} 🪙`:"Bağlandı")
+  :"Çalıyor...";
 actionsEl.innerHTML=`
   <button class="call-btn mute ${callState.muted?"active":""}" onclick="toggleCallMute()">${callState.muted?"🔇 Aç":"🎙 Kapat"}</button>
   <button class="call-btn hangup" onclick="hangupVoiceCall(true)">📞 Kapat</button>`;
@@ -957,6 +978,24 @@ callLocalStream.getAudioTracks().forEach(t=>{t.enabled=!callState.muted});
 renderCallUI();
 }
 
+async function tickCallBilling(callerId,calleeId,callId){
+  const {data,error}=await db.rpc("bill_voice_call_tick",{
+    p_caller_id:callerId,
+    p_callee_id:calleeId,
+    p_amount:CALL_BILL_TOKENS,
+    p_call_id:callId?String(callId):null
+  });
+  if(error){
+    console.error("RPC error:",error.message,error.details,error.hint);
+    return {ok:false,reason:"rpc_error"};
+  }
+  if(!data?.ok){
+    console.warn("Billing rejected:",data);
+    return {ok:false,reason:data?.reason||"insufficient_balance"};
+  }
+  return {ok:true,skipped:Boolean(data?.skipped),amount:Number(data?.amount||0)};
+}
+
 function startCallTimers(){
 stopCallTimers();
 callSecTimer=setInterval(()=>{
@@ -965,22 +1004,25 @@ callState.seconds++;
 const tEl=$("callTimer");
 if(tEl)tEl.textContent=formatRecTime(callState.seconds);
 },1000);
+
+if(callState.role!=="caller")return;
+
 callBillTimer=setInterval(async()=>{
 if(!callState.active||!callState.connected||callBillingBusy)return;
 callBillingBusy=true;
 try{
-const {data,error}=await db.rpc("charge_call_tokens",{
-  p_peer_id:callState.peerId,p_call_id:callState.callId,p_amount:CALL_BILL_TOKENS
-});
-if(error||data!==true){
+const res=await tickCallBilling(currentUser.id,callState.peerId,callState.callId);
+if(!res.ok){
   hangupVoiceCall(true,"Jeton bakiyen yetersiz olduğu için arama sonlandırıldı.");
   return;
 }
-callState.spentTokens+=CALL_BILL_TOKENS;
-renderCallUI();
-if(activeTab==="wallet")await showWallet();
+if(!res.skipped){
+  callState.spentTokens+=res.amount||CALL_BILL_TOKENS;
+  renderCallUI();
+  if(activeTab==="wallet")await showWallet();
+}
 }catch(e){
-hangupVoiceCall(true,"Jeton kontrolü yapılamadı, arama sonlandırıldı.");
+console.error("Call billing error:",e);
 }finally{
 callBillingBusy=false;
 }
@@ -1141,7 +1183,7 @@ if(tab==="wallet")await showWallet();
 if(tab==="messages")await showMessages();
 }
 
-/* KEŞFET (MODERN TASARIM + VIP ÜST SIRADA) */
+/* KEŞFET (MODERN TASARIM + VIP ÜST SIRADA + CİNSİYET ROZETİ) */
 async function showDiscover(){
 $("content").innerHTML=`
 <div class="discover-head">
@@ -1266,7 +1308,7 @@ return `
     <img class="discover-avatar" src="${safe(avatar(p.avatar_url))}" alt="Profil fotoğrafı" loading="lazy">
   </div>
   <div class="discover-name">${nameWithAge}${vipBadge(p.id)}</div>
-  ${p.city?`<div class="discover-city">📍 ${safe(p.city)}</div>`:`<div class="discover-city">&nbsp;</div>`}
+  <div class="discover-city">${genderBadge(p.gender)}${p.city?` · 📍 ${safe(p.city)}`:""}</div>
   <div class="discover-bio">${safe(p.bio||"Henüz biyografi eklenmemiş.")}</div>
   ${hobbies.length?`<div class="discover-tags">${hobbies.map(h=>`<span class="tag">${safe(h)}</span>`).join("")}</div>`:""}
   <div class="discover-actions">
@@ -1288,7 +1330,7 @@ await showDiscover();
 
 async function viewProfile(id){
 const {data,error}=await db.from("profiles")
-.select("id,username,display_name,bio,avatar_url,hobbies,age,city").eq("id",id).maybeSingle();
+.select("id,username,display_name,bio,avatar_url,hobbies,age,city,gender").eq("id",id).maybeSingle();
 if(error||!data||Number(data.age)<18){$("content").innerHTML="Profil açılamadı.";return}
 profileCache.set(id,data);
 await loadVipMap([id]);
@@ -1300,7 +1342,7 @@ $("content").innerHTML=`
 <div class="card" style="text-align:center">
 <img class="avatar" style="width:100px;height:100px" src="${safe(avatar(data.avatar_url))}">
 <h2>${safe(data.display_name||data.username||"Kullanıcı")}${vipBadge(data.id)}</h2>
-${data.age?`<span class="tag">${safe(data.age)} yaşında</span>`:""}
+<div>${genderBadge(data.gender)} ${data.age?`<span class="tag">${safe(data.age)} yaşında</span>`:""}</div>
 ${data.city?`<p class="muted">📍 ${safe(data.city)}</p>`:""}
 <p class="muted">${safe(data.bio||"Henüz biyografi yok.")}</p>
 <h3>Hobiler</h3>
@@ -1503,7 +1545,7 @@ return `<div class="friend-row">
 <div class="friend-row-info">
 <strong>${safe(name)}${vipBadge(item.friendId)}</strong>
 <small>${age}</small>
-<div class="friend-row-meta">${status}</div>
+<div class="friend-row-meta">${status} ${genderBadge(p.gender)}</div>
 </div>
 ${action}
 </div>`;
@@ -1525,6 +1567,7 @@ await showFriends();
 /* PROFİLİM (MODERN TASARIM) */
 async function showProfile(){
 const p=myProfile;
+const effectiveGender=p.gender||currentUser?.user_metadata?.gender||"";
 await Promise.all([loadBlockedIds(),loadVipMap([currentUser.id])]);
 const blockedIds=[...blockedUserIds];
 const vipActive=isVipActive(vipMap[currentUser.id]);
@@ -1598,7 +1641,7 @@ $("content").innerHTML=`
       <h2 class="profile-hero-name">${titleName}</h2>
       <div class="profile-hero-meta">
         <span>📍 ${safe(p.city||"Şehir belirtilmemiş")}</span>
-        ${p.gender?`<span>· ${safe(p.gender)}</span>`:""}
+        ${effectiveGender?`<span>· ${genderBadge(effectiveGender)}</span>`:""}
       </div>
       ${vipActive?`<div class="profile-vip-banner-pill">✦ PREMIUM VIP ÜYE · ${safe(formatVipRemaining(vipMap[currentUser.id]))}</div>`:""}
 
@@ -2135,7 +2178,7 @@ $("content").innerHTML=`
    <div class="chat-upload-status" id="chatUploadStatus"></div>
 
    <div class="chat-info-note">
-    Erkek kullanıcı kadın kullanıcıya mesaj gönderdiğinde 1 jeton aktarılır. Sesli aramada her 10 saniyede 10 jeton düşer.
+    Erkek kullanıcı kadın kullanıcıya mesaj gönderdiğinde 1 jeton aktarılır. Sesli aramada her 10 saniyede 10 jeton erkekten kesilip kadına aktarılır.
    </div>
   </div>
  </div>
