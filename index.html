@@ -2,35 +2,74 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TANIŞALIM — Tanışma Sitesi, Arkadaşlık Sitesi ve Online Sohbet</title>
-<meta name="description" content="TANIŞALIM ile yeni arkadaş edin, güvenli arkadaşlık sitesi ve tanışma sitesi deneyimiyle online sohbete hemen başla.">
-<meta name="robots" content="index, follow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TANIŞALIM — Güvenli Tanışma Sitesi, Arkadaşlık Sitesi ve Online Sohbet</title>
+<meta name="description" content="TANIŞALIM tanışma sitesi ve arkadaşlık sitesi ile yeni insanlarla tanış, arkadaş edin ve online sohbete hemen başla. Gizlilik odaklı, hızlı ve mobil uyumlu deneyim.">
+<meta name="keywords" content="tanışma sitesi, arkadaşlık sitesi, online sohbet, yeni arkadaş edin, sohbet platformu, tanışalım">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="googlebot" content="index, follow">
+<meta name="language" content="Turkish">
+<meta name="author" content="TANIŞALIM">
+<meta name="theme-color" content="#160020">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TANIŞALIM">
 <link rel="canonical" href="https://www.tanisalim1.xyz/">
+<link rel="alternate" hreflang="tr" href="https://www.tanisalim1.xyz/">
+<link rel="alternate" hreflang="x-default" href="https://www.tanisalim1.xyz/">
+<link rel="preconnect" href="https://gqwhazofjfstcmrnjstv.supabase.co" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://gqwhazofjfstcmrnjstv.supabase.co">
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:site_name" content="TANIŞALIM">
 <meta property="og:url" content="https://www.tanisalim1.xyz/">
-<meta property="og:title" content="TANIŞALIM — Tanışma Sitesi, Arkadaşlık Sitesi ve Online Sohbet">
-<meta property="og:description" content="TANIŞALIM ile yeni arkadaş edin, güvenli arkadaşlık sitesi ve tanışma sitesi deneyimiyle online sohbete hemen başla.">
+<meta property="og:title" content="TANIŞALIM — Güvenli Tanışma Sitesi, Arkadaşlık Sitesi ve Online Sohbet">
+<meta property="og:description" content="TANIŞALIM tanışma sitesi ve arkadaşlık sitesi ile yeni insanlarla tanış, arkadaş edin ve online sohbete hemen başla.">
+<meta property="og:image" content="https://www.tanisalim1.xyz/og-cover.jpg">
+<meta property="og:image:alt" content="TANIŞALIM Tanışma Sitesi ve Online Sohbet Platformu">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://www.tanisalim1.xyz/">
-<meta name="twitter:title" content="TANIŞALIM — Tanışma Sitesi, Arkadaşlık Sitesi ve Online Sohbet">
-<meta name="twitter:description" content="TANIŞALIM ile yeni arkadaş edin, güvenli arkadaşlık sitesi ve tanışma sitesi deneyimiyle online sohbete hemen başla.">
+<meta name="twitter:title" content="TANIŞALIM — Güvenli Tanışma Sitesi, Arkadaşlık Sitesi ve Online Sohbet">
+<meta name="twitter:description" content="TANIŞALIM tanışma sitesi ve arkadaşlık sitesi ile yeni insanlarla tanış, arkadaş edin ve online sohbete hemen başla.">
+<meta name="twitter:image" content="https://www.tanisalim1.xyz/og-cover.jpg">
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "TANIŞALIM",
-  "url": "https://www.tanisalim1.xyz/",
-  "inLanguage": "tr-TR",
-  "description": "Tanışma sitesi, arkadaşlık sitesi, yeni arkadaş edinme ve online sohbet platformu."
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.tanisalim1.xyz/#website",
+      "name": "TANIŞALIM",
+      "url": "https://www.tanisalim1.xyz/",
+      "inLanguage": "tr-TR",
+      "description": "Yeni arkadaş edinmek, profil keşfetmek ve güvenli online sohbet yapmak için geliştirilmiş tanışma ve arkadaşlık sitesi.",
+      "publisher": {
+        "@id": "https://www.tanisalim1.xyz/#organization"
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://www.tanisalim1.xyz/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://www.tanisalim1.xyz/#organization",
+      "name": "TANIŞALIM",
+      "url": "https://www.tanisalim1.xyz/",
+      "sameAs": [
+        "https://t.me/gizemmiz"
+      ]
+    }
+  ]
 }
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#fff7fb;color:#30232b;font-family:Arial,sans-serif}
@@ -149,7 +188,8 @@ input,textarea,select{font-size:16px !important}
 #auth .auth-tab{flex:1;padding:13px;border-radius:12px;background:transparent;color:#c8b6d2;font-weight:bold;transition:.25s}
 #auth .auth-tab.active{background:linear-gradient(100deg,#8d20ff,#e52bdc);color:white;box-shadow:0 0 18px #c000ff66,inset 0 1px 1px #ffffff55}
 #auth .auth-tab:not(.active):hover{color:white;background:#ffffff0b}
-#auth .secure-footer{text-align:center;color:#8e7a9b;font-size:10px;margin-top:22px;letter-spacing:.5px}
+#auth .seo-summary{margin-top:16px;padding:12px 14px;border-radius:16px;background:#ffffff08;border:1px solid #d99bea2b;color:#c7b2d6;font-size:11.5px;line-height:1.6;text-align:center}
+#auth .secure-footer{text-align:center;color:#8e7a9b;font-size:10px;margin-top:14px;letter-spacing:.5px}
 @media(max-width:480px){#auth{padding:16px;min-height:100svh}#auth .panel{padding:27px 20px 24px;border-radius:25px}#auth .brand{font-size:33px;letter-spacing:2px}#auth .logo-heart{width:88px;height:82px}#auth .heart-3d{font-size:65px}#auth .subtitle{font-size:13px}}
 
 /* GENEL TASARIM */
@@ -604,9 +644,9 @@ main{padding:12px}
 <div class="panel">
 <div class="logo-area">
 <div class="logo-heart"><span class="heart-3d">♥</span></div>
-<div class="brand">TANIŞALIM</div>
+<h1 class="brand">TANIŞALIM</h1>
 <div class="brand-line"></div>
-<div class="subtitle">Tanışma sitesi ve arkadaşlık sitesi: yeni arkadaş edin, online sohbete başla...</div>
+<p class="subtitle">Tanışma sitesi ve arkadaşlık sitesi: yeni arkadaş edin, online sohbete başla...</p>
 <div class="privacy-note"><span>♢</span> Buradaki her şey gizlidir.</div>
 </div>
 <div class="auth-tabs">
@@ -636,6 +676,9 @@ main{padding:12px}
 <div class="switch">Zaten hesabın var mı? <button onclick="showLogin()">Giriş Yap</button></div>
 </div>
 <div id="message" class="status" role="status"></div>
+<div class="seo-summary">
+<strong>TANIŞALIM</strong>, 18 yaş üzeri kullanıcılar için gizlilik odaklı bir <strong>tanışma sitesi</strong> ve <strong>arkadaşlık sitesi</strong> platformudur. Profil filtreleme, arkadaşlık istekleri, fotoğraf ve sesli mesaj destekli <strong>online sohbet</strong> ve sesli görüşme özellikleriyle yeni bağlantılar kurmanı sağlar.
+</div>
 <div class="secure-footer">TANIŞALIM · TANIŞMA SİTESİ &amp; ONLINE SOHBET PLATFORMU</div>
 </div>
 </section>
