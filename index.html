@@ -2239,7 +2239,7 @@ friendId:row.friend_id,
 avatar_url:row.avatar_url,
 name:displayLabel,
 preview,
-date:row.last_created_at?new Date(row.last_created_at).toLocaleDateString("tr-TR",{day:"2-digit",month:"2-digit"}):"",
+date:row.last_created_at?new Date(row.last_created_at).toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"}):"",
 hasUnread:unreadCount>0,
 unreadCount,
 isVip:Boolean(row.is_vip)
