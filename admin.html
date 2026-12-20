@@ -1,97 +1,302 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TANIŞALIM | Yönetici</title>
+<title>TANIŞALIM | Yönetici Paneli</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f5f2f7;font-family:Arial;color:#30283a}
-header{background:white;padding:20px;color:#d84d91}
-main{max-width:800px;margin:20px auto;padding:12px}
-.card{background:white;padding:18px;border-radius:14px;margin-bottom:15px}
-input,button{width:100%;padding:13px;margin:6px 0;border:1px solid #ddd;border-radius:9px;font-size:15px}
-button{background:#d84d91;color:white;border:0;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.5}
-.danger{background:#b8324b}
-.secondary{background:#eee;color:#333}
-.user{padding:13px;border:1px solid #ddd;border-radius:9px;margin:8px 0}
-.small{font-size:12px;color:#777;overflow-wrap:anywhere}
-.status{padding:12px;background:#f8edf4;border-radius:9px;margin:10px 0;overflow-wrap:anywhere}
-.hidden{display:none}
-hr{border:0;border-top:1px solid #eee;margin:20px 0}
+:root{
+  --bg-0:#07010f;
+  --bg-1:#120722;
+  --panel:rgba(20,10,36,.84);
+  --card:rgba(255,255,255,.045);
+  --border:rgba(232,155,255,.22);
+  --text:#f7effd;
+  --muted:#b6a2cb;
+  --pink:#ff4cc2;
+  --violet:#9333ea;
+  --gold:#ffe29a;
+  --gold-dark:#d4961d;
+  --danger:#ef4444;
+  --ok:#34d399;
+}
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:Arial,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(ellipse at 12% 15%,rgba(169,0,255,.28),transparent 38%),
+    radial-gradient(ellipse at 90% 80%,rgba(255,0,168,.22),transparent 42%),
+    linear-gradient(135deg,var(--bg-0),var(--bg-1) 55%,#090314);
+}
+button,input,select{font:inherit;outline:none}
+button{cursor:pointer;border:0;border-radius:11px;padding:11px 14px;font-weight:800;transition:.18s}
+button:hover:not(:disabled){transform:translateY(-1px)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.hidden{display:none!important}
+
+.shell{
+  max-width:1380px;
+  margin:0 auto;
+  min-height:100vh;
+  padding:16px;
+  display:grid;
+  grid-template-columns:245px 1fr 350px;
+  gap:16px;
+}
+
+/* SOL MENÜ */
+.sidebar{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:22px;
+  padding:18px 14px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  backdrop-filter:blur(18px);
+  height:fit-content;
+  position:sticky;
+  top:16px;
+}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 6px 14px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:6px}
+.brand-heart{
+  width:40px;height:40px;border-radius:13px;
+  display:grid;place-items:center;font-size:20px;
+  background:linear-gradient(135deg,#ff4cc2,#8d20ff);
+  box-shadow:0 0 22px rgba(255,76,194,.45);
+}
+.brand strong{display:block;font-size:16px;letter-spacing:1px}
+.brand small{display:block;font-size:11px;color:var(--muted)}
+.nav-btn{
+  width:100%;text-align:left;background:transparent;color:var(--muted);
+  padding:12px 13px;border-radius:12px;font-size:13px;
+}
+.nav-btn.active,.nav-btn:hover{
+  background:linear-gradient(105deg,rgba(147,51,234,.28),rgba(255,76,194,.18));
+  color:#fff;border:1px solid rgba(255,131,239,.35);
+}
+.sidebar-footer{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:7px}
+.admin-mail{font-size:11.5px;color:var(--gold);overflow-wrap:anywhere;padding:0 4px}
+.btn-secondary{background:rgba(255,255,255,.09);color:#f3e8ff;border:1px solid rgba(255,255,255,.14)}
+.btn-danger{background:linear-gradient(135deg,#dc2626,#991b1b);color:#fff}
+.btn-gold{background:linear-gradient(110deg,#ffe29a,#d4961d);color:#231807}
+.btn-pink{background:linear-gradient(105deg,#8d20ff,#e52bdc);color:#fff}
+
+/* ORTA ALAN */
+.main-col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+.kpi{
+  background:var(--panel);border:1px solid var(--border);border-radius:18px;
+  padding:14px 15px;backdrop-filter:blur(16px);
+}
+.kpi small{display:block;font-size:11px;color:var(--muted)}
+.kpi strong{display:block;font-size:24px;margin-top:6px;color:#fff}
+.kpi.gold strong{color:var(--gold)}
+
+.panel-card{
+  background:var(--panel);border:1px solid var(--border);border-radius:22px;
+  padding:16px;backdrop-filter:blur(18px);
+}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.toolbar input,.toolbar select{
+  padding:11px 13px;border-radius:12px;border:1px solid rgba(255,255,255,.15);
+  background:rgba(9,4,18,.75);color:#fff;font-size:13.5px;
+}
+.toolbar input{flex:1;min-width:200px}
+
+.table-wrap{overflow:auto;border:1px solid rgba(255,255,255,.09);border-radius:16px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{
+  text-align:left;padding:11px 13px;font-size:11.5px;color:var(--muted);
+  background:rgba(255,255,255,.03);border-bottom:1px solid rgba(255,255,255,.09);
+  white-space:nowrap;
+}
+td{padding:11px 13px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:middle}
+tr.user-row{cursor:pointer;transition:.14s}
+tr.user-row:hover{background:rgba(255,255,255,.05)}
+tr.user-row.selected{background:linear-gradient(90deg,rgba(147,51,234,.24),rgba(255,76,194,.14))}
+.small{font-size:11.5px;color:var(--muted);overflow-wrap:anywhere}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800}
+.badge.female{background:rgba(255,76,194,.18);color:#ff9ce0;border:1px solid rgba(255,76,194,.4)}
+.badge.male{background:rgba(59,130,246,.2);color:#93c5fd;border:1px solid rgba(59,130,246,.45)}
+.badge.ok{background:rgba(52,211,153,.16);color:#6ee7b7}
+.badge.ban{background:rgba(239,68,68,.2);color:#fca5a5}
+
+/* SAĞ ÇEKMECE */
+.drawer{
+  background:var(--panel);border:1px solid var(--border);border-radius:22px;
+  padding:16px;display:flex;flex-direction:column;gap:12px;
+  backdrop-filter:blur(18px);height:fit-content;position:sticky;top:16px;
+}
+.selected-box{
+  padding:13px;border-radius:16px;
+  background:linear-gradient(135deg,rgba(255,76,194,.14),rgba(147,51,234,.14));
+  border:1px solid rgba(255,255,255,.12);
+}
+.action-box{
+  padding:12px;border-radius:16px;background:var(--card);
+  border:1px solid rgba(255,255,255,.09);
+}
+.action-box.gold{border-color:rgba(255,226,154,.35);background:rgba(212,150,29,.08)}
+.action-box h4{margin:0 0 8px;font-size:13px;color:var(--gold)}
+.action-box input{
+  width:100%;padding:9px 11px;margin:5px 0;border-radius:10px;
+  border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.35);color:#fff;font-size:13px;
+}
+.action-box label{display:block;font-size:11px;color:var(--muted);margin-top:4px}
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:6px}
+.quick-grid button{padding:7px 4px;font-size:11px}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.row-3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.status-bar{
+  padding:11px 13px;border-radius:13px;font-size:12.5px;
+  background:rgba(255,226,154,.1);border:1px solid rgba(255,226,154,.35);color:var(--gold);
+  overflow-wrap:anywhere;
+}
+.gate-card{
+  max-width:440px;margin:80px auto;background:var(--panel);border:1px solid var(--border);
+  border-radius:22px;padding:28px;text-align:center;
+}
+
+@media(max-width:1120px){
+  .shell{grid-template-columns:1fr}
+  .sidebar,.drawer{position:static}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+}
 </style>
 </head>
 <body>
-<header><h2>♥ TANIŞALIM</h2>Yönetici Paneli</header>
-<main>
 
-<div id="loading" class="card">Bağlantı kuruluyor...</div>
-
-<div id="panel" class="hidden">
-
-<div class="card">
-<h3>Yönetici hesabı</h3>
-<div id="email" class="small"></div>
-<button id="home" class="secondary">Ana site</button>
-<button id="logout" class="danger">Çıkış yap</button>
+<div id="loading" class="gate-card">
+  <div style="font-size:32px;margin-bottom:8px;">♥</div>
+  <strong>TANIŞALIM Yönetici Paneli</strong>
+  <div id="loadingText" class="small" style="margin-top:8px;">Bağlantı kuruluyor...</div>
 </div>
 
-<div class="card">
-<h3>Üye yönetimi</h3>
-<input id="search" placeholder="İsim veya kullanıcı adı ara">
-<button id="searchBtn">Ara</button>
-<button id="reloadBtn" class="secondary">Bütün üyeleri göster</button>
-<div id="users">Yükleniyor...</div>
+<div id="panel" class="shell hidden">
+  <!-- SOL MENÜ -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-heart">♥</div>
+      <div>
+        <strong>TANIŞALIM</strong>
+        <small>Yönetim Paneli</small>
+      </div>
+    </div>
+    <button class="nav-btn active" data-sec="users" onclick="switchSection('users',this)">👥 Tüm Kullanıcılar</button>
+    <button class="nav-btn" data-sec="manage" onclick="switchSection('manage',this)">🛠 Kullanıcı Yönet</button>
+    <button class="nav-btn" data-sec="tokens" onclick="switchSection('tokens',this)">🪙 Jeton İşlemleri</button>
+    <button class="nav-btn" data-sec="reports" onclick="switchSection('reports',this)">🛡 Şikâyet Yönetimi</button>
+
+    <div class="sidebar-footer">
+      <div id="email" class="admin-mail"></div>
+      <button id="home" class="btn-secondary">Ana Site</button>
+      <button id="logout" class="btn-danger">Çıkış Yap</button>
+    </div>
+  </aside>
+
+  <!-- ORTA ALAN -->
+  <main class="main-col">
+    <div class="kpis">
+      <div class="kpi"><small>Listelenen Üye</small><strong id="kpiCount">0</strong></div>
+      <div class="kpi"><small>Banlı Üye</small><strong id="kpiBanned" style="color:#fca5a5">0</strong></div>
+      <div class="kpi gold"><small>Toplam Jeton</small><strong id="kpiTokens">0</strong></div>
+      <div class="kpi"><small>Seçili Üye</small><strong id="kpiSelected" style="font-size:15px;margin-top:11px;">—</strong></div>
+    </div>
+
+    <section id="secUsers" class="panel-card">
+      <div class="toolbar">
+        <input id="search" placeholder="İsim veya kullanıcı adı ara...">
+        <select id="genderFilter" onchange="renderUsersTable()">
+          <option value="">Tüm Cinsiyetler</option>
+          <option value="Kadın">Kadın</option>
+          <option value="Erkek">Erkek</option>
+        </select>
+        <button id="searchBtn" class="btn-pink">Ara</button>
+        <button id="reloadBtn" class="btn-secondary">Tümü</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Üye</th>
+              <th>Cinsiyet</th>
+              <th>E-posta</th>
+              <th>Jeton</th>
+              <th>Durum</th>
+            </tr>
+          </thead>
+          <tbody id="usersBody">
+            <tr><td colspan="5" class="small">Yükleniyor...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="secReports" class="panel-card hidden">
+      <h3 style="margin:0 0 6px;">Şikâyet Yönetimi</h3>
+      <p class="small">Şikâyet yönetimi henüz etkinleştirilmedi.</p>
+    </section>
+
+    <div id="message" class="status-bar hidden"></div>
+  </main>
+
+  <!-- SAĞ ÇEKMECE -->
+  <aside id="actions" class="drawer">
+    <div class="selected-box">
+      <div class="small">Seçili Kullanıcı</div>
+      <div id="selected" style="font-size:17px;font-weight:900;margin-top:2px;">Kullanıcı seç</div>
+      <div class="small" style="margin-top:6px;">E-posta: <b id="userEmail" style="color:#fff">Gizli</b></div>
+      <div class="small">Jeton: <b id="balance" style="color:var(--gold)">0</b> 🪙</div>
+      <div id="userId" class="small" style="margin-top:4px;"></div>
+      <button id="emailBtn" class="btn-secondary" style="width:100%;margin-top:8px;padding:8px;">E-postayı Göster</button>
+    </div>
+
+    <div id="boxTokens" class="action-box gold">
+      <h4>🪙 Jeton Yükle &amp; Sıfırla</h4>
+      <div class="quick-grid">
+        <button class="btn-gold" type="button" onclick="quickAddTokens(50)">+50</button>
+        <button class="btn-gold" type="button" onclick="quickAddTokens(100)">+100</button>
+        <button class="btn-gold" type="button" onclick="quickAddTokens(500)">+500</button>
+        <button class="btn-gold" type="button" onclick="quickAddTokens(1000)">+1000</button>
+      </div>
+      <input id="amount" type="number" placeholder="Jeton miktarı">
+      <input id="tokenReason" placeholder="Açıklama (en az 3 karakter)">
+      <button id="tokenBtn" class="btn-gold" style="width:100%;">Jeton Ekle</button>
+      <button id="resetTokenBtn" class="btn-danger" style="width:100%;margin-top:6px;">🔄 Jetonu Sıfırla (0)</button>
+    </div>
+
+    <div id="boxMod" class="action-box">
+      <h4>🚫 Ban &amp; Uyarı</h4>
+      <input id="banReason" placeholder="Ban sebebi">
+      <label for="banDate">Ban bitiş tarihi (boş = süresiz)</label>
+      <input id="banDate" type="datetime-local">
+      <div class="row-2">
+        <button id="banBtn" class="btn-danger">Banla</button>
+        <button id="unbanBtn" class="btn-secondary">Ban Kaldır</button>
+      </div>
+      <input id="warningReason" placeholder="Uyarı sebebi" style="margin-top:10px;">
+      <button id="warnBtn" class="btn-pink" style="width:100%;">Uyarı Gönder</button>
+    </div>
+
+    <div id="boxMute" class="action-box">
+      <h4>🔇 Susturma (Mute)</h4>
+      <input id="muteReason" placeholder="Susturma sebebi">
+      <label for="muteDate">Susturma bitiş tarihi</label>
+      <input id="muteDate" type="datetime-local">
+      <div class="row-3">
+        <button type="button" class="btn-secondary" style="padding:7px;font-size:11px;" onclick="setMutePreset(1)">1 Saat</button>
+        <button type="button" class="btn-secondary" style="padding:7px;font-size:11px;" onclick="setMutePreset(24)">24 Saat</button>
+        <button type="button" class="btn-secondary" style="padding:7px;font-size:11px;" onclick="setMutePreset(168)">7 Gün</button>
+      </div>
+      <button id="muteBtn" class="btn-danger" style="width:100%;margin-top:8px;">Kullanıcıyı Sustur</button>
+    </div>
+  </aside>
 </div>
-
-<div id="actions" class="card hidden">
-<h3>Üye detayları</h3>
-<div id="selected" class="small"></div>
-
-<p>E-posta: <b id="userEmail">Gizli</b></p>
-<button id="emailBtn" class="secondary">E-postayı göster</button>
-
-<p>Jeton bakiyesi: <b id="balance"></b></p>
-<p>Üye ID: <span id="userId" class="small"></span></p>
-
-<hr>
-<h3>Jeton ekle</h3>
-<input id="amount" type="number" placeholder="Jeton miktarı">
-<input id="tokenReason" placeholder="Açıklama">
-<button id="tokenBtn">Jeton ekle</button>
-
-<hr>
-<h3>Ban işlemleri</h3>
-<input id="banReason" placeholder="Ban sebebi">
-<label>Ban bitiş tarihi (boş bırakılırsa süresiz):</label>
-<input id="banDate" type="datetime-local">
-<button id="banBtn" class="danger">Kullanıcıyı banla</button>
-<button id="unbanBtn" class="secondary">Banı kaldır</button>
-
-<hr>
-<h3>Uyarı gönder</h3>
-<input id="warningReason" placeholder="Uyarı sebebi">
-<button id="warnBtn">Uyarı gönder</button>
-
-<hr>
-<h3>Susturma</h3>
-<input id="muteReason" placeholder="Susturma sebebi">
-<label>Susturma bitiş tarihi:</label>
-<input id="muteDate" type="datetime-local">
-<button id="muteBtn" class="danger">Kullanıcıyı sustur</button>
-</div>
-
-<div class="card">
-<h3>Şikâyet yönetimi</h3>
-<p class="small">Şikâyet yönetimi henüz etkinleştirilmedi.</p>
-</div>
-
-<div id="message" class="status hidden"></div>
-</div>
-</main>
 
 <script>
 const SUPABASE_URL="https://gqwhazofjfstcmrnjstv.supabase.co";
@@ -99,6 +304,8 @@ const SUPABASE_KEY="sb_publishable_B_Ntb70t5R8O4m0RX4XSVg_Dpx5BtiA";
 
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let selectedUser=null;
+let selectedUserBalance=0;
+let usersCache=[];
 
 const $=id=>document.getElementById(id);
 
@@ -106,9 +313,16 @@ function showMessage(msg){
  $("message").textContent=msg;
  $("message").classList.remove("hidden");
 }
+function getError(e){return e?.message || String(e)}
 
-function getError(e){
- return e?.message || String(e);
+function switchSection(sec,btn){
+ document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ $("secUsers").classList.toggle("hidden",sec==="reports");
+ $("secReports").classList.toggle("hidden",sec!=="reports");
+ const map={users:"boxTokens",manage:"boxMod",tokens:"boxTokens"};
+ const target=$(map[sec]);
+ if(target)target.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 
 async function run(button,fn){
@@ -117,230 +331,204 @@ async function run(button,fn){
  const old=button.textContent;
  button.textContent="İşleniyor...";
  showMessage("İşlem başlatıldı...");
- try{
-  await fn();
- }catch(e){
-  showMessage("HATA: "+getError(e));
- }finally{
-  button.disabled=false;
-  button.textContent=old;
- }
+ try{ await fn(); }
+ catch(e){ showMessage("HATA: "+getError(e)); }
+ finally{ button.disabled=false; button.textContent=old; }
 }
 
 async function init(){
  try{
   if(!window.supabase)throw new Error("Supabase yüklenemedi.");
-
   const {data,error}=await db.auth.getSession();
   if(error)throw error;
-
-  if(!data.session){
-   $("loading").textContent="Ana siteden giriş yapmalısın.";
-   return;
-  }
+  if(!data.session){$("loadingText").textContent="Ana siteden giriş yapmalısın.";return}
 
   const {data:admin,error:adminError}=await db.rpc("is_site_admin");
   if(adminError)throw adminError;
-
-  if(admin!==true){
-   $("loading").textContent="Bu hesap yönetici değil.";
-   return;
-  }
+  if(admin!==true){$("loadingText").textContent="Bu hesap yönetici değil.";return}
 
   $("email").textContent=data.session.user.email;
   $("loading").classList.add("hidden");
   $("panel").classList.remove("hidden");
-
   await fetchUsers("");
  }catch(e){
-  $("loading").textContent="HATA: "+getError(e);
+  $("loadingText").textContent="HATA: "+getError(e);
  }
 }
 
 async function fetchUsers(query){
- $("users").textContent="Üyeler yükleniyor...";
-
- const {data,error}=await db.rpc("admin_search_users",{
-  p_search:query
- });
-
+ $("usersBody").innerHTML='<tr><td colspan="5" class="small">Üyeler yükleniyor...</td></tr>';
+ const {data,error}=await db.rpc("admin_search_users",{p_search:query});
  if(error){
-  $("users").textContent="HATA: "+error.message;
+  $("usersBody").innerHTML=`<tr><td colspan="5" class="small">HATA: ${error.message}</td></tr>`;
+  return;
+ }
+ usersCache=data||[];
+ renderUsersTable();
+}
+
+function renderUsersTable(){
+ const genderFilter=$("genderFilter")?.value||"";
+ const list=usersCache.filter(u=>!genderFilter||u.gender===genderFilter);
+
+ const bannedCount=list.filter(u=>u.is_banned).length;
+ const totalTokens=list.reduce((acc,u)=>acc+Number(u.balance||0),0);
+ $("kpiCount").textContent=list.length;
+ $("kpiBanned").textContent=bannedCount;
+ $("kpiTokens").textContent=totalTokens.toLocaleString("tr-TR");
+
+ const body=$("usersBody");
+ body.replaceChildren();
+
+ if(!list.length){
+  body.innerHTML='<tr><td colspan="5" class="small">Kullanıcı bulunamadı.</td></tr>';
   return;
  }
 
- $("users").replaceChildren();
+ list.forEach(u=>{
+  const tr=document.createElement("tr");
+  tr.className="user-row"+(selectedUser===u.user_id?" selected":"");
+  tr.addEventListener("click",()=>selectUser(u));
 
- if(!data?.length){
-  $("users").textContent="Kullanıcı bulunamadı.";
-  return;
- }
+  const tdUser=document.createElement("td");
+  tdUser.innerHTML=`<strong>${u.display_name||"İsimsiz kullanıcı"}</strong><div class="small">@${u.username||"-"}</div>`;
 
- data.forEach(u=>{
-  const item=document.createElement("div");
-  item.className="user";
+  const tdGender=document.createElement("td");
+  if(u.gender==="Kadın")tdGender.innerHTML='<span class="badge female">♀ Kadın</span>';
+  else if(u.gender==="Erkek")tdGender.innerHTML='<span class="badge male">♂ Erkek</span>';
+  else tdGender.innerHTML='<span class="small">-</span>';
 
-  const name=document.createElement("b");
-  name.textContent=u.display_name||"İsimsiz kullanıcı";
+  const tdMail=document.createElement("td");
+  tdMail.className="small";
+  tdMail.textContent=u.masked_email||"Gizli";
 
-  const info=document.createElement("div");
-  info.className="small";
-  info.textContent="@"+(u.username||"-");
+  const tdBal=document.createElement("td");
+  tdBal.style.color="var(--gold)";
+  tdBal.style.fontWeight="800";
+  tdBal.textContent=`${Number(u.balance||0)} 🪙`;
 
-  const mail=document.createElement("div");
-  mail.className="small";
-  mail.textContent="E-posta: "+(u.masked_email||"Gizli");
+  const tdSt=document.createElement("td");
+  tdSt.innerHTML=u.is_banned?'<span class="badge ban">Banlı</span>':'<span class="badge ok">Aktif</span>';
 
-  const date=document.createElement("div");
-  date.className="small";
-  date.textContent="Kayıt: "+(u.joined_at?new Date(u.joined_at).toLocaleString("tr-TR"):"-");
-
-  const status=document.createElement("div");
-  status.className="small";
-  status.textContent="Jeton: "+u.balance+" | "+(u.is_banned?"Banlı":"Aktif");
-
-  const btn=document.createElement("button");
-  btn.type="button";
-  btn.textContent="Kullanıcıyı yönet";
-  btn.addEventListener("click",()=>selectUser(u));
-
-  item.append(name,info,mail,date,status,btn);
-  $("users").append(item);
+  tr.append(tdUser,tdGender,tdMail,tdBal,tdSt);
+  body.append(tr);
  });
 }
 
 function selectUser(u){
  selectedUser=u.user_id;
+ selectedUserBalance=Number(u.balance||0);
  $("selected").textContent=u.display_name||u.username||"Kullanıcı";
- $("balance").textContent=u.balance;
+ $("kpiSelected").textContent=u.display_name||u.username||"Kullanıcı";
+ $("balance").textContent=selectedUserBalance;
  $("userId").textContent=u.user_id;
  $("userEmail").textContent=u.masked_email||"Gizli";
- $("actions").classList.remove("hidden");
- $("actions").scrollIntoView({behavior:"smooth",block:"start"});
+ renderUsersTable();
  showMessage("Kullanıcı seçildi.");
 }
 
 function hasUser(){
- if(!selectedUser){
-  showMessage("Önce bir kullanıcı seç.");
-  return false;
- }
+ if(!selectedUser){showMessage("Önce bir kullanıcı seç.");return false}
  return true;
 }
 
 async function showUserEmail(){
  if(!hasUser())return;
-
- const {data,error}=await db.rpc("admin_get_user_email",{
-  p_user_id:selectedUser
- });
+ const {data,error}=await db.rpc("admin_get_user_email",{p_user_id:selectedUser});
  if(error)throw error;
-
  $("userEmail").textContent=data||"E-posta bulunamadı.";
  showMessage("E-posta getirildi.");
 }
 
+async function quickAddTokens(amount){
+ if(!hasUser())return;
+ $("amount").value=amount;
+ if(!$("tokenReason").value.trim())$("tokenReason").value="Yönetici jeton yükleme";
+ await run($("tokenBtn"),addTokens);
+}
+
 async function addTokens(){
  if(!hasUser())return;
-
  const amount=Number($("amount").value);
- const reason=$("tokenReason").value.trim();
-
+ const reason=$("tokenReason").value.trim()||"Yönetici jeton yükleme";
  if(!Number.isInteger(amount)||amount<1||amount>10000||reason.length<3){
   showMessage("Jeton miktarı veya açıklama hatalı.");
   return;
  }
-
- const {error}=await db.rpc("admin_add_tokens",{
-  p_user_id:selectedUser,
-  p_amount:amount,
-  p_reason:reason
- });
+ const {error}=await db.rpc("admin_add_tokens",{p_user_id:selectedUser,p_amount:amount,p_reason:reason});
  if(error)throw error;
-
  showMessage("Jeton ekleme işlemi başarılı.");
+ await fetchUsers($("search").value.trim());
+}
+
+async function resetTokens(){
+ if(!hasUser())return;
+ if(!confirm("Seçili kullanıcının jeton bakiyesini 0'a sıfırlamak istiyor musun?"))return;
+ const {error}=await db.rpc("admin_reset_user_tokens",{p_user_id:selectedUser,p_note:"Yönetici tarafından jeton sıfırlandı"});
+ if(error){
+  if(selectedUserBalance>0){
+   const {error:addErr}=await db.rpc("admin_add_tokens",{
+    p_user_id:selectedUser,
+    p_amount:-selectedUserBalance,
+    p_reason:"Yönetici tarafından jeton sıfırlandı"
+   });
+   if(addErr)throw error;
+  }else{
+   throw error;
+  }
+ }
+ showMessage("Jeton bakiyesi sıfırlandı.");
  await fetchUsers($("search").value.trim());
 }
 
 async function banUser(){
  if(!hasUser())return;
-
  const reason=$("banReason").value.trim();
  const date=$("banDate").value;
-
- if(reason.length<3){
-  showMessage("Ban sebebi en az 3 karakter olmalı.");
-  return;
- }
-
- showMessage("Ban işlemi gönderiliyor...");
-
+ if(reason.length<3){showMessage("Ban sebebi en az 3 karakter olmalı.");return}
  const {data,error}=await db.rpc("admin_ban_user",{
-  p_user_id:selectedUser,
-  p_reason:reason,
-  p_expires_at:date?new Date(date).toISOString():null
+  p_user_id:selectedUser,p_reason:reason,p_expires_at:date?new Date(date).toISOString():null
  });
-
  if(error)throw error;
-
  showMessage(data||"Kullanıcı yasaklandı.");
  await fetchUsers($("search").value.trim());
 }
 
 async function unbanUser(){
  if(!hasUser())return;
-
- const {data,error}=await db.rpc("admin_unban_user",{
-  p_user_id:selectedUser
- });
+ const {data,error}=await db.rpc("admin_unban_user",{p_user_id:selectedUser});
  if(error)throw error;
-
  showMessage(data||"Ban kaldırıldı.");
  await fetchUsers($("search").value.trim());
 }
 
 async function warnUser(){
  if(!hasUser())return;
-
  const reason=$("warningReason").value.trim();
- if(reason.length<3){
-  showMessage("Uyarı sebebi yazmalısın.");
-  return;
- }
-
- const {data,error}=await db.rpc("admin_warn_user",{
-  p_user_id:selectedUser,
-  p_reason:reason
- });
+ if(reason.length<3){showMessage("Uyarı sebebi yazmalısın.");return}
+ const {data,error}=await db.rpc("admin_warn_user",{p_user_id:selectedUser,p_reason:reason});
  if(error)throw error;
-
  showMessage(data||"Uyarı gönderildi.");
+}
+
+function setMutePreset(hours){
+ const d=new Date(Date.now()+hours*3600000);
+ const pad=n=>String(n).padStart(2,"0");
+ $("muteDate").value=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+ if(!$("muteReason").value.trim())$("muteReason").value=`${hours} saat susturma`;
 }
 
 async function muteUser(){
  if(!hasUser())return;
-
  const reason=$("muteReason").value.trim();
  const date=$("muteDate").value;
-
- if(reason.length<3||!date){
-  showMessage("Susturma sebebi ve bitiş tarihi gerekli.");
-  return;
- }
-
+ if(reason.length<3||!date){showMessage("Susturma sebebi ve bitiş tarihi gerekli.");return}
  const expires=new Date(date);
- if(Number.isNaN(expires.getTime())||expires<=new Date()){
-  showMessage("Gelecekte bir tarih seç.");
-  return;
- }
-
+ if(Number.isNaN(expires.getTime())||expires<=new Date()){showMessage("Gelecekte bir tarih seç.");return}
  const {data,error}=await db.rpc("admin_mute_user",{
-  p_user_id:selectedUser,
-  p_reason:reason,
-  p_expires_at:expires.toISOString()
+  p_user_id:selectedUser,p_reason:reason,p_expires_at:expires.toISOString()
  });
  if(error)throw error;
-
  showMessage(data||"Susturma işlemi tamamlandı.");
 }
 
@@ -356,18 +544,14 @@ $("searchBtn").addEventListener("click",()=>run($("searchBtn"),()=>fetchUsers($(
 $("reloadBtn").addEventListener("click",()=>run($("reloadBtn"),()=>fetchUsers("")));
 $("emailBtn").addEventListener("click",()=>run($("emailBtn"),showUserEmail));
 $("tokenBtn").addEventListener("click",()=>run($("tokenBtn"),addTokens));
+$("resetTokenBtn").addEventListener("click",()=>run($("resetTokenBtn"),resetTokens));
 $("banBtn").addEventListener("click",()=>run($("banBtn"),banUser));
 $("unbanBtn").addEventListener("click",()=>run($("unbanBtn"),unbanUser));
 $("warnBtn").addEventListener("click",()=>run($("warnBtn"),warnUser));
 $("muteBtn").addEventListener("click",()=>run($("muteBtn"),muteUser));
 
-$("search").addEventListener("keydown",e=>{
- if(e.key==="Enter")$("searchBtn").click();
-});
-
-window.addEventListener("unhandledrejection",e=>{
- showMessage("İşlem hatası: "+getError(e.reason));
-});
+$("search").addEventListener("keydown",e=>{if(e.key==="Enter")$("searchBtn").click()});
+window.addEventListener("unhandledrejection",e=>{showMessage("İşlem hatası: "+getError(e.reason))});
 
 init();
 </script>
